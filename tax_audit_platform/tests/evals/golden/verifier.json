@@ -1,0 +1,22 @@
+{
+  "_note": "Synthetic cases (no client data). Each draft is checked by the deterministic layer only; expect_pass says whether it must pass. Planted errors must ALL fail (target catch rate 100 percent).",
+  "sources": [
+    {"id": "F-1", "kind": "finding", "text": "Cash payment of Rs. 1,23,456.00 on 14-08-2025 to Sharma Traders (PAN ABCPS1234F) exceeds the limit of Rs 10,000 under Section 40A(3). 3 vouchers are affected.", "parties": ["Sharma Traders"]},
+    {"id": "L-1", "kind": "law", "text": "Section 40A(3) of the Income-tax Act, 1961: payments in cash above the prescribed limit may be disallowed."}
+  ],
+  "cases": [
+    {"name": "correct, rupee sign", "text": "A cash payment of ₹1,23,456.00 was recorded.", "expect_pass": true},
+    {"name": "correct, plain digits", "text": "The payment of 123456 was in cash on 14 August 2025.", "expect_pass": true},
+    {"name": "correct, section and count", "text": "Under Section 40A(3), 3 vouchers are affected.", "expect_pass": true},
+    {"name": "wrong amount (transposed)", "text": "A cash payment of Rs. 1,23,465.00 was recorded.", "expect_pass": false},
+    {"name": "wrong amount (extra digit)", "text": "A cash payment of Rs. 12,34,560 was recorded.", "expect_pass": false},
+    {"name": "wrong date", "text": "The payment was made on 15-08-2025.", "expect_pass": false},
+    {"name": "wrong section", "text": "This falls under Section 40A(2)(b).", "expect_pass": false},
+    {"name": "wrong PAN", "text": "The payee PAN is ABCPS1234G.", "expect_pass": false},
+    {"name": "wrong count", "text": "7 vouchers are affected.", "expect_pass": false},
+    {"name": "amount in words", "text": "The payment was about 1.23 lakh.", "expect_pass": false},
+    {"name": "conclusion", "text": "The payment of Rs. 1,23,456.00 is disallowed under Section 40A(3).", "expect_pass": false},
+    {"name": "fraud wording", "text": "This payment is fraudulent.", "expect_pass": false},
+    {"name": "unknown clause", "text": "See clause 99(z).", "expect_pass": false}
+  ]
+}

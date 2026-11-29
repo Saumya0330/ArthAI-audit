@@ -1,0 +1,69 @@
+# M4 engagement inputs (pack version 1.1.0). Tolerances and ageing buckets are AUDITOR JUDGEMENT,
+# so they are inputs, not statutory pack parameters (M4 section 7.1).
+- key: prior_year.source
+  label: "Prior-year balances source"
+  type: enum
+  options: [prior_engagement, uploaded_tb, none]
+  default: "$derived"   # M4: prior_engagement if a previous-FY engagement with an active snapshot exists, else none
+  help: "Where last year's closing balances come from (SA 510)."
+  required_for_stages: ["m4.opening_balances"]
+  citations: ["SA500"]
+- key: prior_year.audited
+  label: "Were the prior-year figures audited?"
+  type: enum
+  options: ["yes", "no", "unknown"]
+  default: "unknown"
+  help: "Changes the wording of opening-balance findings (initial engagement, SA 510)."
+  citations: ["SA500"]
+- key: prior_year.tb_file
+  label: "Prior-year trial balance (CSV or XLSX)"
+  type: file
+  help: "Required when the source is uploaded_tb. Template: GET /api/v1/m4/templates/prior-year-tb.csv"
+  citations: ["SA500"]
+- key: prior_year.ledger_links
+  label: "Manual prior-year to current-year ledger links"
+  type: table
+  table_columns:
+    - {name: py_ledger_name, type: text}
+    - {name: cy_ledger_name, type: text}
+  default: []
+  help: "For renamed or merged ledgers. Never guessed automatically."
+  citations: ["SA500"]
+- key: m4.opening_tolerance
+  label: "Tolerance for opening-balance differences"
+  type: money
+  default: "0.00"
+  help: "Auditor-chosen; differences up to this amount are treated as matched."
+  citations: ["SA320"]
+- key: m4.arithmetic_tolerance
+  label: "Tolerance for rounding in arithmetic checks"
+  type: money
+  default: "1.00"
+  help: "Used for quantity x rate and bill-allocation sums."
+  citations: ["SA500"]
+- key: inventory.closing_stock_value
+  label: "Closing stock value (management certified)"
+  type: money
+  help: "M4 never values stock; enter the certified value (M8 needs it when inventory is material)."
+  citations: ["SA500"]
+- key: inventory.valuation_basis
+  label: "Stock valuation basis"
+  type: text
+  help: "For example: lower of cost (FIFO) and net realisable value."
+  citations: ["SA500"]
+- key: m4.ageing_buckets
+  label: "Ageing buckets"
+  type: table
+  table_columns:
+    - {name: label, type: text}
+    - {name: from_days, type: integer}
+    - {name: to_days, type: integer}   # 99999 = no upper limit
+  default:
+    - {label: "0-30", from_days: 0, to_days: 30}
+    - {label: "31-60", from_days: 31, to_days: 60}
+    - {label: "61-90", from_days: 61, to_days: 90}
+    - {label: "91-180", from_days: 91, to_days: 180}
+    - {label: "181-365", from_days: 181, to_days: 365}
+    - {label: ">365", from_days: 366, to_days: 99999}
+  help: "Presentation only. The last bucket's from_days is also the 'old balance' threshold."
+  citations: ["SA500"]

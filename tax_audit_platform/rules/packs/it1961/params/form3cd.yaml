@@ -1,0 +1,11 @@
+- key: form3cd.report_due_date
+  type: date
+  scope: fy
+  description: "Date by which the tax-audit report must be furnished (one month before the Sec 139(1) due date). CBDT may extend it - a new pack version is needed then."
+  verify_status: unverified
+  values:
+    - value: "2026-09-30"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AB", "ITA1961:S139(1)"]
+      note: "[VERIFY] AY 2026-27 due date; watch CBDT extensions (M3 open question Q4)"

@@ -1,0 +1,669 @@
+# Form 3CD clause catalogue for AY 2026-27 (M11 section 5). Source: the notified Form 3CD (amended up to the IT (Eighth Amdt.) Rules 2025, w.e.f. 1-4-2025), headings abridged;
+# utility_sections: the e-filing sections of schema_3CB.json / schema_3CA.json (CBDT schema version 2.5, 31 March 2026), matched by name and by the clause references of the CBDT change document [VERIFY].
+# Clauses 28, 29 and 36 are omitted in the notified form. source: identity | computed | import | findings | input | mixed. default: what is reported when there is nothing to report (only where the Guidance Note allows).
+form_version: "AY2026-27"
+clauses:
+  - clause: "1"
+    title: "Name of the assessee"
+    applies_to: []
+    source: identity
+    source_ref: "identity.name"
+    shape: text
+    default: null
+    utility_sections: ["PartA.AssesseeName"]
+  - clause: "2"
+    title: "Address"
+    applies_to: []
+    source: identity
+    source_ref: "identity.address"
+    shape: object
+    default: null
+    utility_sections: ["PartA.AddressDetail"]
+  - clause: "3"
+    title: "Permanent Account Number or Aadhaar Number"
+    applies_to: []
+    source: identity
+    source_ref: "identity.pan"
+    shape: text
+    default: null
+    utility_sections: ["PartA.PAN", "PartA.AadhaarCardNo"]
+  - clause: "4"
+    title: "Whether liable to pay indirect tax (GST number or other identification number)"
+    applies_to: []
+    source: identity
+    source_ref: "identity.indirect_tax"
+    shape: object
+    default: null
+    utility_sections: ["PartA.IndirectTaxFlag", "Form3cdIndirectTax"]
+  - clause: "5"
+    title: "Status"
+    applies_to: []
+    source: identity
+    source_ref: "identity.status"
+    shape: text
+    default: null
+    utility_sections: ["PartA.Status"]
+  - clause: "6"
+    title: "Previous year (from - to)"
+    applies_to: []
+    source: identity
+    source_ref: "identity.previous_year"
+    shape: object
+    default: null
+    utility_sections: ["PartA.PartAStartDate", "PartA.PartAEndDate"]
+  - clause: "7"
+    title: "Assessment year"
+    applies_to: []
+    source: identity
+    source_ref: "identity.assessment_year"
+    shape: text
+    default: null
+    utility_sections: ["PartA.AssessmentYear"]
+  - clause: "8"
+    title: "Relevant clause of section 44AB under which the audit has been conducted"
+    applies_to: []
+    source: computed
+    source_ref: "m11.applicability"
+    shape: object
+    default: null
+    utility_sections: ["PartA.Clause"]
+  - clause: "8A"
+    title: "Whether the assessee has opted for taxation under section 115BA / 115BAA / 115BAB / 115BAC / 115BAD / 115BAE"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: null
+    utility_sections: []
+  - clause: "9(a)"
+    title: "If firm or AOP: names of partners or members and their profit-sharing ratios"
+    applies_to: ["partnership_firm", "llp", "aop", "boi"]
+    source: computed
+    source_ref: "m11.partners"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdFirmAopDetailNew"]
+  - clause: "9(b)"
+    title: "Change in the partners or members or in their profit-sharing ratio since the last date of the preceding year"
+    applies_to: ["partnership_firm", "llp", "aop", "boi"]
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdChangeInPartners"]
+  - clause: "10(a)"
+    title: "Nature of business or profession"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: null
+    utility_sections: ["Form3CDNatureOfBus", "F3cdFirmAopDtlNatOfBusiness"]
+  - clause: "10(b)"
+    title: "Change in the nature of business or profession"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "Nil"
+    utility_sections: ["F3cdFirmAopDtlChangeInNature"]
+  - clause: "11(a)"
+    title: "Whether books of account are prescribed under section 44AA; list of books prescribed"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdBooksOfAccLst"]
+  - clause: "11(b)"
+    title: "Books of account maintained and the address at which they are kept"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdBooksOfAccLst", "Form3cdBooksOfAccLstAddress"]
+  - clause: "11(c)"
+    title: "Books of account and nature of relevant documents examined"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdBooksOfAccLst"]
+  - clause: "12"
+    title: "Profits and gains assessable on a presumptive basis (amount and section)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdProfGainsPresum"]
+  - clause: "13(a)"
+    title: "Method of accounting employed in the previous year"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: text
+    default: null
+    utility_sections: ["Form3cdChngMethAccVal"]
+  - clause: "13(b)"
+    title: "Whether there was a change in the method of accounting"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: null
+    utility_sections: ["Form3cdChngMethAccVal"]
+  - clause: "13(c)"
+    title: "Details of the change and its effect on profit or loss"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdChngMethAccDtl"]
+  - clause: "13(d)"
+    title: "Whether any adjustment is required for complying with the income computation and disclosure standards (ICDS)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: null
+    utility_sections: ["Form3cdChngMethAccValChange"]
+  - clause: "13(e)"
+    title: "Details of the ICDS adjustments (ICDS I to X)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdDisclVal"]
+  - clause: "14(a)"
+    title: "Method of valuation of closing stock employed in the previous year"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: text
+    default: null
+    utility_sections: ["MethodValCS"]
+  - clause: "14(b)"
+    title: "Deviation from the method prescribed under section 145A and its effect on profit or loss"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["MethodValCS"]
+  - clause: "15"
+    title: "Capital asset converted into stock-in-trade"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdCapAsstSit"]
+  - clause: "16"
+    title: "Amounts not credited to the profit and loss account (a) to (e)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdAmtNotCredit", "Form3cdDrawbackRefundetc"]
+  - clause: "17"
+    title: "Land or building transferred for a consideration less than the value adopted (sections 43CA, 50C, 56(2)(x))"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdLandBuildProperty"]
+  - clause: "18"
+    title: "Particulars of depreciation allowable as per the Income-tax Act in respect of each asset or block of assets"
+    applies_to: []
+    source: computed
+    source_ref: "m11.depreciation"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdDeprAllw"]
+  - clause: "19"
+    title: "Amounts admissible under sections 33AB, 33ABA, 35, 35AD, 35CCA, 35CCC, 35CCD, 35D, 35DD, 35DDA, 35E and others"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdDebitPlTotAllw"]
+  - clause: "20(a)"
+    title: "Any sum paid to an employee as bonus or commission otherwise payable as profits or dividend [section 36(1)(ii)]"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdEmpBonusComm"]
+  - clause: "20(b)"
+    title: "Contributions received from employees for various funds [section 36(1)(va)]"
+    applies_to: []
+    source: computed
+    source_ref: "m11.employee_funds"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdEmpPfSuperann"]
+  - clause: "21(a)"
+    title: "Amounts debited to the profit and loss account in the nature of capital, personal, advertisement and similar expenditure"
+    applies_to: []
+    source: findings
+    source_ref: "m6.21a"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdDebPLExpnditure"]
+  - clause: "21(b)"
+    title: "Amounts inadmissible under section 40(a)"
+    applies_to: []
+    source: findings
+    source_ref: "m10.21b"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdAmtInadm40A", "Form3cdAmtInadm40ASubClauseiC"]
+  - clause: "21(c)"
+    title: "Interest, salary, bonus, commission or remuneration inadmissible under section 40(b) / 40(ba) and computation"
+    applies_to: ["partnership_firm", "llp", "aop", "boi"]
+    source: computed
+    source_ref: "m11.sec40b"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdAmtInadm40AAmtDebit"]
+  - clause: "21(d)"
+    title: "Disallowance or deemed income under section 40A(3) and 40A(3A)"
+    applies_to: []
+    source: findings
+    source_ref: "m6.21d"
+    shape: table
+    default: "Nil"
+    utility_sections: ["ExpendSec40A_3", "Form3cdIncomeUnderSec40A_3"]
+  - clause: "21(e)"
+    title: "Provision for payment of gratuity not allowable under section 40A(7)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdExpOth"]
+  - clause: "21(f)"
+    title: "Any sum paid by the assessee as an employer not allowable under section 40A(9)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdExpOth"]
+  - clause: "21(g)"
+    title: "Particulars of any liability of a contingent nature"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdExpOth"]
+  - clause: "21(h)"
+    title: "Amount of deduction inadmissible under section 14A"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdExpOth"]
+  - clause: "21(i)"
+    title: "Amount inadmissible under the proviso to section 36(1)(iii)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdExpOth"]
+  - clause: "22"
+    title: "Interest inadmissible under section 23 of the MSMED Act; amount payable to micro and small enterprises under section 15 and paid within the time"
+    applies_to: []
+    source: mixed
+    source_ref: "m11.msme"
+    shape: table
+    default: "Nil"
+    utility_sections: []
+  - clause: "23"
+    title: "Payments made to persons specified under section 40A(2)(b)"
+    applies_to: []
+    source: computed
+    source_ref: "m11.related_parties"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdPymtSec40a2bDetail"]
+  - clause: "24"
+    title: "Amounts deemed to be profits and gains under section 32AC, 33AB, 33ABA or 33AC"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdAmtDeemdProfGains"]
+  - clause: "25"
+    title: "Any amount of profit chargeable to tax under section 41 and computation"
+    applies_to: []
+    source: mixed
+    source_ref: "m11.sec41"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdProfGainsTax", "Form3cdProfGainsTaxSec41"]
+  - clause: "26"
+    title: "Sums referred to in section 43B: liability pre-existing and not allowed earlier, and incurred in the previous year, paid or not paid"
+    applies_to: []
+    source: computed
+    source_ref: "m11.sec43b"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdUnpaidStrySec43b"]
+  - clause: "27(a)"
+    title: "Central Value Added Tax credits availed of or utilised and their treatment"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdModvat"]
+  - clause: "27(b)"
+    title: "Income or expenditure of prior period credited or debited to the profit and loss account"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdIncExpPriorPlAcc"]
+  - clause: "29A"
+    title: "Income chargeable under income from other sources referred to in section 56(2)(ix)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cdSec29IncOtherSourcesAb"]
+  - clause: "29B"
+    title: "Income chargeable under income from other sources referred to in section 56(2)(x)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cdSec29IncOtherSourcesBb"]
+  - clause: "30"
+    title: "Amount borrowed on hundi or due thereon repaid otherwise than through an account payee cheque [section 69D]"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec69d"]
+  - clause: "30A"
+    title: "Primary adjustment to transfer price [section 92CE]"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cdSec92CE"]
+  - clause: "30B"
+    title: "Interest or similar expenditure exceeding one crore rupees [section 94B]"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cdIncurredExpenditure"]
+  - clause: "30C"
+    title: "Impermissible avoidance arrangement [section 96]"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cdImpermissibleSec96"]
+  - clause: "31(a)"
+    title: "Each loan or deposit exceeding the limit specified in section 269SS taken or accepted"
+    applies_to: []
+    source: computed
+    source_ref: "m11.loans_taken"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdAmtSec269ssDetail"]
+  - clause: "31(b)"
+    title: "Each specified sum exceeding the limit specified in section 269SS taken or accepted"
+    applies_to: []
+    source: computed
+    source_ref: "m11.loans_taken"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269SSDtls"]
+  - clause: "31(ba)"
+    title: "Each receipt exceeding the limit of section 269ST otherwise than by a cheque, bank draft or electronic clearing system"
+    applies_to: []
+    source: findings
+    source_ref: "m6.31ba"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269ST31ba"]
+  - clause: "31(bb)"
+    title: "Each receipt exceeding the limit of section 269ST by a cheque or bank draft that is not an account payee cheque or draft"
+    applies_to: []
+    source: findings
+    source_ref: "m6.31bb"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269ST31bb"]
+  - clause: "31(bc)"
+    title: "Each payment exceeding the limit of section 269ST otherwise than by a cheque, bank draft or electronic clearing system"
+    applies_to: []
+    source: findings
+    source_ref: "m6.31bc"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269ST31bc"]
+  - clause: "31(bd)"
+    title: "Each payment exceeding the limit of section 269ST by a cheque or bank draft that is not an account payee cheque or draft"
+    applies_to: []
+    source: findings
+    source_ref: "m6.31bd"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269ST31bd"]
+  - clause: "31(c)"
+    title: "Each repayment of loan, deposit or specified advance exceeding the limit of section 269T"
+    applies_to: []
+    source: computed
+    source_ref: "m11.loans_repaid"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdAmtSec269tDetail", "Form3cdSec269TDtls"]
+  - clause: "31(d)"
+    title: "Repayment exceeding the limit of section 269T received otherwise than by a cheque, bank draft or electronic clearing system"
+    applies_to: []
+    source: findings
+    source_ref: "m6.31d"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269TNewDtls"]
+  - clause: "31(e)"
+    title: "Repayment exceeding the limit of section 269T received by a cheque or bank draft that is not an account payee cheque or draft"
+    applies_to: []
+    source: findings
+    source_ref: "m6.31e"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec269TNewDtls"]
+  - clause: "32(a)"
+    title: "Brought forward loss or depreciation allowance, to the extent available"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdBflDa"]
+  - clause: "32(b)"
+    title: "Change in shareholding of a company due to which losses cannot be carried forward (section 79)"
+    applies_to: ["company"]
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "Not applicable"
+    utility_sections: []
+  - clause: "32(c)"
+    title: "Speculation loss referred to in section 73 incurred during the previous year"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSpecloss73"]
+  - clause: "32(d)"
+    title: "Loss referred to in section 73A in respect of a specified business"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSpec73A"]
+  - clause: "32(e)"
+    title: "Company deemed to be carrying on a speculation business (Explanation to section 73)"
+    applies_to: ["company"]
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdSpecdeemdBus73"]
+  - clause: "33"
+    title: "Section-wise deductions admissible under Chapter VIA or Chapter III (sections 10A, 10AA)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdChapVIaChapIII"]
+  - clause: "34(a)"
+    title: "Tax deduction or collection under Chapter XVII-B or XVII-BB: sections, nature, amounts and tax"
+    applies_to: []
+    source: import
+    source_ref: "m10.34a"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdChapXVII"]
+  - clause: "34(b)"
+    title: "Statements of tax deducted or collected: type of form, due date, date furnished"
+    applies_to: []
+    source: import
+    source_ref: "m10.34b"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdTaxDedCollect"]
+  - clause: "34(c)"
+    title: "Interest payable under section 201(1A) or 206C(7) and amount paid"
+    applies_to: []
+    source: import
+    source_ref: "m10.34c"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdSec2011A206C7"]
+  - clause: "35(a)"
+    title: "Trading concern: quantitative details of principal items of goods traded"
+    applies_to: []
+    source: import
+    source_ref: "m4.35a"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdTradeRawProdDet"]
+  - clause: "35(b)"
+    title: "Manufacturing concern: quantitative details of raw materials, finished products and by-products"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdTradeRawProdDet"]
+  - clause: "36A"
+    title: "Amount received in the nature of dividend under section 2(22)(e)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cdNatureOfDividend"]
+  - clause: "36B"
+    title: "Amount received for buyback of shares under section 2(22)(f)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["Form3cd36BRecievedAmt"]
+  - clause: "37"
+    title: "Cost audit: whether carried out and details of disqualification or disagreement"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["CostAudit"]
+  - clause: "38"
+    title: "Audit under the Central Excise Act, 1944 and details of disqualification or disagreement"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["AuditExcise"]
+  - clause: "39"
+    title: "Audit under section 72A of the Finance Act, 1994 and details of disqualification or disagreement"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: yes_no
+    default: "No"
+    utility_sections: ["AuditSec72"]
+  - clause: "40"
+    title: "Turnover, gross profit and related ratios for the previous year and the preceding previous year"
+    applies_to: []
+    source: computed
+    source_ref: "m11.ratios"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdAccountingRatioCalculations"]
+  - clause: "41"
+    title: "Demand raised or refund issued during the previous year under tax laws other than the Income-tax Act and Wealth-tax Act"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Nil"
+    utility_sections: ["Form3cdRefundDmdPrevYr"]
+  - clause: "42"
+    title: "Whether the assessee is required to furnish a statement in Form 61, 61A or 61B; details"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdFurnishStatemnt"]
+  - clause: "43"
+    title: "Whether the assessee or its parent or alternate reporting entity is liable to furnish the report under section 286(2)"
+    applies_to: []
+    source: input
+    source_ref: "input"
+    shape: table
+    default: "Not applicable"
+    utility_sections: ["Form3cdFurnishAltReportSec286"]
+  - clause: "44"
+    title: "Break-up of total expenditure of entities registered or not registered under the GST"
+    applies_to: []
+    source: import
+    source_ref: "m9.clause44"
+    shape: table
+    default: null
+    utility_sections: ["Form3cdBreakUpGST"]

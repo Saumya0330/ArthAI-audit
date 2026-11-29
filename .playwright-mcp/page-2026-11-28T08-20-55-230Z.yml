@@ -1,0 +1,3 @@
+- generic [ref=f2e2]:
+  - region "Notifications alt+T"
+  - button "Open Tanstack query devtools" [ref=f2e57] [cursor=pointer]

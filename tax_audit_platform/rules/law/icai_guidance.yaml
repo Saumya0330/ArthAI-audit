@@ -1,0 +1,65 @@
+- ref_id: "ICAI:GN_TAX_AUDIT_44AB"
+  source_type: icai_gn
+  authority_level: 2
+  title: "ICAI Guidance Note on Tax Audit under Section 44AB of the Income-tax Act, 1961"
+  citation_text: "ICAI Guidance Note on Tax Audit u/s 44AB (latest revision applicable to the assessment year)"
+  summary: "[VERIFY] Explains the auditor's responsibilities and clause-by-clause reporting in Form 3CD; the auditor, not any tool, concludes."
+  effective_from: 2025-04-01
+- ref_id: "ICAI:GN_FS_NON_CORPORATE"
+  source_type: icai_gn
+  authority_level: 2
+  title: "ICAI Guidance Note on Financial Statements of Non-Corporate Entities"
+  citation_text: "ICAI Guidance Note on Financial Statements of Non-Corporate Entities (applicable from FY 2024-25 [VERIFY])"
+  summary: "[VERIFY] Presentation format for balance sheet and statement of profit and loss of non-corporate entities."
+  effective_from: 2024-04-01
+- ref_id: "ICAI:AS2"
+  source_type: as
+  authority_level: 2
+  title: "AS 2 - Valuation of Inventories"
+  citation_text: "ICAI Accounting Standard 2 [VERIFY]"
+  summary: "[VERIFY] Inventories are valued at the lower of cost and net realisable value; valuation is management's responsibility."
+  effective_from: 2024-04-01
+
+# Added by M8 (financial statements); every summary is [VERIFY] until the CA reviewer signs off.
+- ref_id: "ICAI:AS4"
+  source_type: as
+  authority_level: 2
+  title: "AS 4 - Contingencies and Events Occurring After the Balance Sheet Date"
+  citation_text: "ICAI Accounting Standard 4 [VERIFY]"
+  summary: "[VERIFY] Events after the balance sheet date and contingencies."
+  effective_from: 2024-04-01
+- ref_id: "ICAI:AS5"
+  source_type: as
+  authority_level: 2
+  title: "AS 5 - Net Profit or Loss for the Period, Prior Period Items and Changes in Accounting Policies"
+  citation_text: "ICAI Accounting Standard 5 [VERIFY]"
+  summary: "[VERIFY] Presentation of prior period and extraordinary items."
+  effective_from: 2024-04-01
+- ref_id: "ICAI:AS10"
+  source_type: as
+  authority_level: 2
+  title: "AS 10 - Property, Plant and Equipment"
+  citation_text: "ICAI Accounting Standard 10 [VERIFY]"
+  summary: "[VERIFY] Recognition, measurement and disclosure of property, plant and equipment."
+  effective_from: 2024-04-01
+- ref_id: "ICAI:AS13"
+  source_type: as
+  authority_level: 2
+  title: "AS 13 - Accounting for Investments"
+  citation_text: "ICAI Accounting Standard 13 [VERIFY]"
+  summary: "[VERIFY] Classification of investments as current or long term."
+  effective_from: 2024-04-01
+- ref_id: "ICAI:AS29"
+  source_type: as
+  authority_level: 2
+  title: "AS 29 - Provisions, Contingent Liabilities and Contingent Assets"
+  citation_text: "ICAI Accounting Standard 29 [VERIFY]"
+  summary: "[VERIFY] Recognition of provisions."
+  effective_from: 2024-04-01
+- ref_id: "ICAI:LEVELS"
+  source_type: icai_gn
+  authority_level: 2
+  title: "ICAI criteria for classification of non-company entities into Levels I to IV"
+  citation_text: "ICAI announcement on classification of non-company entities [VERIFY year and criteria]"
+  summary: "[VERIFY] Levels decide which accounting standards and disclosures apply. The auditor selects the level; no criterion value is hard-coded here."
+  effective_from: 2024-04-01

@@ -1,0 +1,15 @@
+# Dev/test pack, loaded only when AUDIT_ENABLE_SELFTEST=true (M3 §9.9).
+# It is merged into a run as an overlay by stages that declare extra_packs=["selftest"].
+pack_id: selftest
+version: "1.0.0"
+title: "Framework self-test parameters"
+act: "SA500"
+supported_fy:
+  from: 2024-04-01
+  to: 2026-03-31
+release_notes:
+  - "Parameters for the framework.selftest stage only. Not legal content."
+review:
+  status: draft
+  reviewer: null
+  reviewed_on: null

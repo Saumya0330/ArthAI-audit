@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArthAI - Engagement Overview</title>
+    <!-- 
+      aesthetic_dna: Brutalist-leaning financial workbench, digital ledger paper.
+      ui_paradigm: High-density T-layout (Fixed Rail + Scrollable Canvas) with horizontal timeline.
+      palette_choice: Paper #F6F7F9, Surfaces #FFFFFF, Borders #D9DFE8, Text #0D1B2A, Muted #5B657A, Primary #1E3A8A, Red #B71C1C.
+    -->
+    
+    <!-- Fonts -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            paper: '#F6F7F9',
+                            surface: '#FFFFFF',
+                            border: '#D9DFE8',
+                            text: '#0D1B2A',
+                            muted: '#5B657A',
+                            primary: '#1E3A8A',
+                            red: '#B71C1C',
+                            success: '#1E7A52',
+                            warning: '#B7791F',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Satoshi', 'sans-serif'],
+                        serif: ['Source Serif 4', 'serif'],
+                    },
+                    boxShadow: {
+                        'focus': '0 0 0 2px #FFFFFF, 0 0 0 4px #1E3A8A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        :root {
+            --brand-border: #D9DFE8;
+            --brand-paper: #F6F7F9;
+        }
+        
+        body {
+            background-color: var(--brand-paper);
+            /* Prevent overscroll bounce on mac to maintain app feel */
+            overscroll-behavior-y: none;
+        }
+
+        /* Ledger Paper Effect */
+        .bg-ledger {
+            background-color: #FFFFFF;
+            /* Faint blue rules every 32px to simulate ledger paper */
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #eef1f6 32px);
+            background-position: top;
+            background-attachment: local;
+        }
+
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+            border: 2px solid var(--brand-paper);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Utility for hiding scrollbar visually but keeping functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Tabular figures for numbers */
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Left Rail specific styling */
+        .left-rail-item {
+            position: relative;
+            transition: background-color 0.15s ease;
+        }
+        .left-rail-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        /* Node connection line */
+        .journey-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background-color: var(--brand-border);
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-text antialiased min-h-[100dvh] flex flex-col overflow-hidden text-sm">
+
+    <!-- TOP BAR -->
+    <header class="h-14 bg-brand-surface border-b border-brand-border flex items-center justify-between px-4 shrink-0 z-20 relative">
+        <div class="flex items-center gap-6">
+            <!-- Logo Lockup -->
+            <div class="flex items-center gap-2 cursor-pointer group">
+                <div class="w-6 h-6 bg-brand-primary flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute left-1 top-0 bottom-0 w-[2px] bg-brand-red group-hover:scale-y-110 transition-transform origin-top"></div>
+                </div>
+                <span class="font-bold text-base tracking-tight text-brand-text">ArthAI</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="#" class="px-3 py-1.5 text-brand-muted hover:text-brand-text rounded transition-colors">Home</a>
+                <a href="#" class="px-3 py-1.5 text-brand-text font-medium bg-brand-paper rounded">Engagements</a>
+                <a href="#" class="px-3 py-1.5 text-brand-muted hover:text-brand-text rounded transition-colors">Clients</a>
+                <a href="#" class="px-3 py-1.5 text-brand-muted hover:text-brand-text rounded transition-colors">Library</a>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <!-- Search -->
+            <div class="relative hidden lg:block w-72">
+                <i class="ph ph-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-brand-muted"></i>
+                <input type="text" placeholder="Search clients, ledgers, pages (Ctrl K)" 
+                       class="w-full bg-brand-paper border border-brand-border rounded py-1.5 pl-8 pr-3 text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all">
+            </div>
+
+            <!-- Global Actions -->
+            <button class="bg-brand-primary text-brand-surface px-3 py-1.5 rounded font-medium hover:bg-brand-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-primary/50 focus:ring-offset-2 active:scale-[0.98]">
+                New engagement
+            </button>
+            
+            <div class="w-px h-5 bg-brand-border mx-1"></div>
+
+            <button class="text-brand-muted hover:text-brand-text transition-colors p-1" aria-label="Toggle theme">
+                <i class="ph ph-sun text-lg"></i>
+            </button>
+            
+            <button class="text-brand-text font-medium hover:underline decoration-brand-border underline-offset-4 focus:outline-none">
+                ritu@sharmaandco.in
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex flex-1 overflow-hidden relative">
+        
+        <!-- LEFT RAIL (PHASES) -->
+        <!-- Requirement: 264px width, white bg, red 3px margin rule on left edge -->
+        <aside class="hidden md:flex flex-col w-[264px] bg-brand-surface border-r border-brand-border shrink-0 z-10 border-l-[3px] border-l-brand-red relative">
+            
+            <div class="p-4 border-b border-brand-border bg-brand-paper/50">
+                <h2 class="font-medium text-brand-text">Audit program</h2>
+            </div>
+
+            <div class="flex-1 overflow-y-auto py-2">
+                
+                <!-- Phase: Setup -->
+                <div class="mb-4">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Setup</span>
+                        <span class="tabular">4 of 4</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0" aria-label="Completed">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" />
+                                </svg>
+                            </span>
+                            <span class="text-brand-text">Overview</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Profile & members</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Team & materiality</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Tally data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase: Books -->
+                <div class="mb-4">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Books</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Trial balance</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Ledgers</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Day book</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Stock</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase: Classification -->
+                <div class="mb-4">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Classification</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Ledger mapping <span class="text-brand-muted">- approved v3</span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase: Procedures -->
+                <div class="mb-4">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Procedures</span>
+                        <span class="tabular">3 of 5</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Opening balances</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Parties & ageing</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Cash</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left bg-brand-paper border-y border-brand-border">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center"></span>
+                            <span class="text-brand-text flex-1">Transaction scrutiny</span>
+                            <span class="bg-brand-border text-brand-text text-xs px-1.5 rounded-sm tabular shrink-0">12</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center"></span>
+                            <span class="text-brand-text flex-1">Journal entry testing</span>
+                            <span class="bg-brand-border text-brand-text text-xs px-1.5 rounded-sm tabular shrink-0">4</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase: Statements -->
+                <div class="mb-4">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Statements</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Balance sheet</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Profit & loss</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">Notes</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center"></span>
+                            <span class="text-brand-text">Adjustments</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase: Tax -->
+                <div class="mb-4">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Tax</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1.5 shrink-0 w-2 h-2 rounded-full bg-brand-warning ml-[3px]" aria-label="Needs re-run"></span>
+                            <span class="text-brand-text ml-[1px]">GST <span class="text-brand-warning">- needs re-run</span></span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-0.5 shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-brand-red fill-none stroke-current stroke-[3]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                            </span>
+                            <span class="text-brand-text">TDS</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center">
+                                <!-- Partial progress dot inner -->
+                                <span class="w-1.5 h-1.5 bg-brand-muted rounded-full"></span>
+                            </span>
+                            <span class="text-brand-text flex-1">Form 3CD</span>
+                            <span class="text-brand-muted text-xs tabular shrink-0 mt-0.5">41 of 83</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase: Close -->
+                <div class="mb-6">
+                    <div class="px-4 py-1 flex items-center justify-between text-brand-muted text-xs font-medium mb-1">
+                        <span>Close</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center"></span>
+                            <span class="text-brand-text">Findings</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center"></span>
+                            <span class="text-brand-text">Review</span>
+                        </button>
+                        <button class="left-rail-item w-full flex items-start gap-2 px-4 py-1.5 text-left">
+                            <span class="mt-1 shrink-0 w-3.5 h-3.5 rounded-full border-[1.5px] border-brand-muted flex items-center justify-center"></span>
+                            <span class="text-brand-text">Exports</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Rail Footer -->
+            <div class="p-4 border-t border-brand-border text-xs text-brand-muted flex flex-col gap-2 bg-brand-paper/50 mt-auto">
+                <div class="flex items-center justify-between">
+                    <a href="#" class="hover:text-brand-text transition-colors">Inputs</a>
+                    <a href="#" class="hover:text-brand-text transition-colors">Runs</a>
+                </div>
+                <div class="pt-2 border-t border-brand-border/50">
+                    Rule pack it1961 v1.10.0
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN SCROLLABLE AREA -->
+        <main class="flex-1 overflow-y-auto w-full relative">
+            <div class="max-w-[1100px] mx-auto p-6 md:p-10 flex flex-col gap-8 pb-20">
+                
+                <!-- ENGAGEMENT HEADER -->
+                <header class="flex flex-col gap-4">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div class="flex flex-col gap-2">
+                            <!-- Document-like heading -->
+                            <h1 class="font-serif text-3xl md:text-4xl text-brand-text font-semibold tracking-tight leading-none">
+                                Mehta Hardware Traders
+                            </h1>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <span class="text-brand-text font-medium bg-brand-surface border border-brand-border px-2 py-0.5 rounded text-xs">PAN AABFM4821K</span>
+                                <span class="text-brand-muted border border-brand-border px-2 py-0.5 rounded text-xs bg-brand-paper">FY 2025-26</span>
+                                <span class="text-brand-muted border border-brand-border px-2 py-0.5 rounded text-xs bg-brand-paper">AY 2026-27</span>
+                                <span class="text-brand-primary border border-brand-primary/30 bg-brand-primary/5 px-2 py-0.5 rounded text-xs font-medium flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
+                                    In audit
+                                </span>
+                                <span class="text-brand-muted border border-brand-border px-2 py-0.5 rounded text-xs bg-brand-paper tabular">
+                                    Tally data active &middot; snapshot #2
+                                </span>
+                            </div>
+                        </div>
+                        <button class="bg-brand-primary text-brand-surface px-4 py-2 rounded font-medium hover:bg-brand-primary/90 transition-colors shrink-0 whitespace-nowrap active:scale-[0.98]">
+                            Run procedures
+                        </button>
+                    </div>
+                </header>
+
+                <div class="h-px w-full bg-brand-border"></div>
+
+                <!-- GREETING ROW -->
+                <div>
+                    <h2 class="text-lg font-medium text-brand-text">Mehta Hardware Traders, FY 2025-26</h2>
+                    <p class="text-brand-muted mt-1">Last run 2 hours ago by ritu</p>
+                </div>
+
+                <!-- SIGNATURE ELEMENT: AUDIT JOURNEY (LEDGER STYLE) -->
+                <section class="border border-brand-border bg-ledger rounded-sm p-8 pb-10 relative overflow-hidden flex flex-col shadow-sm">
+                    <h3 class="font-serif text-lg font-medium text-brand-text mb-8 tracking-tight">Audit journey</h3>
+                    
+                    <div class="relative w-full overflow-x-auto no-scrollbar">
+                        <div class="min-w-[900px] flex items-start justify-between relative journey-line pt-2 px-4 pb-2">
+                            
+                            <!-- Node 1: Tally data -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20 bg-transparent">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Tally data</span>
+                                    <span class="block text-[10px] text-brand-muted mt-0.5">Imported</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 2: Setup -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Setup</span>
+                                    <span class="block text-[10px] text-brand-muted mt-0.5">Complete</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 3: Mapping -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Mapping</span>
+                                    <span class="block text-[10px] text-brand-muted mt-0.5">Approved</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 4: Opening balances -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-24">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Opening balances</span>
+                                    <span class="block text-[10px] text-brand-success mt-0.5">Matched</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 5: Scrutiny -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Scrutiny</span>
+                                    <span class="block text-[10px] text-brand-muted mt-0.5">Done</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 6: Journal entries -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-24">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Journal entries</span>
+                                    <span class="block text-[10px] text-brand-muted mt-0.5">Done</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 7: Statements -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Statements</span>
+                                    <span class="block text-[10px] text-brand-success mt-0.5">Balanced</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 8: GST (Amber / Stale) -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-warning flex items-center justify-center shrink-0 shadow-[0_0_0_2px_#ffffff,0_0_0_3px_#B7791F]">
+                                    <div class="w-2.5 h-2.5 bg-brand-warning rounded-full"></div>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">GST</span>
+                                    <span class="block text-[10px] text-brand-warning mt-0.5 font-medium">Stale: data changed</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 9: TDS -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-red fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">TDS</span>
+                                    <span class="block text-[10px] text-brand-muted mt-0.5">Done</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 10: Form 3CD (In Progress) -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-24">
+                                <div class="w-8 h-8 rounded-full bg-brand-surface border-[1.5px] border-brand-primary flex items-center justify-center shrink-0 ring-2 ring-brand-primary/10">
+                                    <div class="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-text leading-tight">Form 3CD</span>
+                                    <span class="block text-[10px] text-brand-primary mt-0.5 font-medium tabular">41 of 83 clauses</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 11: Review -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20 opacity-60">
+                                <div class="w-8 h-8 rounded-full bg-brand-paper border border-brand-border flex items-center justify-center shrink-0">
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-muted leading-tight">Review</span>
+                                </div>
+                            </div>
+
+                            <!-- Node 12: Exports -->
+                            <div class="flex flex-col items-center gap-2 relative z-10 w-20 opacity-60">
+                                <div class="w-8 h-8 rounded-full bg-brand-paper border border-brand-border flex items-center justify-center shrink-0">
+                                </div>
+                                <div class="text-center bg-brand-surface/80 px-1 py-0.5">
+                                    <span class="block font-medium text-brand-muted leading-tight">Exports</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEXT STEP PANEL -->
+                <div class="bg-brand-surface border border-brand-border border-l-4 border-l-brand-warning p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 rounded-r-sm">
+                    <div>
+                        <h4 class="font-medium text-brand-text text-base">Next step: Re-run GST reconciliation</h4>
+                        <p class="text-brand-muted mt-1 text-sm">The Tally data changed after the last run, rendering the previous reconciliation stale.</p>
+                    </div>
+                    <button class="bg-brand-surface text-brand-text border border-brand-border px-4 py-2 rounded font-medium hover:bg-brand-paper transition-colors shrink-0">
+                        Run GST
+                    </button>
+                </div>
+
+                <!-- TWO COLUMNS LAYOUT -->
+                <div class="grid grid-cols-1 xl:grid-cols-[1.5fr_1fr] gap-8 items-start">
+                    
+                    <!-- COLUMN 1: Findings to review -->
+                    <section class="flex flex-col gap-4">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-4">
+                            <h3 class="font-serif text-xl font-medium text-brand-text">Findings to review</h3>
+                            <div class="flex gap-3 text-xs tabular">
+                                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-red"></span><span class="text-brand-text font-medium">High</span> <span class="text-brand-muted">3</span></div>
+                                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-warning"></span><span class="text-brand-text font-medium">Medium</span> <span class="text-brand-muted">9</span></div>
+                                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-primary"></span><span class="text-brand-text font-medium">Low</span> <span class="text-brand-muted">14</span></div>
+                                <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-border"></span><span class="text-brand-text font-medium">Info</span> <span class="text-brand-muted">6</span></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col divide-y divide-brand-border bg-brand-surface border border-brand-border rounded-sm">
+                            
+                            <!-- Finding 1 -->
+                            <div class="p-4 hover:bg-brand-paper/50 transition-colors group cursor-pointer">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-2 h-2 rounded-full bg-brand-red shrink-0"></span>
+                                    <div class="flex-1">
+                                        <p class="text-brand-text font-medium group-hover:text-brand-primary transition-colors">Cash payments above the daily limit to one person</p>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs text-brand-muted tabular">
+                                            <span class="bg-brand-paper border border-brand-border px-1.5 py-0.5 rounded">Sec 40A(3)</span>
+                                            <span>&middot;</span>
+                                            <span class="font-medium text-brand-text">₹45,000.00</span>
+                                        </div>
+                                    </div>
+                                    <span class="bg-brand-paper border border-brand-border text-brand-text text-xs px-2 py-1 rounded shrink-0">Open</span>
+                                </div>
+                            </div>
+
+                            <!-- Finding 2 -->
+                            <div class="p-4 hover:bg-brand-paper/50 transition-colors group cursor-pointer">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-2 h-2 rounded-full bg-brand-warning shrink-0"></span>
+                                    <div class="flex-1">
+                                        <p class="text-brand-text font-medium group-hover:text-brand-primary transition-colors">Duplicate supplier invoice INV-2231</p>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs text-brand-muted tabular">
+                                            <span class="bg-brand-paper border border-brand-border px-1.5 py-0.5 rounded">Transaction Scrutiny</span>
+                                            <span>&middot;</span>
+                                            <span class="font-medium text-brand-text">₹1,18,000.00</span>
+                                        </div>
+                                    </div>
+                                    <span class="bg-brand-warning/10 text-brand-warning border border-brand-warning/20 text-xs px-2 py-1 rounded shrink-0">Investigating</span>
+                                </div>
+                            </div>
+
+                            <!-- Finding 3 -->
+                            <div class="p-4 hover:bg-brand-paper/50 transition-colors group cursor-pointer">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-2 h-2 rounded-full bg-brand-warning shrink-0"></span>
+                                    <div class="flex-1">
+                                        <p class="text-brand-text font-medium group-hover:text-brand-primary transition-colors">TDS deducted at lower rate without valid certificate</p>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs text-brand-muted tabular">
+                                            <span class="bg-brand-paper border border-brand-border px-1.5 py-0.5 rounded">Sec 194C</span>
+                                            <span>&middot;</span>
+                                            <span class="font-medium text-brand-text">Aman Constructions</span>
+                                        </div>
+                                    </div>
+                                    <span class="bg-brand-paper border border-brand-border text-brand-text text-xs px-2 py-1 rounded shrink-0">Open</span>
+                                </div>
+                            </div>
+
+                            <!-- Finding 4 -->
+                            <div class="p-4 hover:bg-brand-paper/50 transition-colors group cursor-pointer">
+                                <div class="flex items-start gap-3">
+                                    <span class="mt-1 w-2 h-2 rounded-full bg-brand-primary shrink-0"></span>
+                                    <div class="flex-1">
+                                        <p class="text-brand-text font-medium group-hover:text-brand-primary transition-colors">Unreconciled bank ledger entries older than 90 days</p>
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs text-brand-muted tabular">
+                                            <span class="bg-brand-paper border border-brand-border px-1.5 py-0.5 rounded">HDFC Bank AC-4421</span>
+                                            <span>&middot;</span>
+                                            <span>3 entries</span>
+                                        </div>
+                                    </div>
+                                    <span class="bg-brand-paper border border-brand-border text-brand-text text-xs px-2 py-1 rounded shrink-0">Open</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-brand-paper/50 text-center border-t border-brand-border">
+                                <a href="#" class="text-brand-primary font-medium text-sm hover:underline decoration-brand-primary/50 underline-offset-4">View all 32 findings</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- COLUMN 2: Readiness & Runs -->
+                    <div class="flex flex-col gap-8">
+                        
+                        <!-- Readiness Checklist -->
+                        <section>
+                            <h3 class="font-serif text-xl font-medium text-brand-text mb-4 border-b border-brand-border pb-4">Readiness</h3>
+                            <div class="bg-brand-surface border border-brand-border rounded-sm p-4 flex flex-col gap-3">
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-red fill-none stroke-current stroke-[3] shrink-0" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                    <span class="text-brand-text">Client PAN valid</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-red fill-none stroke-current stroke-[3] shrink-0" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                    <span class="text-brand-text">2 partners added</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-red fill-none stroke-current stroke-[3] shrink-0" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                    <span class="text-brand-text">Profile answered</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-red fill-none stroke-current stroke-[3] shrink-0" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                    <span class="text-brand-text">Tally data active</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-red fill-none stroke-current stroke-[3] shrink-0" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 C 6 15 8 17.5 9 17.5 C 12 12 18 6 20 4.5" /></svg>
+                                    <span class="text-brand-text">Warnings acknowledged</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Recent Runs -->
+                        <section>
+                            <h3 class="font-serif text-xl font-medium text-brand-text mb-4 border-b border-brand-border pb-4">Recent runs</h3>
+                            <div class="flex flex-col gap-3">
+                                
+                                <div class="flex items-start justify-between gap-4 p-3 bg-brand-surface border border-brand-border rounded-sm">
+                                    <div>
+                                        <p class="font-medium text-brand-text">Procedures & Statements</p>
+                                        <p class="text-xs text-brand-muted mt-0.5 tabular">Today, 10:42 AM by ritu</p>
+                                    </div>
+                                    <span class="text-brand-success bg-brand-success/10 border border-brand-success/20 px-2 py-0.5 rounded text-xs font-medium shrink-0">Completed</span>
+                                </div>
+
+                                <div class="flex items-start justify-between gap-4 p-3 bg-brand-surface border border-brand-border rounded-sm">
+                                    <div>
+                                        <p class="font-medium text-brand-text">Ledger mapping rules</p>
+                                        <p class="text-xs text-brand-muted mt-0.5 tabular">Yesterday, 4:15 PM by amit</p>
+                                    </div>
+                                    <span class="text-brand-success bg-brand-success/10 border border-brand-success/20 px-2 py-0.5 rounded text-xs font-medium shrink-0">Completed</span>
+                                </div>
+
+                                <div class="flex items-start justify-between gap-4 p-3 bg-brand-surface border border-brand-border rounded-sm">
+                                    <div>
+                                        <p class="font-medium text-brand-text">Tally data import</p>
+                                        <p class="text-xs text-brand-muted mt-0.5 tabular">Oct 12, 09:00 AM by system</p>
+                                    </div>
+                                    <span class="text-brand-warning bg-brand-warning/10 border border-brand-warning/20 px-2 py-0.5 rounded text-xs font-medium shrink-0">Partial</span>
+                                </div>
+
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Minimal script to handle any generic interactions if needed.
+        // For this static generation, native CSS handles the core states (hover, focus).
+        // The architecture implies a robust React/Vue frontend handling the actual state.
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Focus implementation for custom keybindings indication
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    const searchInput = document.querySelector('input[type="text"]');
+                    if(searchInput) searchInput.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

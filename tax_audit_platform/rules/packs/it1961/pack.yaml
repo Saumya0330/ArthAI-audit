@@ -1,0 +1,24 @@
+pack_id: it1961
+version: "1.10.0"
+title: "Income-tax Act, 1961 - tax audit rule pack"
+act: "ITA1961:S44AB"
+supported_fy:
+  from: 2025-04-01
+  to: 2026-03-31
+release_notes:
+  - "Initial pack (M3): Sec 44AB / 44AD / 44ADA applicability limits and the Form 3CD due date for FY 2025-26."
+  - "1.1.0 (M4): adds the M4 engagement inputs (prior-year source, tolerances, stock inputs, ageing buckets). No statutory parameter changes."
+  - "1.2.0 (M5): adds tags.yaml, the tax-tag vocabulary used by ledger mapping. No parameter or input changes."
+  - "1.3.0 (M6): adds the cash and mode-of-payment limits (Sec 40A(3), 43(1), 269SS, 269T, 269ST), Rule 6DD hint tags and the M6 engagement inputs."
+  - "1.4.0 (M7): adds the journal-entry-testing engagement inputs (no statutory parameters)."
+  - "1.5.0 (M8): adds the financial-statement engagement inputs (entity level, business type, rounding, current tax, appropriation mode, notes text, signatories)."
+  - "1.6.0 (M9): adds the GST parameters (Sec 16(4) cut-off, Rule 37 days, reverse-charge and blocked-credit keywords) and the GST engagement inputs."
+  - "1.7.0 (M9 follow-up): CA reviewer's reverse-charge and blocked-credit keyword lists and the input m9.clause44_exempt_ledgers."
+  - "1.8.0 (M10): adds the TDS rate, threshold, deposit and statement tables, interest and disallowance parameters, and the TDS engagement inputs."
+  - "1.9.0 (M10 follow-up): the tag tds:194T and its rate and threshold rows, and the Sec 194A thresholds for bank / post office and senior-citizen payees."
+  - "1.10.0 (M11): depreciation rates (common Appendix I blocks), half-rate rule, PF/ESI due days, MSMED payment days, Sec 40(b) limits and the inputs for clauses 18, 20(b), 21(c), 22, 25 and 26."
+  - "Later modules add parameter files and input definitions in NEW pack versions."
+review:
+  status: draft
+  reviewer: null
+  reviewed_on: null

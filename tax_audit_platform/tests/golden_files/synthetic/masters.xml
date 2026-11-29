@@ -1,0 +1,175 @@
+<ENVELOPE>
+ <HEADER><VERSION>1</VERSION><STATUS>1</STATUS></HEADER>
+ <BODY>
+  <DATA>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Sharma Electronics" ACTION="Create">
+     <NAME>Sharma Electronics</NAME>
+     <PARENT>Sundry Debtors</PARENT>
+     <PARTYGSTIN>03AABCS1234F1Z5</PARTYGSTIN>
+     <LEDSTATENAME>Punjab</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Gupta Traders" ACTION="Create">
+     <NAME>Gupta Traders</NAME>
+     <PARENT>Sundry Debtors</PARENT>
+     <PARTYGSTIN>07AABCG5678K1Z2</PARTYGSTIN>
+     <LEDSTATENAME>Delhi</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Kaur Enterprises" ACTION="Create">
+     <NAME>Kaur Enterprises</NAME>
+     <PARENT>Sundry Debtors</PARENT>
+     <PARTYGSTIN>03AABCK9012L1Z8</PARTYGSTIN>
+     <LEDSTATENAME>Punjab</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Mehta &amp; Sons" ACTION="Create">
+     <NAME>Mehta &amp; Sons</NAME>
+     <PARENT>Sundry Debtors</PARENT>
+     <PARTYGSTIN>27AABCM3456N1Z1</PARTYGSTIN>
+     <LEDSTATENAME>Maharashtra</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Reddy Distributors" ACTION="Create">
+     <NAME>Reddy Distributors</NAME>
+     <PARENT>Sundry Debtors</PARENT>
+     <PARTYGSTIN>36AABCR7890P1Z4</PARTYGSTIN>
+     <LEDSTATENAME>Telangana</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Singh Hardware" ACTION="Create">
+     <NAME>Singh Hardware</NAME>
+     <PARENT>Sundry Debtors</PARENT>
+     <PARTYGSTIN>03AABCS2468Q1Z6</PARTYGSTIN>
+     <LEDSTATENAME>Punjab</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Bharat Wholesale Supplies" ACTION="Create">
+     <NAME>Bharat Wholesale Supplies</NAME>
+     <PARENT>Sundry Creditors</PARENT>
+     <PARTYGSTIN>06AABCB1357R1Z3</PARTYGSTIN>
+     <LEDSTATENAME>Haryana</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Punjab Steel Works" ACTION="Create">
+     <NAME>Punjab Steel Works</NAME>
+     <PARENT>Sundry Creditors</PARENT>
+     <PARTYGSTIN>03AABCP2468S1Z7</PARTYGSTIN>
+     <LEDSTATENAME>Punjab</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Western Packaging Co" ACTION="Create">
+     <NAME>Western Packaging Co</NAME>
+     <PARENT>Sundry Creditors</PARENT>
+     <PARTYGSTIN>24AABCW3579T1Z9</PARTYGSTIN>
+     <LEDSTATENAME>Gujarat</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Eastern Components Ltd" ACTION="Create">
+     <NAME>Eastern Components Ltd</NAME>
+     <PARENT>Sundry Creditors</PARENT>
+     <PARTYGSTIN>19AABCE4680U1Z0</PARTYGSTIN>
+     <LEDSTATENAME>West Bengal</LEDSTATENAME>
+     <COUNTRYNAME>India</COUNTRYNAME>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="HDFC Bank A/c" ACTION="Create">
+     <NAME>HDFC Bank A/c</NAME>
+     <PARENT>Bank Accounts</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Cash" ACTION="Create">
+     <NAME>Cash</NAME>
+     <PARENT>Cash-in-Hand</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Sales - GST" ACTION="Create">
+     <NAME>Sales - GST</NAME>
+     <PARENT>Sales Accounts</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Purchase - GST" ACTION="Create">
+     <NAME>Purchase - GST</NAME>
+     <PARENT>Purchase Accounts</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="CGST" ACTION="Create">
+     <NAME>CGST</NAME>
+     <PARENT>Duties &amp; Taxes</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="SGST" ACTION="Create">
+     <NAME>SGST</NAME>
+     <PARENT>Duties &amp; Taxes</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="IGST" ACTION="Create">
+     <NAME>IGST</NAME>
+     <PARENT>Duties &amp; Taxes</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Office Rent" ACTION="Create">
+     <NAME>Office Rent</NAME>
+     <PARENT>Indirect Expenses</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Electricity Charges" ACTION="Create">
+     <NAME>Electricity Charges</NAME>
+     <PARENT>Indirect Expenses</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Telephone &amp; Internet" ACTION="Create">
+     <NAME>Telephone &amp; Internet</NAME>
+     <PARENT>Indirect Expenses</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Freight Outward" ACTION="Create">
+     <NAME>Freight Outward</NAME>
+     <PARENT>Indirect Expenses</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Salaries" ACTION="Create">
+     <NAME>Salaries</NAME>
+     <PARENT>Indirect Expenses</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Repairs &amp; Maintenance" ACTION="Create">
+     <NAME>Repairs &amp; Maintenance</NAME>
+     <PARENT>Indirect Expenses</PARENT>
+    </LEDGER>
+   </TALLYMESSAGE>
+  </DATA>
+ </BODY>
+</ENVELOPE>

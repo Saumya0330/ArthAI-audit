@@ -1,0 +1,13 @@
+- generic [ref=e3]:
+  - generic [ref=e4]: "[plugin:vite:import-analysis] Failed to resolve import \"@/features/wizard/WizardDialog\" from \"src/app/router.tsx\". Does the file exist?"
+  - generic [ref=e5]: C:/Users/saumy/Desktop/ArthAI(final)/frontend/src/app/router.tsx:57:65
+  - generic [ref=e6]: "125| path: \"engagements\", 126| element: lazyPage(() => import(\"@/features/engagements/pages/EngagementsPage\")), 127| children: [{ path: \"new\", element: lazyPage(() => import(\"@/features/wizard/WizardDialog\")) }] | ^ 128| }, 129| { path: \"clients\", element: lazyPage(() => import(\"@/features/clients/pages/ClientsPage\")) },"
+  - generic [ref=e7]: at TransformPluginContext._formatError (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49255:41) at TransformPluginContext.error (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49250:16) at normalizeUrl (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64041:23) at process.processTicksAndRejections (node:internal/process/task_queues:105:5) at async file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64173:39 at async Promise.all (index 11) at async TransformPluginContext.transform (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64100:7) at async PluginContainer.transform (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49096:18) at async loadAndTransform (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:51929:27) at async viteTransformMiddleware (file:///C:/Users/saumy/Desktop/ArthAI(final)/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:61881:24
+  - generic [ref=e8]:
+    - text: Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting
+    - code [ref=e9]: server.hmr.overlay
+    - text: to
+    - code [ref=e10]: "false"
+    - text: in
+    - code [ref=e11]: vite.config.ts
+    - text: .

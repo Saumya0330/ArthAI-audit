@@ -1,0 +1,352 @@
+# Income-tax Act, 1961 - references used by the it1961 pack (M3 §4, §5.4).
+# Summaries are OUR words, short, and every entry is [VERIFY] until the CA reviewer signs off.
+# authority_level: 1 statute & subordinate law, 2 ICAI pronouncements, 3 official utilities, 4 secondary.
+- ref_id: "ITA1961:S44AB"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 44AB - Audit of accounts of certain persons carrying on business or profession"
+  citation_text: "Income-tax Act, 1961, s. 44AB (clauses (a) to (e), provisos and Explanation)"
+  summary: "[VERIFY] Tax audit is required when business turnover or professional gross receipts exceed the specified limits (higher business limit where cash receipts and payments are each within the prescribed percentage), and in specified presumptive-scheme cases. The Explanation fixes the 'specified date' for furnishing the report."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S44AD"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 44AD - Special provision for computing profits and gains of business on presumptive basis"
+  citation_text: "Income-tax Act, 1961, s. 44AD(1) and provisos; s. 44AD(4)"
+  summary: "[VERIFY] Presumptive taxation of eligible business with turnover up to the stated limit (higher where cash receipts are within the stated percentage). Sub-section (4) is the opt-out lock-in."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S44ADA"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 44ADA - Special provision for computing profits of certain resident professionals"
+  citation_text: "Income-tax Act, 1961, s. 44ADA(1) and proviso"
+  summary: "[VERIFY] Presumptive taxation of specified professions with gross receipts up to the stated limit (higher where cash receipts are within the stated percentage)."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S139(1)"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 139(1) - Due date for furnishing return of income"
+  citation_text: "Income-tax Act, 1961, s. 139(1), Explanation 2 (due dates by class of assessee)"
+  summary: "[VERIFY] The tax-audit report must be furnished one month before the return due date applicable to the assessee; watch CBDT extensions."
+  effective_from: 2025-04-01
+- ref_id: "ITR1962:R6G"
+  source_type: rule
+  authority_level: 1
+  title: "Income-tax Rules 1962, Rule 6G - Report of audit; Forms 3CA/3CB and 3CD"
+  citation_text: "Income-tax Rules, 1962, r. 6G; Forms 3CA, 3CB, 3CD"
+  summary: "[VERIFY] Prescribes the audit report forms: 3CA when accounts are already audited under another law, otherwise 3CB, each with the Form 3CD statement of particulars."
+  effective_from: 2025-04-01
+
+# Added by M5 (tag vocabulary citations); every summary is [VERIFY] until the CA reviewer signs off.
+- ref_id: "ITA1961:S192"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 192 - TDS on salaries"
+  citation_text: "Income-tax Act, 1961, s. 192"
+  summary: "[VERIFY] Tax is deducted from salary payments at the employee's estimated average rate."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194A"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194A - TDS on interest other than interest on securities"
+  citation_text: "Income-tax Act, 1961, s. 194A"
+  summary: "[VERIFY] Tax is deducted from interest paid, except in the cases the section exempts (for example interest paid to banks)."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194C"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194C - TDS on payments to contractors"
+  citation_text: "Income-tax Act, 1961, s. 194C"
+  summary: "[VERIFY] Tax is deducted from payments under contracts for work (including transport contracts)."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194H"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194H - TDS on commission or brokerage"
+  citation_text: "Income-tax Act, 1961, s. 194H"
+  summary: "[VERIFY] Tax is deducted from commission or brokerage."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194I"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194I - TDS on rent"
+  citation_text: "Income-tax Act, 1961, s. 194I(a) and (b)"
+  summary: "[VERIFY] Tax is deducted from rent; the rate depends on whether the payment is for plant and machinery (a) or land, building and furniture (b)."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194J"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194J - TDS on fees for professional or technical services"
+  citation_text: "Income-tax Act, 1961, s. 194J(a) and (b)"
+  summary: "[VERIFY] Tax is deducted from fees for technical services (a) and from professional fees and similar payments (b)."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194Q"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194Q - TDS on purchase of goods"
+  citation_text: "Income-tax Act, 1961, s. 194Q"
+  summary: "[VERIFY] A buyer above the stated turnover deducts tax on purchases from a resident seller above the stated value."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194R"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194R - TDS on benefits or perquisites"
+  citation_text: "Income-tax Act, 1961, s. 194R"
+  summary: "[VERIFY] Tax is deducted on benefits or perquisites provided in the course of business or profession."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S195"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 195 - TDS on payments to non-residents"
+  citation_text: "Income-tax Act, 1961, s. 195"
+  summary: "[VERIFY] Tax is deducted from sums chargeable to tax paid to a non-resident."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S40a"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 40(a) - Amounts not deductible (TDS default)"
+  citation_text: "Income-tax Act, 1961, s. 40(a)(i) and (ia)"
+  summary: "[VERIFY] Certain payments are not deductible where tax was not deducted or not paid as required."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S40b"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 40(b) - Partners' interest and remuneration"
+  citation_text: "Income-tax Act, 1961, s. 40(b)"
+  summary: "[VERIFY] Limits the deduction for interest and remuneration paid by a firm to its partners."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S40A2b"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 40A(2)(b) - Payments to related persons"
+  citation_text: "Income-tax Act, 1961, s. 40A(2)(b)"
+  summary: "[VERIFY] Expenditure paid to related persons may be restricted to the fair market value."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S40A3"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 40A(3) and (3A) - Cash payments"
+  citation_text: "Income-tax Act, 1961, s. 40A(3), (3A)"
+  summary: "[VERIFY] Cash payments above the stated limit are disallowed."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S43B"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 43B - Deduction on actual payment"
+  citation_text: "Income-tax Act, 1961, s. 43B (including clause (h) for micro and small enterprises)"
+  summary: "[VERIFY] Listed statutory dues and other sums are allowed only when actually paid by the due date for the return."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S36_1_va"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 36(1)(va) - Employees' contributions"
+  citation_text: "Income-tax Act, 1961, s. 36(1)(va)"
+  summary: "[VERIFY] Employees' PF/ESI contributions are allowed only if deposited by the due date under the relevant law."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S37"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 37 - General deduction"
+  citation_text: "Income-tax Act, 1961, s. 37(1) with Explanation 1 and sub-section (2B)"
+  summary: "[VERIFY] Expenditure that is an offence or prohibited by law, or political-party advertisement, is not allowed."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S80G"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 80G - Donations"
+  citation_text: "Income-tax Act, 1961, s. 80G"
+  summary: "[VERIFY] Donations are deductible only within the section's conditions and are not business expenditure."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S32"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 32 - Depreciation"
+  citation_text: "Income-tax Act, 1961, s. 32"
+  summary: "[VERIFY] Depreciation on the block of assets is allowed at the prescribed rates."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:FORM3CD_CL44"
+  source_type: act
+  authority_level: 1
+  title: "Form 3CD clause 44 - GST break-up of expenditure"
+  citation_text: "Form 3CD (Rule 6G), clause 44"
+  summary: "[VERIFY] Reports total expenditure split by supplier registration status under GST."
+  effective_from: 2025-04-01
+- ref_id: "MSMED2006:S15"
+  source_type: act
+  authority_level: 1
+  title: "MSMED Act 2006, Sections 2 and 15 - classification and payment period"
+  citation_text: "Micro, Small and Medium Enterprises Development Act, 2006, ss. 2 and 15"
+  summary: "[VERIFY] Classifies enterprises and fixes the period within which a buyer must pay."
+  effective_from: 2025-04-01
+
+# Added by M6 (cash and mode-of-payment rules); every summary is [VERIFY] until the CA reviewer signs off.
+- ref_id: "ITA1961:S40A3A"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 40A(3A) - Payment in a later year of an expenditure allowed on accrual"
+  citation_text: "Income-tax Act, 1961, s. 40A(3A)"
+  summary: "[VERIFY] Where an expenditure was allowed in an earlier year on accrual and is paid in a later year otherwise than by an account payee cheque, draft or prescribed electronic mode above the limit in a day, the payment is treated as profits of the year of payment."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S43_1"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 43(1) - Actual cost (cash payment proviso)"
+  citation_text: "Income-tax Act, 1961, s. 43(1), Explanation 1 / proviso on payments above the limit in a day otherwise than by account payee mode"
+  summary: "[VERIFY] Expenditure for acquiring an asset that is paid above the stated limit in a day otherwise than by an account payee cheque, draft or prescribed electronic mode is left out of the actual cost."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S269SS"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 269SS - Mode of taking or accepting certain loans, deposits and specified sums"
+  citation_text: "Income-tax Act, 1961, s. 269SS"
+  summary: "[VERIFY] A loan, deposit or specified sum of the stated amount or more (alone, or together with the amount already outstanding from the same person) must not be accepted otherwise than by account payee cheque, draft, or a prescribed electronic mode; certain persons such as the Government and banks are excepted."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S269T"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 269T - Mode of repayment of certain loans or deposits"
+  citation_text: "Income-tax Act, 1961, s. 269T"
+  summary: "[VERIFY] Repayment of a loan or deposit of the stated amount or more (including interest, and together with the amount outstanding with the same person) must not be made otherwise than by account payee cheque, draft or a prescribed electronic mode."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S269ST"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 269ST - Mode of undertaking transactions"
+  citation_text: "Income-tax Act, 1961, s. 269ST"
+  summary: "[VERIFY] No person may receive an amount of the stated figure or more in cash in aggregate from a person in a day, in respect of a single transaction, or in respect of transactions relating to one event or occasion; certain receivers and receipts are excepted."
+  effective_from: 2025-04-01
+
+# Added by M8: the Acts that fix how a firm's profit is shared and the MSE disclosure.
+- ref_id: "PARTNERSHIP1932"
+  source_type: act
+  authority_level: 1
+  title: "Indian Partnership Act 1932 - rights of partners and sharing of profit"
+  citation_text: "Indian Partnership Act, 1932 (profit sharing as per the partnership deed) [VERIFY sections]"
+  summary: "[VERIFY] Partners share profit and loss as the deed provides; the deed ratio is used to appropriate profit when it was not booked."
+  effective_from: 2025-04-01
+- ref_id: "LLP2008"
+  source_type: act
+  authority_level: 1
+  title: "Limited Liability Partnership Act 2008 - sharing of profit"
+  citation_text: "LLP Act, 2008 and the LLP agreement [VERIFY sections]"
+  summary: "[VERIFY] Profit sharing follows the LLP agreement."
+  effective_from: 2025-04-01
+- ref_id: "MSMED2006:S22"
+  source_type: act
+  authority_level: 1
+  title: "MSMED Act 2006, Section 22 - disclosure of dues to micro and small enterprises"
+  citation_text: "Micro, Small and Medium Enterprises Development Act, 2006, s. 22 [VERIFY applicability to non-corporate entities]"
+  summary: "[VERIFY] Dues to micro and small enterprises are disclosed separately from other trade payables."
+  effective_from: 2025-04-01
+
+# Added by M9 (GST); every summary is [VERIFY] until the CA reviewer signs off.
+- ref_id: "CGST:S16_2_AA"
+  source_type: act
+  authority_level: 1
+  title: "CGST Act 2017, Section 16(2)(aa) - ITC only on details communicated through GSTR-2B"
+  citation_text: "Central Goods and Services Tax Act, 2017, s. 16(2)(aa) [VERIFY]"
+  summary: "[VERIFY] Input tax credit is available only if the details of the invoice or debit note furnished by the supplier in GSTR-1 are communicated to the recipient (they appear in GSTR-2B)."
+  effective_from: 2025-04-01
+- ref_id: "CGST:S16_4"
+  source_type: act
+  authority_level: 1
+  title: "CGST Act 2017, Section 16(4) - time limit for taking ITC"
+  citation_text: "Central Goods and Services Tax Act, 2017, s. 16(4) [VERIFY]"
+  summary: "[VERIFY] ITC for an invoice or debit note of a financial year cannot be taken after 30 November following the end of that year (or the date of the annual return, if earlier)."
+  effective_from: 2025-04-01
+- ref_id: "CGST:R36_4"
+  source_type: rule
+  authority_level: 1
+  title: "CGST Rules 2017, Rule 36(4) - ITC restricted to details in GSTR-2B"
+  citation_text: "Central Goods and Services Tax Rules, 2017, rule 36(4) [VERIFY]"
+  summary: "[VERIFY] ITC is restricted to the invoices and debit notes reflected in the recipient's GSTR-2B."
+  effective_from: 2025-04-01
+- ref_id: "CGST:R37"
+  source_type: rule
+  authority_level: 1
+  title: "CGST Rules 2017, Rule 37 with Section 16(2) second proviso - reversal when the supplier is not paid in 180 days"
+  citation_text: "Central Goods and Services Tax Rules, 2017, rule 37 and s. 16(2) second proviso [VERIFY]"
+  summary: "[VERIFY] ITC must be reversed when the value of the supply and the tax is not paid to the supplier within 180 days of the invoice date."
+  effective_from: 2025-04-01
+- ref_id: "CGST:S17_5"
+  source_type: act
+  authority_level: 1
+  title: "CGST Act 2017, Section 17(5) - blocked credits"
+  citation_text: "Central Goods and Services Tax Act, 2017, s. 17(5) [VERIFY]"
+  summary: "[VERIFY] ITC is not available on the goods and services listed in the sub-section (for example motor vehicles with exceptions, food and beverages, club membership, works contract for immovable property, goods lost or given as gifts)."
+  effective_from: 2025-04-01
+- ref_id: "CGST:S9_3_4"
+  source_type: act
+  authority_level: 1
+  title: "CGST Act 2017, Section 9(3) and 9(4) - reverse charge"
+  citation_text: "Central Goods and Services Tax Act, 2017, s. 9(3) and 9(4) [VERIFY]"
+  summary: "[VERIFY] Tax on notified supplies (and, where notified, supplies from unregistered persons) is payable by the recipient."
+  effective_from: 2025-04-01
+
+# Added by M10 (TDS); every summary is [VERIFY] until the CA reviewer signs off.
+- ref_id: "ITA1961:S206AA"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 206AA - Requirement to furnish PAN"
+  citation_text: "Income-tax Act, 1961, s. 206AA [VERIFY]"
+  summary: "[VERIFY] Tax is deducted at the higher of twice the rate in force, the rate in force and 20 per cent when the deductee does not furnish a PAN."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S201_1A"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 201(1A) - Interest on failure to deduct or deposit tax"
+  citation_text: "Income-tax Act, 1961, s. 201(1A) [VERIFY]"
+  summary: "[VERIFY] Simple interest of 1 per cent a month or part of a month when tax is not deducted, and 1.5 per cent when deducted and not deposited."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S197"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 197 - Certificate for deduction at a lower rate"
+  citation_text: "Income-tax Act, 1961, s. 197 [VERIFY]"
+  summary: "[VERIFY] The Assessing Officer may certify deduction at a lower rate or nil."
+  effective_from: 2025-04-01
+- ref_id: "ITR1962:R30"
+  source_type: rule
+  authority_level: 1
+  title: "Income-tax Rules 1962, Rule 30 - Time and mode of payment to the Government of tax deducted at source"
+  citation_text: "Income-tax Rules, 1962, rule 30 [VERIFY]"
+  summary: "[VERIFY] Tax deducted is deposited by the 7th of the following month; for March, by 30 April."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S200_3"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 200(3) - Statements of tax deducted"
+  citation_text: "Income-tax Act, 1961, s. 200(3) and Rule 31A [VERIFY]"
+  summary: "[VERIFY] Quarterly statements (24Q, 26Q, 27Q, 27EQ) are furnished by the due dates."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S40a_ia"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 40(a)(i) and (ia) - Disallowance for default in deducting or depositing tax"
+  citation_text: "Income-tax Act, 1961, s. 40(a)(i), (ia) [VERIFY]"
+  summary: "[VERIFY] 30 per cent of sums payable to residents (100 per cent for non-residents) is disallowed on default; allowed in the year the tax is deposited."
+  effective_from: 2025-04-01
+- ref_id: "ITA1961:S194C6"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194C(6) - Transporters furnishing PAN"
+  citation_text: "Income-tax Act, 1961, s. 194C(6) [VERIFY]"
+  summary: "[VERIFY] No deduction from a transporter owning up to ten goods carriages who furnishes PAN and a declaration."
+  effective_from: 2025-04-01
+
+- ref_id: "ITA1961:S194T"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 194T - Payments by a firm to its partners"
+  citation_text: "Income-tax Act, 1961, s. 194T (inserted by the Finance (No. 2) Act, 2024, from 1 April 2025) [VERIFY]"
+  summary: "[VERIFY] A firm or LLP deducts tax at 10 per cent from salary, remuneration, commission, bonus and interest credited or paid to a partner when the total in the year exceeds Rs 20,000."
+  effective_from: 2025-04-01
+
+# Added by M11 (clause 25). [VERIFY] until the CA reviewer signs off.
+- ref_id: "ITA1961:S41_1"
+  source_type: act
+  authority_level: 1
+  title: "Income-tax Act 1961, Section 41(1) - Profits chargeable on remission or recovery of a trading liability"
+  citation_text: "Income-tax Act, 1961, s. 41(1)"
+  summary: "[VERIFY] An amount earlier allowed as a loss, expenditure or trading liability that is later remitted, ceased or recovered is chargeable as business income of that year."
+  effective_from: 2025-04-01

@@ -1,0 +1,46 @@
+# Sec 44AB applicability facts (M3 §5.4). All values [VERIFY]: unverified until a CA reviewer signs.
+# Decimals are QUOTED strings - a bare 0.05 would become a YAML float and the loader rejects it.
+- key: sec44ab.business_turnover_limit
+  type: money
+  scope: fy
+  description: "Business turnover above which a tax audit is required (Sec 44AB(a))."
+  verify_status: unverified
+  values:
+    - value: "10000000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AB"]
+      note: "Rs 1 crore"
+- key: sec44ab.business_turnover_limit_low_cash
+  type: money
+  scope: fy
+  description: "Higher business turnover limit when cash receipts and cash payments are each within the cash ratio limit (Sec 44AB(a) proviso)."
+  verify_status: unverified
+  values:
+    - value: "100000000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AB"]
+      note: "Rs 10 crore"
+- key: sec44ab.cash_ratio_limit_pct
+  type: percent
+  scope: fy
+  description: "Maximum share (percent) of cash in total receipts and in total payments for the higher business limit to apply."
+  verify_status: unverified
+  values:
+    - value: "5.0000"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AB"]
+      note: "5 percent"
+- key: sec44ab.profession_receipts_limit
+  type: money
+  scope: fy
+  description: "Gross receipts in profession above which a tax audit is required (Sec 44AB(b))."
+  verify_status: unverified
+  values:
+    - value: "5000000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AB"]
+      note: "Rs 50 lakh"

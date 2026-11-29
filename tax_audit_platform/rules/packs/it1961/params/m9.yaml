@@ -1,0 +1,45 @@
+# GST parameters (M9 section 4). All values [VERIFY]: unverified until a CA reviewer signs.
+- key: gst.itc_time_limit_month_day
+  type: text
+  scope: fy
+  description: "Month and day (MM-DD) after the end of the financial year after which ITC of that year cannot be taken (Sec 16(4))."
+  verify_status: unverified
+  values:
+    - value: "11-30"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["CGST:S16_4"]
+      note: "30 November; a credit taken ON the date is in time"
+- key: gst.rule37_days
+  type: days
+  scope: fy
+  description: "Days after the invoice date within which the supplier must be paid, failing which ITC is reversed (Rule 37)."
+  verify_status: unverified
+  values:
+    - value: 180
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["CGST:R37"]
+      note: "180 days; the rule tests 'more than'"
+- key: gst.rcm_service_keywords
+  type: list
+  scope: fy
+  description: "Keywords of services notified for reverse charge, matched against the expense ledger name and the narration (a lead, never a conclusion: eligibility depends on facts, HSN/SAC and end use)."
+  verify_status: unverified
+  values:
+    - value: ["advocate", "senior advocate", "legal fees", "legal", "arbitral tribunal", "legal consultancy", "sponsorship", "government", "municipal", "local authority", "royalty", "mining lease", "spectrum", "licence fee", "director sitting", "director remuneration", "director fee", "goods transport", "gta", "lorry", "truck hire", "freight", "consignment note", "security agency", "security service", "manpower", "recovery agent", "rent a cab", "motor vehicle rent", "overseas freight", "import of service"]
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["CGST:S9_3_4"]
+      note: "list from the CA reviewer (legal, sponsorship, government, director, goods transport, security, manpower, recovery, renting of motor vehicle, import of service)"
+- key: gst.blocked_17_5_keywords
+  type: list
+  scope: fy
+  description: "Keywords of goods and services on which ITC is blocked, matched against the expense ledger name and the narration (a lead, never a conclusion: the exceptions in the section need facts and end use)."
+  verify_status: unverified
+  values:
+    - value: ["car", "motor car", "jeep", "suv", "two wheeler", "bike", "scooter", "vehicle", "vessel", "aircraft", "motor vehicle", "food", "meal", "lunch", "dinner", "snacks", "tea", "coffee", "catering", "restaurant", "hotel", "accommodation", "guest house", "banquet", "club", "gym", "fitness", "health club", "membership fee", "membership", "health insurance", "life insurance", "beauty", "leave travel", "lta", "ltc", "employee travel", "holiday home", "works contract", "construction", "civil work", "renovation", "repair building", "immovable property", "architect", "interior", "personal", "gift", "free sample", "sample", "lost", "stolen", "destroyed", "written off", "obsolete", "spoiled", "expiry"]
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["CGST:S17_5"]
+      note: "list from the CA reviewer (vehicles, food and hospitality, club and health, employee travel, works contract and construction, personal use, gifts, samples and lost or destroyed goods)"

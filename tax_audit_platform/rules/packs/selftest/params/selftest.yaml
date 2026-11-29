@@ -1,0 +1,16 @@
+- key: selftest.large_voucher_threshold
+  type: money
+  scope: transaction_date
+  description: "Vouchers with a larger total than this are listed by SELFTEST.LARGE_VOUCHER (a test value, not a legal threshold)."
+  verify_status: unverified
+  values:
+    - value: "5000.00"
+      effective_from: 2024-04-01
+      effective_to: 2025-09-30
+      citations: ["SA500"]
+      note: "test value - first window"
+    - value: "3000.00"
+      effective_from: 2025-10-01
+      effective_to: null
+      citations: ["SA500"]
+      note: "test value - second window (exercises transaction-date scoping)"

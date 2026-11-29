@@ -1,0 +1,63 @@
+# Engagement inputs of M7 journal entry testing (M7 section 5): every threshold is auditor judgement, none is statutory.
+- key: m7.period_end_days
+  label: "Period-end window (days)"
+  type: integer
+  default: 7
+  help: "Entries dated in the last this-many days of the financial year carry the PERIOD_END attribute."
+  citations: ["SA240"]
+- key: m7.books_close_date
+  label: "Books close date"
+  type: date
+  default: "$derived"
+  help: "Entries recorded after this date are post-closing. Defaults to the financial year end."
+  citations: ["SA240"]
+- key: m7.high_value_threshold
+  label: "High-value threshold"
+  type: money
+  default: "$derived"
+  help: "Defaults to performance materiality when entered, otherwise 500000.00."
+  citations: ["SA240", "SA320"]
+- key: m7.score_threshold
+  label: "Score threshold"
+  type: integer
+  default: 3
+  help: "An entry with at least this many risk attributes becomes a finding."
+  citations: ["SA240"]
+- key: m7.seldom_used_max_entries
+  label: "Seldom-used ledger: maximum entries"
+  type: integer
+  default: 3
+  help: "A ledger with this many entries or fewer in the year is seldom used."
+  citations: ["SA240"]
+- key: m7.rare_user_max_share_pct
+  label: "Rare user: maximum share of entries (%)"
+  type: percent
+  default: "5.0000"
+  help: "A user who made this share of the year's entries or less is rare. Only available when the books carry user names."
+  citations: ["SA240"]
+- key: m7.reversal_window_days
+  label: "Reversal window (days)"
+  type: integer
+  default: 15
+  help: "An equal-and-opposite voucher within this many days reverses an entry."
+  citations: ["SA240"]
+- key: m7.benford_min_population
+  label: "Benford: minimum number of lines per head"
+  type: integer
+  default: 300
+  help: "Heads with fewer lines are not tested against Benford's law."
+  citations: ["NIGRINI:BENFORD"]
+- key: m7.cluster_min_lines
+  label: "Round / ending-digit cluster: minimum lines in a group"
+  type: integer
+  default: 10
+  help: "A user or head needs at least this many lines before its share of round or patterned amounts is compared with the population's."
+  citations: ["SA240"]
+- key: m7.authorised_journal_users
+  label: "Users authorised to post journals"
+  type: table
+  table_columns:
+    - {name: user_name, type: text}
+  default: []
+  help: "When filled, journals posted by anyone else carry the RARE_USER attribute."
+  citations: ["SA240"]

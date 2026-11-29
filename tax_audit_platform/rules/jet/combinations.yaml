@@ -1,0 +1,46 @@
+# Unusual head / tag combinations for journal entry testing (M7 section 6.3). Product data, versioned with the repository:
+# changing it changes the findings of every engagement, so review it like pack data. [VERIFY] with the CA reviewer.
+# A selector matches a ledger when its mapping head matches one of `heads` ("*" at the end = any head with that prefix)
+# or it carries one of `tags`. A voucher matches a combination when one of its DEBIT lines matches `debit` and one of
+# its CREDIT lines matches `credit`.
+combinations:
+  - code: CAPITAL_TO_REVENUE
+    description: "Capital or partner account debited against revenue"
+    debit: {heads: ["BS.OF.CAPITAL", "BS.OF.CURRENT", "EQ.DRAWINGS"], tags: [partner_capital, partner_current, drawings]}
+    credit: {heads: ["PL.REV.*"]}
+  - code: EXPENSE_FROM_OWNER_OR_LOAN
+    description: "Expense debited against capital, partner or loan accounts (expenses paid by owners outside the bank and cash books)"
+    debit: {heads: ["PL.EXP.*"]}
+    credit: {heads: ["BS.OF.CAPITAL", "BS.OF.CURRENT"], tags: [partner_capital, partner_current, loan_taken_secured, loan_taken_unsecured]}
+  - code: LOAN_TO_REVENUE
+    description: "Loan taken debited against revenue"
+    debit: {tags: [loan_taken_secured, loan_taken_unsecured]}
+    credit: {heads: ["PL.REV.*"]}
+  - code: ASSET_FROM_EXPENSE
+    description: "Fixed asset debited against an expense (capitalisation of expenses)"
+    debit: {heads: ["BS.NCA.PPE", "BS.NCA.INTANGIBLES", "BS.NCA.CWIP"], tags: [fixed_asset, cwip]}
+    credit: {heads: ["PL.EXP.*"]}
+  - code: EXPENSE_TO_RECEIVABLES
+    description: "Expense debited against trade receivables (write-off through a journal)"
+    debit: {heads: ["PL.EXP.*"]}
+    credit: {heads: ["BS.CA.TRADE_RECEIVABLES"]}
+  - code: PAYABLES_TO_REVENUE
+    description: "Trade payables debited against revenue (liability written back to income)"
+    debit: {heads: ["BS.CL.TRADE_PAYABLES"]}
+    credit: {heads: ["PL.REV.*"]}
+  - code: CASH_TO_OTHER_INCOME
+    description: "Cash debited against other income"
+    debit: {tags: [cash]}
+    credit: {heads: ["PL.REV.OTHER_INCOME"]}
+  - code: SUSPENSE_DEBIT_WITH_PL
+    description: "Suspense debited against a profit and loss head"
+    debit: {heads: ["SYS.SUSPENSE"], tags: [suspense]}
+    credit: {heads: ["PL.*"]}
+  - code: SUSPENSE_CREDIT_WITH_PL
+    description: "Suspense credited against a profit and loss head"
+    debit: {heads: ["PL.*"]}
+    credit: {heads: ["SYS.SUSPENSE"], tags: [suspense]}
+  - code: INVENTORY_FROM_PL
+    description: "Inventories debited against a profit and loss head (stock adjustment by journal)"
+    debit: {heads: ["BS.CA.INVENTORIES"], tags: [stock]}
+    credit: {heads: ["PL.*"]}

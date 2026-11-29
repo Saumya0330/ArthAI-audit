@@ -1,0 +1,355 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - banner:
+        - generic:
+          - link:
+            - /url: /
+            - generic: ArthAI
+          - navigation:
+            - link:
+              - /url: /
+              - text: Home
+            - link:
+              - /url: /engagements
+              - text: Engagements
+            - link:
+              - /url: /clients
+              - text: Clients
+            - link:
+              - /url: /library
+              - text: Library
+        - generic:
+          - button:
+            - generic: Search or jump to…
+            - generic: Ctrl K
+          - button:
+            - generic: New engagement
+          - button
+          - button:
+            - generic: A
+            - generic: auditor@dev.local
+      - generic:
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Engagements
+                - generic: Every tax audit in the firm, newest activity first.
+              - generic:
+                - button: New engagement
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Search client name or PAN
+                  - generic:
+                    - generic: Status
+                    - combobox
+                  - generic:
+                    - generic: Year
+                    - combobox
+                - generic:
+                  - button
+                  - button
+              - generic:
+                - table:
+                  - caption: Engagements
+                  - rowgroup:
+                    - row:
+                      - columnheader: Client
+                      - columnheader: Constitution
+                      - columnheader: Year
+                      - columnheader: Assessment year
+                      - columnheader: Status
+                      - columnheader: Tally data
+                      - columnheader: Updated
+                  - rowgroup:
+                    - row:
+                      - cell:
+                        - generic:
+                          - generic: Mehta Hardware Traders
+                          - generic: AABFM4821K
+                      - cell: Partnership firm
+                      - cell: FY 2025-26
+                      - cell: AY 2026-27
+                      - cell:
+                        - generic: Active
+                      - cell: Not loaded
+                      - cell: 28 Nov 2026
+                    - row:
+                      - cell:
+                        - generic:
+                          - generic: Dev Traders (Partnership)
+                          - generic: AABFD1234Q
+                      - cell: Partnership firm
+                      - cell: FY 2025-26
+                      - cell: AY 2026-27
+                      - cell:
+                        - generic: Active
+                      - cell: Not loaded
+                      - cell: 28 Nov 2026
+              - generic:
+                - generic: 1–2 of 2
+                - generic:
+                  - button [disabled]: Previous
+                  - button [disabled]: Next
+    - region "Notifications alt+T"
+    - generic:
+      - button
+  - dialog "New engagement" [ref=f6e2]:
+    - banner [ref=f6e3]:
+      - generic [ref=f6e4]:
+        - generic [ref=f6e5]: ArthAI
+        - heading "New engagement" [level=2] [ref=f6e7]
+        - generic [ref=f6e151]: — Mehta Hardware Traders
+      - button "Close wizard" [ref=f6e8] [cursor=pointer]
+    - generic [ref=f6e12]:
+      - complementary [ref=f6e13]:
+        - list "Steps" [ref=f6e14]:
+          - listitem [ref=f6e15]:
+            - button "Complete Client PAN or existing client" [ref=f6e87] [cursor=pointer]:
+              - img "Complete" [ref=f6e88]
+              - generic [ref=f6e18]:
+                - generic [ref=f6e19]: Client
+                - generic [ref=f6e20]: PAN or existing client
+          - listitem [ref=f6e21]:
+            - button "Complete Details Name and address" [ref=f6e152] [cursor=pointer]:
+              - img "Complete" [ref=f6e153]
+              - generic [ref=f6e24]:
+                - generic [ref=f6e25]: Details
+                - generic [ref=f6e26]: Name and address
+          - listitem [ref=f6e27]:
+            - button "Complete GST Registrations" [ref=f6e197] [cursor=pointer]:
+              - img "Complete" [ref=f6e198]
+              - generic [ref=f6e30]:
+                - generic [ref=f6e31]: GST
+                - generic [ref=f6e32]: Registrations
+          - listitem [ref=f6e33]:
+            - button "Complete Year Financial year" [ref=f6e240] [cursor=pointer]:
+              - img "Complete" [ref=f6e241]
+              - generic [ref=f6e36]:
+                - generic [ref=f6e37]: Year
+                - generic [ref=f6e38]: Financial year
+          - listitem [ref=f6e39]:
+            - button "5 Team and profile People and declarations" [ref=f6e40] [cursor=pointer]:
+              - generic [ref=f6e41]: "5"
+              - generic [ref=f6e42]:
+                - generic [ref=f6e43]: Team and profile
+                - generic [ref=f6e44]: People and declarations
+          - listitem [ref=f6e45]:
+            - button "6 Tally data Upload the export" [disabled] [ref=f6e46]:
+              - generic [ref=f6e47]: "6"
+              - generic [ref=f6e48]:
+                - generic [ref=f6e49]: Tally data
+                - generic [ref=f6e50]: Upload the export
+      - main [ref=f6e51]:
+        - generic [ref=f6e52]:
+          - generic [ref=f6e54]:
+            - paragraph [ref=f6e55]: Step 5 of 6
+            - heading "Team and profile" [level=1] [ref=f6e243]
+          - generic [ref=f6e244]:
+            - generic [ref=f6e245]:
+              - heading "Engagement team and materiality" [level=2] [ref=f6e246]
+              - generic [ref=f6e247]:
+                - generic [ref=f6e248]:
+                  - generic [ref=f6e249]:
+                    - generic [ref=f6e250]:
+                      - generic [ref=f6e251]:
+                        - heading "Engagement team" [level=3] [ref=f6e252]
+                        - generic [ref=f6e253]: Not entered
+                      - paragraph [ref=f6e256]: engagement.team
+                    - button "History of Engagement team" [ref=f6e257] [cursor=pointer]
+                  - paragraph [ref=f6e262]: Who performed and who reviewed the work (SA 230).
+                  - generic [ref=f6e263]:
+                    - table [ref=f6e265]:
+                      - rowgroup [ref=f6e266]:
+                        - row [ref=f6e457]:
+                          - columnheader "Person" [ref=f6e458]
+                          - columnheader "Role" [ref=f6e269]
+                          - columnheader "Actions" [ref=f6e270]
+                      - rowgroup [ref=f6e271]:
+                        - row [ref=f6e461]:
+                          - cell "Choose a person" [ref=f6e462]:
+                            - combobox [ref=f6e463]:
+                              - option "Choose a person" [selected]
+                              - option "auditor@dev.local"
+                          - cell "Choose" [ref=f6e464]:
+                            - combobox [ref=f6e465]:
+                              - option "Choose" [selected]
+                              - option "Preparer"
+                              - option "Reviewer"
+                              - option "Partner"
+                          - cell [ref=f6e466]:
+                            - button "Remove row 1" [ref=f6e467] [cursor=pointer]
+                    - generic [ref=f6e274]:
+                      - button "Add row" [active] [ref=f6e275] [cursor=pointer]
+                      - generic [ref=f6e277]:
+                        - button "Discard" [ref=f6e471] [cursor=pointer]
+                        - button "Save table" [ref=f6e472] [cursor=pointer]
+                  - paragraph [ref=f6e278]: "Reference: SA230"
+                - generic [ref=f6e279]:
+                  - generic [ref=f6e280]:
+                    - generic [ref=f6e281]:
+                      - generic [ref=f6e282]:
+                        - heading "Basis for materiality" [level=3] [ref=f6e283]
+                        - generic [ref=f6e284]: Not entered
+                      - paragraph [ref=f6e287]: materiality.basis_note
+                    - button "History of Basis for materiality" [ref=f6e288] [cursor=pointer]
+                  - paragraph [ref=f6e293]: Document how the materiality figures were arrived at (SA 230).
+                  - generic [ref=f6e294]:
+                    - textbox "Basis for materiality" [ref=f6e296]
+                    - button "Save" [disabled]
+                  - paragraph [ref=f6e297]: "Reference: SA230, SA320"
+                - generic [ref=f6e298]:
+                  - generic [ref=f6e299]:
+                    - generic [ref=f6e300]:
+                      - generic [ref=f6e301]:
+                        - heading "Overall materiality" [level=3] [ref=f6e302]
+                        - generic [ref=f6e303]: Not entered
+                      - paragraph [ref=f6e306]: materiality.overall
+                    - button "History of Overall materiality" [ref=f6e307] [cursor=pointer]
+                  - paragraph [ref=f6e312]: Auditor's judgement (SA 320). Used for severity and triage; never a statutory number.
+                  - generic [ref=f6e313]:
+                    - generic [ref=f6e314]:
+                      - generic: ₹
+                      - textbox "Overall materiality" [ref=f6e315]
+                    - button "Save" [disabled]
+                  - paragraph [ref=f6e316]: "Reference: SA320"
+                - generic [ref=f6e317]:
+                  - generic [ref=f6e318]:
+                    - generic [ref=f6e319]:
+                      - generic [ref=f6e320]:
+                        - heading "Performance materiality" [level=3] [ref=f6e321]
+                        - generic [ref=f6e322]: Not entered
+                      - paragraph [ref=f6e325]: materiality.performance
+                    - button "History of Performance materiality" [ref=f6e326] [cursor=pointer]
+                  - paragraph [ref=f6e331]: Auditor's judgement (SA 320).
+                  - generic [ref=f6e332]:
+                    - generic [ref=f6e333]:
+                      - generic: ₹
+                      - textbox "Performance materiality" [ref=f6e334]
+                    - button "Save" [disabled]
+                  - paragraph [ref=f6e335]: "Reference: SA320"
+            - generic [ref=f6e336]:
+              - heading "Profile" [level=2] [ref=f6e337]
+              - generic [ref=f6e338]:
+                - paragraph [ref=f6e339]: These are the client's declarations; applicability is computed from the books in Form 3CD.
+                - group [ref=f6e340]:
+                  - generic [ref=f6e341]:
+                    - generic [ref=f6e342]: Activity
+                    - combobox [ref=f6e344]:
+                      - option "Business"
+                      - option "Profession"
+                      - option "Both"
+                      - option "Not known" [selected]
+                    - paragraph [ref=f6e345]: Business, profession, or both.
+                  - generic [ref=f6e347]:
+                    - generic [ref=f6e348]: Presumptive scheme
+                    - combobox [ref=f6e350]:
+                      - option "None"
+                      - option "44AD"
+                      - option "44ADA"
+                      - option "44AE"
+                      - option "44BB"
+                      - option "44BBB"
+                      - option "Not known" [selected]
+                    - paragraph [ref=f6e351]: The scheme the client says it follows, if any.
+                  - generic [ref=f6e352]:
+                    - generic [ref=f6e353]: Tax regime
+                    - combobox [ref=f6e355]:
+                      - option "New regime (default)"
+                      - option "Opted out (old regime)"
+                      - option "Not applicable"
+                      - option "Not known" [selected]
+                    - paragraph [ref=f6e356]: As opted by the client for this year.
+                  - generic [ref=f6e357]:
+                    - generic [ref=f6e358]: Declared turnover
+                    - textbox "Declared turnover" [ref=f6e360]
+                    - paragraph [ref=f6e361]: Rupees, as declared.
+                  - generic [ref=f6e362]:
+                    - generic [ref=f6e363]: Declared gross receipts
+                    - textbox "Declared gross receipts" [ref=f6e365]
+                    - paragraph [ref=f6e366]: For professions.
+                - group [ref=f6e367]:
+                  - generic [ref=f6e368]:
+                    - generic [ref=f6e369]:
+                      - paragraph [ref=f6e370]: Cash receipts within the limit for the higher turnover threshold?
+                      - paragraph [ref=f6e371]: Aggregate cash receipts as declared by the client.
+                    - group "Cash receipts within the limit for the higher turnover threshold?" [ref=f6e372]:
+                      - radio "Yes" [ref=f6e373] [cursor=pointer]
+                      - radio "No" [ref=f6e374] [cursor=pointer]
+                      - radio "Not known" [checked] [ref=f6e375] [cursor=pointer]
+                  - generic [ref=f6e376]:
+                    - generic [ref=f6e377]:
+                      - paragraph [ref=f6e378]: Cash payments within the limit for the higher turnover threshold?
+                      - paragraph [ref=f6e379]: Aggregate cash payments as declared by the client.
+                    - group "Cash payments within the limit for the higher turnover threshold?" [ref=f6e380]:
+                      - radio "Yes" [ref=f6e381] [cursor=pointer]
+                      - radio "No" [ref=f6e382] [cursor=pointer]
+                      - radio "Not known" [checked] [ref=f6e383] [cursor=pointer]
+                  - generic [ref=f6e384]:
+                    - generic [ref=f6e385]:
+                      - paragraph [ref=f6e386]: Profit declared below the presumptive rate?
+                      - paragraph [ref=f6e387]: Only relevant when a presumptive scheme applies.
+                    - group "Profit declared below the presumptive rate?" [ref=f6e388]:
+                      - radio "Yes" [ref=f6e389] [cursor=pointer]
+                      - radio "No" [ref=f6e390] [cursor=pointer]
+                      - radio "Not known" [checked] [ref=f6e391] [cursor=pointer]
+                  - generic [ref=f6e392]:
+                    - generic [ref=f6e393]:
+                      - paragraph [ref=f6e394]: Section 44AD(4) applies?
+                      - paragraph [ref=f6e395]: The client opted out of 44AD within the lock-in period.
+                    - group "Section 44AD(4) applies?" [ref=f6e396]:
+                      - radio "Yes" [ref=f6e397] [cursor=pointer]
+                      - radio "No" [ref=f6e398] [cursor=pointer]
+                      - radio "Not known" [checked] [ref=f6e399] [cursor=pointer]
+                  - generic [ref=f6e400]:
+                    - generic [ref=f6e401]:
+                      - paragraph [ref=f6e402]: Income exceeds the basic exemption limit?
+                      - paragraph [ref=f6e403]: As declared by the client.
+                    - group "Income exceeds the basic exemption limit?" [ref=f6e404]:
+                      - radio "Yes" [ref=f6e405] [cursor=pointer]
+                      - radio "No" [ref=f6e406] [cursor=pointer]
+                      - radio "Not known" [checked] [ref=f6e407] [cursor=pointer]
+                  - generic [ref=f6e408]:
+                    - generic [ref=f6e409]:
+                      - paragraph [ref=f6e410]: Accounts audited under another law?
+                      - paragraph [ref=f6e411]: For example a co-operative societies Act or a trust Act.
+                    - group "Accounts audited under another law?" [ref=f6e412]:
+                      - radio "Yes" [ref=f6e413] [cursor=pointer]
+                      - radio "No" [ref=f6e414] [cursor=pointer]
+                      - radio "Not known" [checked] [ref=f6e415] [cursor=pointer]
+                - generic [ref=f6e416]:
+                  - generic [ref=f6e417]: Notes
+                  - textbox "Notes" [ref=f6e419]
+                - generic [ref=f6e420]:
+                  - button "Discard changes" [disabled]
+                  - button "Save profile" [ref=f6e421] [cursor=pointer]
+            - generic [ref=f6e422]:
+              - heading "Members" [level=2] [ref=f6e423]
+              - generic [ref=f6e425]:
+                - generic [ref=f6e427]:
+                  - button "Add member" [ref=f6e428] [cursor=pointer]
+                  - button "Choose columns" [ref=f6e430] [cursor=pointer]
+                  - button "Toggle row density" [ref=f6e433] [cursor=pointer]
+                - table "Members" [ref=f6e437]:
+                  - caption [ref=f6e438]: Members
+                  - rowgroup [ref=f6e439]:
+                    - row [ref=f6e440]:
+                      - columnheader "Name" [ref=f6e441]
+                      - columnheader "PAN" [ref=f6e442]
+                      - columnheader "Role" [ref=f6e443]
+                      - columnheader "Share" [ref=f6e444]
+                      - columnheader "Working" [ref=f6e445]
+                      - columnheader "Interest per deed" [ref=f6e446]
+                      - columnheader "Capital ledger" [ref=f6e447]
+                      - columnheader [ref=f6e448]
+                  - rowgroup [ref=f6e449]:
+                    - row [ref=f6e450]:
+                      - cell [ref=f6e451]:
+                        - generic [ref=f6e452]:
+                          - heading "No members yet" [level=3] [ref=f6e453]
+                          - paragraph [ref=f6e454]: A partnership firm needs at least 2 partners.
+            - button "Continue to Tally data" [ref=f6e456] [cursor=pointer]

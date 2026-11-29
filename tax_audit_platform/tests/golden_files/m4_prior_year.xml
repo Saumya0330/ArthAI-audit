@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ENVELOPE>
+ <HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER>
+ <BODY>
+  <DATA>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <COMPANY NAME="M4 Cases Co">
+          <GUID>co-m4py</GUID>
+          <STARTINGFROM>20240401</STARTINGFROM>
+          <ENDINGAT>20250331</ENDINGAT>
+    </COMPANY>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Cash">
+          <PARENT>Cash-in-Hand</PARENT>
+          <GUID>pled-1</GUID>
+          <OPENINGBALANCE>-5000.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="HDFC Bank">
+          <PARENT>Bank Accounts</PARENT>
+          <GUID>pled-2</GUID>
+          <OPENINGBALANCE>-99000.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Stock in Hand">
+          <PARENT>Stock-in-Hand</PARENT>
+          <GUID>pled-3</GUID>
+          <OPENINGBALANCE>-30000.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Debtor A">
+          <PARENT>Sundry Debtors</PARENT>
+          <GUID>pled-4</GUID>
+          <OPENINGBALANCE>-4000.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Old Debtor A/c">
+          <PARENT>Sundry Debtors</PARENT>
+          <GUID>pled-5</GUID>
+          <OPENINGBALANCE>-2500.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Proprietor Capital">
+          <PARENT>Capital Account</PARENT>
+          <GUID>pled-6</GUID>
+          <OPENINGBALANCE>136500.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Interest Received">
+          <PARENT>Indirect Incomes</PARENT>
+          <GUID>pled-7</GUID>
+          <OPENINGBALANCE>1000.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+   <TALLYMESSAGE xmlns:UDF="TallyUDF">
+    <LEDGER NAME="Retired Loan">
+          <PARENT>Loans (Liability)</PARENT>
+          <GUID>pled-8</GUID>
+          <OPENINGBALANCE>3000.00</OPENINGBALANCE>
+          <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>
+    </LEDGER>
+   </TALLYMESSAGE>
+  </DATA>
+ </BODY>
+</ENVELOPE>

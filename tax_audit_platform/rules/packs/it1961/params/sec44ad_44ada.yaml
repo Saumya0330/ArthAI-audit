@@ -1,0 +1,45 @@
+# Presumptive-scheme limits (M3 §5.4). All [VERIFY].
+- key: sec44ad.turnover_limit
+  type: money
+  scope: fy
+  description: "Turnover limit for the Sec 44AD presumptive scheme."
+  verify_status: unverified
+  values:
+    - value: "20000000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AD"]
+      note: "Rs 2 crore"
+- key: sec44ad.turnover_limit_low_cash
+  type: money
+  scope: fy
+  description: "Higher Sec 44AD turnover limit when cash receipts are within the stated percentage."
+  verify_status: unverified
+  values:
+    - value: "30000000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44AD"]
+      note: "Rs 3 crore"
+- key: sec44ada.receipts_limit
+  type: money
+  scope: fy
+  description: "Gross-receipts limit for the Sec 44ADA presumptive scheme (specified professions)."
+  verify_status: unverified
+  values:
+    - value: "5000000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44ADA"]
+      note: "Rs 50 lakh"
+- key: sec44ada.receipts_limit_low_cash
+  type: money
+  scope: fy
+  description: "Higher Sec 44ADA limit when cash receipts are within the stated percentage."
+  verify_status: unverified
+  values:
+    - value: "7500000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S44ADA"]
+      note: "Rs 75 lakh"

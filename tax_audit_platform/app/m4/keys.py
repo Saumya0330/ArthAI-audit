@@ -1,0 +1,6 @@
+"""Stage keys of M4 (kept in one tiny module so rule modules and stage module never import each other)."""
+TRIAL_BALANCE = "m4.trial_balance"
+OPENING_BALANCES = "m4.opening_balances"
+INVENTORY = "m4.inventory"
+PARTY_BALANCES = "m4.party_balances"
+MODULE = "M4"

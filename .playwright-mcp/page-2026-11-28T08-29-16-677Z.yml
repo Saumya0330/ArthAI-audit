@@ -1,0 +1,222 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - banner:
+        - generic:
+          - link:
+            - /url: /
+            - generic: ArthAI
+          - navigation:
+            - link:
+              - /url: /
+              - text: Home
+            - link:
+              - /url: /engagements
+              - text: Engagements
+            - link:
+              - /url: /clients
+              - text: Clients
+            - link:
+              - /url: /library
+              - text: Library
+        - generic:
+          - button:
+            - generic: Search or jump to…
+            - generic: Ctrl K
+          - button:
+            - generic: New engagement
+          - button
+          - button:
+            - generic: A
+            - generic: auditor@dev.local
+      - generic:
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Engagements
+                - generic: Every tax audit in the firm, newest activity first.
+              - generic:
+                - button: New engagement
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Search client name or PAN
+                  - generic:
+                    - generic: Status
+                    - combobox
+                  - generic:
+                    - generic: Year
+                    - combobox
+                - generic:
+                  - button
+                  - button
+              - generic:
+                - table:
+                  - caption: Engagements
+                  - rowgroup:
+                    - row:
+                      - columnheader: Client
+                      - columnheader: Constitution
+                      - columnheader: Year
+                      - columnheader: Assessment year
+                      - columnheader: Status
+                      - columnheader: Tally data
+                      - columnheader: Updated
+                  - rowgroup:
+                    - row:
+                      - cell:
+                        - generic:
+                          - generic: Dev Traders (Partnership)
+                          - generic: AABFD1234Q
+                      - cell: Partnership firm
+                      - cell: FY 2025-26
+                      - cell: AY 2026-27
+                      - cell:
+                        - generic: Active
+                      - cell: Not loaded
+                      - cell: 28 Nov 2026
+              - generic:
+                - generic: 1–1 of 1
+                - generic:
+                  - button [disabled]: Previous
+                  - button [disabled]: Next
+    - region "Notifications alt+T"
+    - generic:
+      - button
+  - dialog "New engagement" [active] [ref=f6e2]:
+    - banner [ref=f6e3]:
+      - generic [ref=f6e4]:
+        - generic [ref=f6e5]: ArthAI
+        - heading "New engagement" [level=2] [ref=f6e7]
+      - button "Close wizard" [ref=f6e8] [cursor=pointer]
+    - generic [ref=f6e12]:
+      - complementary [ref=f6e13]:
+        - list "Steps" [ref=f6e14]:
+          - listitem [ref=f6e15]:
+            - button "Complete Client PAN or existing client" [ref=f6e87] [cursor=pointer]:
+              - img "Complete" [ref=f6e88]
+              - generic [ref=f6e18]:
+                - generic [ref=f6e19]: Client
+                - generic [ref=f6e20]: PAN or existing client
+          - listitem [ref=f6e21]:
+            - button "2 Details Name and address" [ref=f6e22] [cursor=pointer]:
+              - generic [ref=f6e23]: "2"
+              - generic [ref=f6e24]:
+                - generic [ref=f6e25]: Details
+                - generic [ref=f6e26]: Name and address
+          - listitem [ref=f6e27]:
+            - button "3 GST Registrations" [disabled] [ref=f6e28]:
+              - generic [ref=f6e29]: "3"
+              - generic [ref=f6e30]:
+                - generic [ref=f6e31]: GST
+                - generic [ref=f6e32]: Registrations
+          - listitem [ref=f6e33]:
+            - button "4 Year Financial year" [disabled] [ref=f6e34]:
+              - generic [ref=f6e35]: "4"
+              - generic [ref=f6e36]:
+                - generic [ref=f6e37]: Year
+                - generic [ref=f6e38]: Financial year
+          - listitem [ref=f6e39]:
+            - button "5 Team and profile People and declarations" [disabled] [ref=f6e40]:
+              - generic [ref=f6e41]: "5"
+              - generic [ref=f6e42]:
+                - generic [ref=f6e43]: Team and profile
+                - generic [ref=f6e44]: People and declarations
+          - listitem [ref=f6e45]:
+            - button "6 Tally data Upload the export" [disabled] [ref=f6e46]:
+              - generic [ref=f6e47]: "6"
+              - generic [ref=f6e48]:
+                - generic [ref=f6e49]: Tally data
+                - generic [ref=f6e50]: Upload the export
+      - main [ref=f6e51]:
+        - generic [ref=f6e52]:
+          - generic [ref=f6e53]:
+            - button "Back" [ref=f6e90] [cursor=pointer]
+            - generic [ref=f6e54]:
+              - paragraph [ref=f6e55]: Step 2 of 6
+              - heading "Details" [level=1] [ref=f6e93]
+          - generic [ref=f6e94]:
+            - generic [ref=f6e95]:
+              - generic [ref=f6e96]:
+                - generic [ref=f6e97]: PAN
+                - generic [ref=f6e98]:
+                  - generic [ref=f6e99]: AABFM4821K
+                  - button "Copy PAN" [ref=f6e100] [cursor=pointer]
+              - generic [ref=f6e104]:
+                - generic [ref=f6e105]: Constitution
+                - generic [ref=f6e106]: Partnership firm
+            - group [ref=f6e107]:
+              - generic [ref=f6e108]:
+                - generic [ref=f6e109]: Legal name*
+                - textbox "Legal name" [ref=f6e111]
+              - generic [ref=f6e112]:
+                - generic [ref=f6e113]: Trade name
+                - textbox "Trade name" [ref=f6e115]
+              - generic [ref=f6e116]:
+                - generic [ref=f6e117]: Date of commencement
+                - textbox "Date of commencement" [ref=f6e119]
+              - generic [ref=f6e120]:
+                - generic [ref=f6e121]: Address line 1*
+                - textbox "Address line 1" [ref=f6e123]
+              - generic [ref=f6e124]:
+                - generic [ref=f6e125]: Address line 2
+                - textbox "Address line 2" [ref=f6e127]
+              - generic [ref=f6e128]:
+                - generic [ref=f6e129]: City
+                - textbox "City" [ref=f6e131]
+              - generic [ref=f6e132]:
+                - generic [ref=f6e133]: District
+                - textbox "District" [ref=f6e135]
+              - generic [ref=f6e136]:
+                - generic [ref=f6e137]: State*
+                - combobox "State" [ref=f6e139]:
+                  - option "Choose a state" [selected]
+                  - option "Jammu & Kashmir (01)"
+                  - option "Himachal Pradesh (02)"
+                  - option "Punjab (03)"
+                  - option "Chandigarh (04)"
+                  - option "Uttarakhand (05)"
+                  - option "Haryana (06)"
+                  - option "Delhi (07)"
+                  - option "Rajasthan (08)"
+                  - option "Uttar Pradesh (09)"
+                  - option "Bihar (10)"
+                  - option "Sikkim (11)"
+                  - option "Arunachal Pradesh (12)"
+                  - option "Nagaland (13)"
+                  - option "Manipur (14)"
+                  - option "Mizoram (15)"
+                  - option "Tripura (16)"
+                  - option "Meghalaya (17)"
+                  - option "Assam (18)"
+                  - option "West Bengal (19)"
+                  - option "Jharkhand (20)"
+                  - option "Odisha (21)"
+                  - option "Chhattisgarh (22)"
+                  - option "Madhya Pradesh (23)"
+                  - option "Gujarat (24)"
+                  - option "Dadra & Nagar Haveli and Daman & Diu (26)"
+                  - option "Maharashtra (27)"
+                  - option "Karnataka (29)"
+                  - option "Goa (30)"
+                  - option "Lakshadweep (31)"
+                  - option "Kerala (32)"
+                  - option "Tamil Nadu (33)"
+                  - option "Puducherry (34)"
+                  - option "Andaman & Nicobar Islands (35)"
+                  - option "Telangana (36)"
+                  - option "Andhra Pradesh (37)"
+                  - option "Ladakh (38)"
+                  - option "Other Territory (97)"
+                  - option "Centre Jurisdiction (99)"
+              - generic [ref=f6e140]:
+                - generic [ref=f6e141]: PIN code
+                - textbox "PIN code" [ref=f6e143]
+              - generic [ref=f6e144]:
+                - generic [ref=f6e145]: Nature of business
+                - textbox "Nature of business" [ref=f6e147]
+                - paragraph [ref=f6e148]: As described in the books or the deed, e.g. wholesale trading of hardware.
+            - button "Create client and continue" [ref=f6e150] [cursor=pointer]

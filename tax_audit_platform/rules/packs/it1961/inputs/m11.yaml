@@ -1,0 +1,76 @@
+# M11 engagement inputs (Form 3CD computed clauses): facts the books do not hold. A table row left out is not assumed to be zero.
+- key: c18.blocks
+  label: "Depreciation blocks (clause 18)"
+  type: table
+  table_columns:
+    - {name: block, type: text}
+    - {name: description, type: text}
+    - {name: rate_pct, type: percent}
+    - {name: opening_wdv, type: money}
+    - {name: additions_180_days_or_more, type: money}
+    - {name: additions_under_180_days, type: money}
+    - {name: deductions, type: money}
+    - {name: additional_depreciation, type: money}
+  default: []
+  help: "A table cell cannot be empty: rate_pct 0 means use the pack rate of a common block (a custom block needs its own rate). One row per block. block is a common block code (building_residential, building_other, furniture_fittings, plant_machinery, motor_car, computers_software, intangibles ...) or any name for a custom block, which then needs rate_pct. Opening WDV, additions and moneys payable come from the fixed-asset register; additional depreciation is entered only where it is claimed."
+  citations: ["ITA1961:S32", "ITR1962:APPENDIX_I"]
+- key: c20b.deposits
+  label: "Employee contributions deducted and deposited (clause 20(b))"
+  type: table
+  table_columns:
+    - {name: fund, type: enum, options: [pf, esi, other]}
+    - {name: month, type: text}
+    - {name: amount_deducted, type: money}
+    - {name: deposited_on, type: text}
+    - {name: due_date, type: text}
+  default: []
+  help: "One row per fund and month (month YYYY-MM of the wage month). deposited_on and due_date are YYYY-MM-DD text; an empty string means not deposited (deposited_on) or use the pack due day (due_date)."
+  citations: ["ITA1961:S36_1_va"]
+- key: c22.vendors
+  label: "Micro and small enterprise suppliers (clause 22 and Sec 43B(h))"
+  type: table
+  table_columns:
+    - {name: ledger, type: text}
+    - {name: enterprise_type, type: enum, options: [micro, small, medium, trader, unknown]}
+    - {name: written_agreement, type: enum, options: ["yes", "no"]}
+    - {name: agreed_days, type: integer}
+    - {name: udyam_no, type: text}
+    - {name: interest_section_23, type: money}
+  default: []
+  help: "One row per supplier ledger. Only micro and small enterprises are tested; a trader, a medium enterprise and an unknown type are left out and listed for review. agreed_days (not more than 45; 0 = not stated) applies where written_agreement is yes; interest_section_23 is the interest the buyer owes under Sec 23 of the MSMED Act (0 if none)."
+  citations: ["MSMED2006:S15", "ITA1961:S43B"]
+- key: c26.sums
+  label: "Sec 43B sums (clause 26)"
+  type: table
+  table_columns:
+    - {name: ledger, type: text}
+    - {name: nature, type: text}
+    - {name: opening_unpaid, type: money}
+    - {name: opening_paid_in_year, type: money}
+    - {name: paid_by_year_end, type: money}
+    - {name: paid_by_return_due_date, type: money}
+  default: []
+  help: "One row per Sec 43B expense ledger (or a sum the books do not show): the opening liability not allowed earlier and paid in the year, the part of this year liability paid by the year end, and paid after the year end but by the return due date."
+  citations: ["ITA1961:S43B"]
+- key: c21c.partners
+  label: "Partners (clause 21(c), Sec 40(b))"
+  type: table
+  table_columns:
+    - {name: partner, type: text}
+    - {name: working_partner, type: enum, options: ["yes", "no"]}
+    - {name: authorised_by_deed, type: enum, options: ["yes", "no"]}
+    - {name: deed_interest_rate_pct, type: percent}
+    - {name: deed_date, type: text}
+  default: []
+  help: "One row per partner as recorded in the partnership deed (deed_interest_rate_pct 0 and deed_date empty text mean not stated). A partner who is not a working partner may not be paid remuneration; remuneration or interest not authorised by the deed (or for a period before the deed) is inadmissible."
+  citations: ["ITA1961:S40b"]
+- key: c25.items
+  label: "Sec 41(1) items (clause 25)"
+  type: table
+  table_columns:
+    - {name: description, type: text}
+    - {name: amount, type: money}
+    - {name: basis, type: text}
+  default: []
+  help: "Amounts earlier allowed as a loss, expenditure or trading liability that were remitted, ceased or recovered in the year (for example a creditor written back)."
+  citations: ["ITA1961:S41_1"]

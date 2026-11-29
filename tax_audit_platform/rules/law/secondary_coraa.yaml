@@ -1,0 +1,15 @@
+# Secondary, explanatory only (master §6, authority level 4). Never overrides the Act, Rules or ICAI text.
+- ref_id: "CORAA:SEC44AB_AUTOMATION"
+  source_type: secondary
+  authority_level: 4
+  title: "CORAA - Section 44AB automation (practice reference)"
+  citation_text: "coraa.ai, page on Sec 44AB automation [VERIFY exact page]"
+  summary: "Practice reference for the 'deterministic core' principle: the engine computes, and judgement clauses are left to the auditor."
+  effective_from: 2025-04-01
+- ref_id: "NIGRINI:BENFORD"
+  source_type: secondary
+  authority_level: 4
+  title: "Nigrini - Benford's Law: applications for forensic accounting, auditing and fraud detection (literature constants)"
+  citation_text: "M. Nigrini, Benford's Law (Wiley) - first-digit mean absolute deviation (MAD) conformity ranges [VERIFY edition and table]"
+  summary: "Practice literature, not law: the expected first-digit frequencies log10(1 + 1/d) and the MAD ranges used to judge conformity. Used for an analytic lead only."
+  effective_from: 2025-04-01

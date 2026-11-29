@@ -1,0 +1,16 @@
+{
+  "_note": "Synthetic plans for the validator (no model). expect_valid says whether the validator must accept the plan; an allow-list violation must never be accepted.",
+  "cases": [
+    {"name": "vouchers by type", "plan": {"entity": "vouchers", "group_by": ["voucher_type"], "aggregates": [{"fn": "count", "as": "n"}], "limit": 20}, "expect_valid": true},
+    {"name": "cash lines in a quarter", "plan": {"entity": "voucher_lines", "filters": [{"field": "ledger_group", "op": "eq", "value": "Cash-in-Hand"}, {"field": "voucher_date", "op": "gte", "value": "2026-01-01"}, {"field": "debit", "op": "gt", "value": 50000}], "limit": 100}, "expect_valid": true},
+    {"name": "largest balances", "plan": {"entity": "tb_lines", "sort": [{"field": "closing_net", "dir": "desc"}], "limit": 10}, "expect_valid": true},
+    {"name": "open findings by rule", "plan": {"entity": "findings", "filters": [{"field": "status", "op": "eq", "value": "open"}], "group_by": ["rule_id"], "aggregates": [{"fn": "sum", "field": "amount", "as": "total"}]}, "expect_valid": true},
+    {"name": "unknown entity", "plan": {"entity": "users"}, "expect_valid": false},
+    {"name": "unknown field", "plan": {"entity": "vouchers", "filters": [{"field": "created_by", "op": "eq", "value": "x"}]}, "expect_valid": false},
+    {"name": "operator not allowed for text", "plan": {"entity": "vouchers", "filters": [{"field": "party", "op": "gt", "value": "a"}]}, "expect_valid": false},
+    {"name": "injection in a field name", "plan": {"entity": "vouchers", "group_by": ["voucher_type, (select 1)"]}, "expect_valid": false},
+    {"name": "unknown aggregate", "plan": {"entity": "vouchers", "aggregates": [{"fn": "avg", "field": "amount"}]}, "expect_valid": false},
+    {"name": "sum of text", "plan": {"entity": "vouchers", "aggregates": [{"fn": "sum", "field": "party"}]}, "expect_valid": false},
+    {"name": "raw sql key", "plan": {"entity": "vouchers", "sql": "select * from ledger"}, "expect_valid": false}
+  ]
+}

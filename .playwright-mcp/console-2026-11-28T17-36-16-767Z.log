@@ -1,0 +1,31 @@
+[   14413ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 2859407ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 2859431ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[ 2901979ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 2905644ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 2905650ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[ 5230711ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 5301347ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 5301353ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[15738244ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[15741951ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[15741957ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[32393410ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[32397355ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[32397360ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[32398909ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[32492447ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[32492454ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[32493894ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[32597373ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[32597377ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[32598765ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[32674251ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[32674258ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[40195568ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[40204429ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[40204520ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/dashboard:1
+[40205304ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[56504674ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[56504712ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[56534539ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551

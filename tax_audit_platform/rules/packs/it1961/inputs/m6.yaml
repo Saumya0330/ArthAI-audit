@@ -1,0 +1,86 @@
+# Engagement inputs of M6 (section 4.2): auditor judgement with defaults. Keyword tables and the large-transaction
+# threshold take their defaults from rules/scrutiny/keywords.yaml / materiality (see app/m6/defaults.py).
+- key: m6.round_amount_multiple
+  label: "Round-amount multiple"
+  type: money
+  default: "1000.00"
+  help: "An amount that is an exact multiple of this counts as round."
+  citations: ["SA520"]
+- key: m6.round_amount_min
+  label: "Round-amount minimum"
+  type: money
+  default: "50000.00"
+  help: "Smallest amount tested by the round-amount, missing-narration, capital-in-revenue and cash-concentration checks."
+  citations: ["SA520"]
+- key: m6.duplicate_window_days
+  label: "Duplicate window (days)"
+  type: integer
+  default: 7
+  help: "Vouchers for the same party and amount within this many days are listed as possible duplicates."
+  citations: ["SA520"]
+- key: m6.split_window_days
+  label: "Split-payment window (days)"
+  type: integer
+  default: 3
+  help: "Cash payments to one person on different days within this window are added up to look for splitting."
+  citations: ["ITA1961:S40A3"]
+- key: m6.backdate_days
+  label: "Back-dating tolerance (days)"
+  type: integer
+  default: 30
+  help: "A voucher dated earlier than the latest voucher created before it by more than this many days is listed."
+  citations: ["SA240"]
+- key: m6.large_txn_threshold
+  label: "Large-transaction threshold"
+  type: money
+  default: "$derived"
+  help: "Defaults to performance materiality when entered, otherwise 500000.00."
+  citations: ["SA320"]
+- key: m6.weekly_offs
+  label: "Weekly offs"
+  type: table
+  table_columns:
+    - {name: weekday, type: enum, options: [MON, TUE, WED, THU, FRI, SAT, SUN]}
+  default:
+    - {weekday: SUN}
+  help: "Days of the week on which the business is normally closed."
+  citations: ["SA240"]
+- key: m6.include_govt_payments
+  label: "Include payments to the Government in the 40A(3) test"
+  type: boolean
+  default: false
+  help: "Off by default: payments to tax ledgers are left out of the 40A(3) population (Rule 6DD)."
+  citations: ["ITR1962:R6DD"]
+- key: m6.additional_holidays
+  label: "Additional holidays (state / local)"
+  type: table
+  table_columns:
+    - {name: date, type: date}
+    - {name: description, type: text}
+  default: []
+  help: "Added to the national holiday calendar."
+  citations: ["SA240"]
+- key: m6.generic_narrations
+  label: "Generic narrations"
+  type: table
+  table_columns:
+    - {name: phrase, type: text}
+  default: "$derived"
+  help: "A voucher whose whole narration is one of these is listed. Defaults come from rules/scrutiny/keywords.yaml."
+  citations: ["SA500"]
+- key: m6.personal_keywords
+  label: "Personal-expense keywords"
+  type: table
+  table_columns:
+    - {name: keyword, type: text}
+  default: "$derived"
+  help: "Whole-word matches in a ledger name or narration on an expense ledger. Defaults come from rules/scrutiny/keywords.yaml."
+  citations: ["ITA1961:S37"]
+- key: m6.capital_keywords
+  label: "Capital-expenditure keywords"
+  type: table
+  table_columns:
+    - {name: keyword, type: text}
+  default: "$derived"
+  help: "Words in a narration that suggest capital spending booked as a revenue expense. Defaults come from rules/scrutiny/keywords.yaml."
+  citations: ["ITA1961:S37"]

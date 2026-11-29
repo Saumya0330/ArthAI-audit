@@ -1,0 +1,11 @@
+# National holidays with a FIXED calendar date (M6 section 4.2). [VERIFY] with the CA reviewer each year.
+# Gazetted holidays that follow the lunar calendar (Holi, Diwali, Eid and so on) are NOT listed: their dates are
+# published each year and are not entered here without a checked source. The auditor adds them (and state or
+# local holidays) in the engagement input m6.additional_holidays.
+year: 2026
+source: "Fixed-date national holidays (Republic Day, Independence Day, Gandhi Jayanti, Christmas) [VERIFY]"
+holidays:
+  - {date: 2026-01-26, description: "Republic Day"}
+  - {date: 2026-08-15, description: "Independence Day"}
+  - {date: 2026-10-02, description: "Gandhi Jayanti"}
+  - {date: 2026-12-25, description: "Christmas Day"}

@@ -1,0 +1,28 @@
+# Cross-cutting engagement inputs shipped by M3 (§9.6). Later modules add their own files in new pack versions.
+- key: materiality.overall
+  label: "Overall materiality"
+  type: money
+  help: "Auditor's judgement (SA 320). Used for severity and triage; never a statutory number."
+  required_for_stages: []
+  citations: ["SA320"]
+- key: materiality.performance
+  label: "Performance materiality"
+  type: money
+  help: "Auditor's judgement (SA 320)."
+  required_for_stages: []
+  citations: ["SA320"]
+- key: materiality.basis_note
+  label: "Basis for materiality"
+  type: text
+  help: "Document how the materiality figures were arrived at (SA 230)."
+  required_for_stages: []
+  citations: ["SA230", "SA320"]
+- key: engagement.team
+  label: "Engagement team"
+  type: table
+  table_columns:
+    - {name: user_id, type: text}
+    - {name: role, type: enum, options: [preparer, reviewer, partner]}
+  help: "Who performed and who reviewed the work (SA 230)."
+  required_for_stages: []
+  citations: ["SA230"]

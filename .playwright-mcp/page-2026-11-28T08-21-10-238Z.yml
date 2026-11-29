@@ -1,0 +1,117 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e106]:
+    - banner [ref=f2e107]:
+      - generic [ref=f2e108]:
+        - link "ArthAI home" [ref=f2e109] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f2e110]: ArthAI
+        - navigation "Main" [ref=f2e112]:
+          - link "Home" [ref=f2e113] [cursor=pointer]:
+            - /url: /
+          - link "Engagements" [ref=f2e114] [cursor=pointer]:
+            - /url: /engagements
+          - link "Clients" [ref=f2e115] [cursor=pointer]:
+            - /url: /clients
+          - link "Library" [ref=f2e116] [cursor=pointer]:
+            - /url: /library
+      - generic [ref=f2e117]:
+        - button "Jump to client, engagement, page Ctrl K" [ref=f2e118] [cursor=pointer]:
+          - generic [ref=f2e122]: Jump to client, engagement, page
+          - generic [ref=f2e123]: Ctrl K
+        - button "New engagement" [ref=f2e124] [cursor=pointer]
+        - 'button "Theme: follows your system" [ref=f2e128] [cursor=pointer]'
+        - button "Account menu" [ref=f2e131] [cursor=pointer]:
+          - generic [ref=f2e132]: A
+          - generic [ref=f2e133]: auditor@dev.local
+    - main [ref=f2e135]:
+      - generic [ref=f2e136]:
+        - generic [ref=f2e137]:
+          - generic [ref=f2e138]:
+            - heading "Good afternoon, Auditor" [level=1] [ref=f2e139]
+            - paragraph [ref=f2e140]: Dev CA Firm
+          - button "New engagement" [ref=f2e141] [cursor=pointer]
+        - generic [ref=f2e143]:
+          - generic [ref=f2e144]:
+            - generic [ref=f2e145]:
+              - generic [ref=f2e147]:
+                - heading "Needs attention" [level=2] [ref=f2e148]
+                - paragraph [ref=f2e149]: 1 item
+              - list [ref=f2e151]:
+                - listitem [ref=f2e152]:
+                  - link "Dev Traders (Partnership) FY 2025-26 Setup incomplete. Answer activity type and other-law audit questions." [ref=f2e153] [cursor=pointer]:
+                    - /url: /e/69a5fe32-c5da-4d08-8aed-9122a1609346/setup/readiness
+                    - generic [ref=f2e156]:
+                      - generic [ref=f2e157]:
+                        - generic [ref=f2e158]: Dev Traders (Partnership)
+                        - generic [ref=f2e159]: FY 2025-26
+                      - paragraph [ref=f2e160]:
+                        - generic [ref=f2e161]: Setup incomplete.
+                        - text: Answer activity type and other-law audit questions.
+            - generic [ref=f2e164]:
+              - generic [ref=f2e165]:
+                - heading "Recent engagements" [level=2] [ref=f2e166]
+                - link "View all" [ref=f2e167] [cursor=pointer]:
+                  - /url: /engagements
+              - table "Recent engagements" [ref=f2e170]:
+                - caption [ref=f2e171]: Recent engagements
+                - rowgroup [ref=f2e172]:
+                  - row [ref=f2e173]:
+                    - columnheader "Client" [ref=f2e174]
+                    - columnheader "Year" [ref=f2e175]
+                    - columnheader "Status" [ref=f2e176]
+                    - columnheader "Tally data" [ref=f2e177]
+                    - columnheader "Updated" [ref=f2e178]
+                - rowgroup [ref=f2e179]:
+                  - row [ref=f2e180] [cursor=pointer]:
+                    - cell "Dev Traders (Partnership) AABFD1234Q" [ref=f2e181]:
+                      - generic [ref=f2e182]:
+                        - generic [ref=f2e183]: Dev Traders (Partnership)
+                        - generic [ref=f2e184]: AABFD1234Q
+                    - cell "FY 2025-26" [ref=f2e185]
+                    - cell "Active" [ref=f2e186]
+                    - cell "Not loaded" [ref=f2e190]
+                    - cell "28 Nov 2026" [ref=f2e191]
+          - generic [ref=f2e192]:
+            - generic [ref=f2e193]:
+              - heading "Open findings" [level=2] [ref=f2e196]
+              - generic [ref=f2e198]:
+                - generic [ref=f2e199]:
+                  - term [ref=f2e200]: High
+                  - definition [ref=f2e201]:
+                    - link "0" [ref=f2e202] [cursor=pointer]:
+                      - /url: /engagements
+                - generic [ref=f2e203]:
+                  - term [ref=f2e204]: Medium
+                  - definition [ref=f2e205]:
+                    - link "0" [ref=f2e206] [cursor=pointer]:
+                      - /url: /engagements
+                - generic [ref=f2e207]:
+                  - term [ref=f2e208]: Low
+                  - definition [ref=f2e209]:
+                    - link "0" [ref=f2e210] [cursor=pointer]:
+                      - /url: /engagements
+                - generic [ref=f2e211]:
+                  - term [ref=f2e212]: Info
+                  - definition [ref=f2e213]:
+                    - link "0" [ref=f2e214] [cursor=pointer]:
+                      - /url: /engagements
+            - generic [ref=f2e215]:
+              - generic [ref=f2e217]:
+                - heading "Engagements by status" [level=2] [ref=f2e218]
+                - paragraph [ref=f2e219]: 1 active client
+              - generic [ref=f2e221]:
+                - img "Engagements by status" [ref=f2e222]
+                - list [ref=f2e224]:
+                  - listitem [ref=f2e225]:
+                    - generic [ref=f2e226]: Active
+                    - generic [ref=f2e228]: "1"
+            - generic [ref=f2e229]:
+              - heading "Recent activity" [level=2] [ref=f2e232]
+              - list [ref=f2e234]:
+                - listitem [ref=f2e235]:
+                  - generic [ref=f2e236]:
+                    - paragraph [ref=f2e237]: Session dev login
+                    - paragraph [ref=f2e238]: auditor@dev.local
+                  - generic [ref=f2e239]: 28 Nov 2026, 13:51
+  - region "Notifications alt+T"
+  - button "Open Tanstack query devtools" [ref=f2e57] [cursor=pointer]

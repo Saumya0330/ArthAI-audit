@@ -1,0 +1,46 @@
+# Engagement inputs of M9 GST (M9 section 4): auditor judgement and facts the books do not hold.
+- key: m9.amount_tolerance
+  label: "Matching tolerance (Rs)"
+  type: money
+  default: "1.00"
+  help: "Tax components that differ by no more than this are treated as equal."
+  citations: ["CGST:R36_4"]
+- key: m9.date_window_days
+  label: "Date window (days)"
+  type: integer
+  default: 7
+  help: "Documents with the same supplier and number match when their dates are within this many days; probable matches also use it."
+  citations: ["CGST:R36_4"]
+- key: m9.include_2b_periods_after_fy
+  label: "GSTR-2B periods after the year to include"
+  type: integer
+  default: "$derived"
+  help: "How many months after the financial year end a GSTR-2B period may be used. Defaults to the months up to and including the Sec 16(4) cut-off."
+  citations: ["CGST:S16_4"]
+- key: m9.gstr3b_manual
+  label: "GSTR-3B figures (manual)"
+  type: table
+  table_columns:
+    - {name: gstin, type: text}
+    - {name: period, type: text}
+    - {name: table, type: text}
+    - {name: field, type: text}
+    - {name: amount, type: money}
+  default: []
+  help: "Used only for a month and GSTIN with no parsed GSTR-3B file. table is the 3B table (for example 3.1(a), 3.1(d), 4A) and field one of taxable, igst, cgst, sgst, cess."
+  citations: ["CGST:S16_2_AA"]
+- key: m9.clause44_exempt_ledgers
+  label: "Expense ledgers for exempt, nil-rated or non-GST supplies"
+  type: table
+  table_columns:
+    - {name: ledger_name, type: text}
+  default: []
+  help: "Clause 44 shows expenditure on goods or services exempt from GST separately. Whether a supply is exempt is not visible from the voucher, so list the expense ledgers here; a registered supplier's expense not listed and without GST on the voucher is shown under 'other registered' and reported for review."
+  citations: ["ITA1961:FORM3CD_CL44"]
+- key: m9.company_gstin
+  label: "GSTIN of the audited business"
+  type: text
+  default: "$derived"
+  help: "The single active registration of the client. Required when the client has several registrations."
+  required_for_stages: ["m9.gst"]
+  citations: ["CGST:S16_2_AA"]

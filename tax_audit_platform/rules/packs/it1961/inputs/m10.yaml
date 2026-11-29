@@ -1,0 +1,52 @@
+# Engagement inputs of M10 TDS (M10 section 4.2): facts the books do not hold.
+- key: tds.preceding_year_turnover
+  label: "Preceding-year turnover (Rs)"
+  type: money
+  help: "Needed for an individual or HUF client (does the client have to deduct?) and for the Sec 194Q buyer test."
+  citations: ["ITA1961:S194Q"]
+- key: tds.tan
+  label: "TAN of the deductor"
+  type: text
+  help: "Tax deduction account number of the client."
+  citations: ["ITA1961:S200_3"]
+- key: tds.statements
+  label: "TDS statements filed"
+  type: table
+  table_columns:
+    - {name: form, type: text}
+    - {name: quarter, type: text}
+    - {name: filed_on, type: date}
+    - {name: token_no, type: text}
+    - {name: tds_reported, type: money}
+    - {name: includes_all_transactions, type: enum, options: ["yes", "no", "partial"]}
+  default: []
+  help: "One row per statement filed (form 24Q, 26Q or 27Q; quarter Q1 to Q4). Used for clause 34(b)."
+  citations: ["ITA1961:S200_3"]
+- key: tds.transporter_declarations
+  label: "Transporter declarations (Sec 194C(6))"
+  type: table
+  table_columns:
+    - {name: party_ledger, type: text}
+    - {name: pan, type: text}
+    - {name: declaration_received, type: enum, options: ["yes", "no"]}
+  default: []
+  help: "A transporter with a PAN and a declaration is not subject to deduction under 194C."
+  citations: ["ITA1961:S194C6"]
+- key: tds.subsequent_payments
+  label: "TDS deposited after the year end"
+  type: table
+  table_columns:
+    - {name: month, type: text}
+    - {name: section, type: text}
+    - {name: amount, type: money}
+    - {name: paid_on, type: date}
+    - {name: challan_no, type: text}
+  default: []
+  help: "Deposits made after the year end (not in this year's books), for example for March deductions. month is the month of deduction (YYYY-MM)."
+  citations: ["ITR1962:R30", "ITA1961:S40a_ia"]
+- key: tds.return_due_date
+  label: "Due date of the return (Sec 139(1))"
+  type: date
+  default: "$derived"
+  help: "Defaults from the pack parameter itr.due_date_audit_cases. Tax deducted and deposited by this date keeps the expenditure allowed."
+  citations: ["ITA1961:S139(1)", "ITA1961:S40a_ia"]

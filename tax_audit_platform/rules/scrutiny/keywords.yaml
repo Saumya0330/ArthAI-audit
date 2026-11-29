@@ -1,0 +1,5 @@
+# Default keyword lists for the M6 scrutiny rules (section 4.2). The engagement may replace each list through its input.
+# Changing this file changes the defaults every engagement sees: review it like pack data. All entries [VERIFY].
+generic_narrations: ["being amount paid", "cash", "na", "-", "as per bill"]
+personal_keywords: ["school fee", "tuition", "lic premium", "mediclaim of family", "household", "grocery", "personal", "gift to family", "jewellery"]
+capital_keywords: ["purchase of", "machine", "machinery", "computer", "laptop", "air conditioner", "furniture", "installation", "renovation", "construction"]

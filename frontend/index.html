@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-IN" data-preset="ledger-navy">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArthAI</title>
+    <script>
+      // Apply the stored preset/theme/density before first paint (no flash).
+      try {
+        var a = JSON.parse(localStorage.getItem("arthai.appearance") || "{}");
+        var d = document.documentElement;
+        if (a.preset) d.setAttribute("data-preset", a.preset);
+        if (a.theme === "light" || a.theme === "dark") d.setAttribute("data-theme", a.theme);
+        if (a.density) d.setAttribute("data-density", a.density);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

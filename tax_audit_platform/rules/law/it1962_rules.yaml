@@ -1,0 +1,18 @@
+# Income-tax Rules 1962 entries beyond Rule 6G (which lives in it1961_sections.yaml next to the
+# sections it supports). Later modules append their rule references here (new file version only).
+- ref_id: "ITR1962:R6DD"
+  source_type: rule
+  authority_level: 1
+  title: "Income-tax Rules 1962, Rule 6DD - Cases and circumstances in which payment in a sum exceeding the limit may be made otherwise than by account payee mode"
+  citation_text: "Income-tax Rules, 1962, rule 6DD"
+  summary: "[VERIFY] Lists the payees and situations (for example payments to the Reserve Bank, banks and the Government in legal tender, and certain other cases) where section 40A(3) does not apply. Whether an exception applies is the auditor's judgement."
+  effective_from: 2025-04-01
+
+# Added by M11 (clause 18).
+- ref_id: "ITR1962:APPENDIX_I"
+  source_type: rule
+  authority_level: 1
+  title: "Income-tax Rules 1962, Rule 5 and Appendix I - Table of rates at which depreciation is admissible"
+  citation_text: "Income-tax Rules, 1962, rule 5, Appendix I (Parts A and B)"
+  summary: "[VERIFY] Block-wise depreciation rates as a percentage of written down value; the half rate for an asset used for less than 180 days is in section 32(1)(ii), second proviso."
+  effective_from: 2025-04-01

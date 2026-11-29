@@ -1,0 +1,85 @@
+# FS taxonomy - ICAI format for non-corporate entities (M5 section 5.1). Version 1.0.0.
+# Every entry is [VERIFY] against the Guidance Note text until the CA reviewer signs off.
+# A mapping entry takes a TOP-LEVEL head (parent: null) and optionally one of its sub-heads.
+# statement: BS (balance sheet) | PL (statement of profit and loss); nature: equity|liability|asset|income|expense.
+# split_by (optional): the data M8 uses to split the head on the face / in notes.
+heads:
+  # ---- owners' funds
+  - {code: BS.OF.CAPITAL, label: "Owners' capital account", statement: BS, nature: equity, sort: 100, note: "Proprietor / partners' fixed capital"}
+  - {code: BS.OF.CURRENT, label: "Owners' current account", statement: BS, nature: equity, sort: 110, note: "Partnership current accounts"}
+  - {code: BS.OF.RESERVES, label: "Reserves and surplus", statement: BS, nature: equity, sort: 120}
+  # ---- non-current liabilities
+  - {code: BS.NCL.BORROWINGS, label: "Long-term borrowings", statement: BS, nature: liability, sort: 200, split_by: entry.classification_basis}
+  - {code: BS.NCL.DTL, label: "Deferred tax liabilities (net)", statement: BS, nature: liability, sort: 210}
+  - {code: BS.NCL.OTHER, label: "Other long-term liabilities", statement: BS, nature: liability, sort: 220}
+  - {code: BS.NCL.PROVISIONS, label: "Long-term provisions", statement: BS, nature: liability, sort: 230}
+  # ---- current liabilities
+  - {code: BS.CL.BORROWINGS, label: "Short-term borrowings", statement: BS, nature: liability, sort: 300, note: "Including bank overdraft / cash credit", split_by: entry.classification_basis}
+  - {code: BS.CL.TRADE_PAYABLES, label: "Trade payables", statement: BS, nature: liability, sort: 310, split_by: party.msme_status}
+  - {code: BS.CL.OTHER, label: "Other current liabilities", statement: BS, nature: liability, sort: 320, note: "Statutory dues, advances from customers, expenses payable"}
+  - {code: BS.CL.PROVISIONS, label: "Short-term provisions", statement: BS, nature: liability, sort: 330}
+  # ---- non-current assets
+  - {code: BS.NCA.PPE, label: "Property, plant and equipment", statement: BS, nature: asset, sort: 400}
+  - {code: BS.NCA.INTANGIBLES, label: "Intangible assets", statement: BS, nature: asset, sort: 410}
+  - {code: BS.NCA.CWIP, label: "Capital work-in-progress", statement: BS, nature: asset, sort: 420}
+  - {code: BS.NCA.INTANGIBLES_UD, label: "Intangible assets under development", statement: BS, nature: asset, sort: 430}
+  - {code: BS.NCA.INVESTMENTS, label: "Non-current investments", statement: BS, nature: asset, sort: 440, split_by: entry.classification_basis}
+  - {code: BS.NCA.DTA, label: "Deferred tax assets (net)", statement: BS, nature: asset, sort: 450}
+  - {code: BS.NCA.LOANS_ADVANCES, label: "Long-term loans and advances", statement: BS, nature: asset, sort: 460, split_by: entry.classification_basis}
+  - {code: BS.NCA.OTHER, label: "Other non-current assets", statement: BS, nature: asset, sort: 470}
+  # ---- current assets
+  - {code: BS.CA.INVESTMENTS, label: "Current investments", statement: BS, nature: asset, sort: 500}
+  - {code: BS.CA.INVENTORIES, label: "Inventories", statement: BS, nature: asset, sort: 510, note: "Closing value comes from the M4 input inventory.closing_stock_value"}
+  - {code: BS.CA.TRADE_RECEIVABLES, label: "Trade receivables", statement: BS, nature: asset, sort: 520}
+  - {code: BS.CA.CASH_BANK, label: "Cash and bank balances", statement: BS, nature: asset, sort: 530, split_by: entry.classification_basis}
+  - {code: BS.CA.CASH_BANK.CASH, parent: BS.CA.CASH_BANK, label: "Cash on hand", statement: BS, nature: asset, sort: 531}
+  - {code: BS.CA.CASH_BANK.BANK, parent: BS.CA.CASH_BANK, label: "Balances with banks", statement: BS, nature: asset, sort: 532}
+  - {code: BS.CA.CASH_BANK.FD, parent: BS.CA.CASH_BANK, label: "Fixed deposits", statement: BS, nature: asset, sort: 533}
+  - {code: BS.CA.LOANS_ADVANCES, label: "Short-term loans and advances", statement: BS, nature: asset, sort: 540, split_by: entry.classification_basis}
+  - {code: BS.CA.OTHER, label: "Other current assets", statement: BS, nature: asset, sort: 550}
+  # ---- revenue
+  - {code: PL.REV.OPERATIONS, label: "Revenue from operations", statement: PL, nature: income, sort: 600}
+  - {code: PL.REV.OPERATIONS.SALE_PRODUCTS, parent: PL.REV.OPERATIONS, label: "Sale of products", statement: PL, nature: income, sort: 601}
+  - {code: PL.REV.OPERATIONS.SALE_SERVICES, parent: PL.REV.OPERATIONS, label: "Sale of services", statement: PL, nature: income, sort: 602}
+  - {code: PL.REV.OPERATIONS.OTHER_OPERATING, parent: PL.REV.OPERATIONS, label: "Other operating revenue", statement: PL, nature: income, sort: 603}
+  - {code: PL.REV.OTHER_INCOME, label: "Other income", statement: PL, nature: income, sort: 610}
+  - {code: PL.REV.OTHER_INCOME.INTEREST, parent: PL.REV.OTHER_INCOME, label: "Interest income", statement: PL, nature: income, sort: 611}
+  - {code: PL.REV.OTHER_INCOME.DIVIDEND, parent: PL.REV.OTHER_INCOME, label: "Dividend income", statement: PL, nature: income, sort: 612}
+  - {code: PL.REV.OTHER_INCOME.RENT, parent: PL.REV.OTHER_INCOME, label: "Rent income", statement: PL, nature: income, sort: 613}
+  - {code: PL.REV.OTHER_INCOME.GAIN_SALE, parent: PL.REV.OTHER_INCOME, label: "Gain on sale of assets / investments", statement: PL, nature: income, sort: 614}
+  - {code: PL.REV.OTHER_INCOME.MISC, parent: PL.REV.OTHER_INCOME, label: "Miscellaneous income", statement: PL, nature: income, sort: 615}
+  # ---- expenses
+  - {code: PL.EXP.MATERIALS, label: "Cost of materials consumed", statement: PL, nature: expense, sort: 700, note: "Manufacturing"}
+  - {code: PL.EXP.PURCHASES, label: "Purchases of stock-in-trade", statement: PL, nature: expense, sort: 710, note: "Trading"}
+  - {code: PL.EXP.INV_CHANGE, label: "Changes in inventories", statement: PL, nature: expense, sort: 720, mappable: false, note: "Computed by M8, never mapped"}
+  - {code: PL.EXP.EMPLOYEE, label: "Employee benefits expense", statement: PL, nature: expense, sort: 730}
+  - {code: PL.EXP.PARTNER_REMUNERATION, label: "Partners' remuneration", statement: PL, nature: expense, sort: 740, note: "[VERIFY] GN presentation; separate so 40(b) data stays clean"}
+  - {code: PL.EXP.FINANCE, label: "Finance costs", statement: PL, nature: expense, sort: 750}
+  - {code: PL.EXP.FINANCE.PARTNER_INTEREST, parent: PL.EXP.FINANCE, label: "Interest to partners", statement: PL, nature: expense, sort: 751, note: "[VERIFY]"}
+  - {code: PL.EXP.DEPRECIATION, label: "Depreciation and amortisation", statement: PL, nature: expense, sort: 760}
+  - {code: PL.EXP.OTHER, label: "Other expenses", statement: PL, nature: expense, sort: 770}
+  - {code: PL.EXP.OTHER.POWER_FUEL, parent: PL.EXP.OTHER, label: "Power and fuel", statement: PL, nature: expense, sort: 771}
+  - {code: PL.EXP.OTHER.RENT, parent: PL.EXP.OTHER, label: "Rent", statement: PL, nature: expense, sort: 772}
+  - {code: PL.EXP.OTHER.REPAIRS_BUILDINGS, parent: PL.EXP.OTHER, label: "Repairs - buildings", statement: PL, nature: expense, sort: 773}
+  - {code: PL.EXP.OTHER.REPAIRS_MACHINERY, parent: PL.EXP.OTHER, label: "Repairs - machinery", statement: PL, nature: expense, sort: 774}
+  - {code: PL.EXP.OTHER.REPAIRS_OTHERS, parent: PL.EXP.OTHER, label: "Repairs - others", statement: PL, nature: expense, sort: 775}
+  - {code: PL.EXP.OTHER.INSURANCE, parent: PL.EXP.OTHER, label: "Insurance", statement: PL, nature: expense, sort: 776}
+  - {code: PL.EXP.OTHER.RATES_TAXES, parent: PL.EXP.OTHER, label: "Rates and taxes", statement: PL, nature: expense, sort: 777}
+  - {code: PL.EXP.OTHER.FREIGHT, parent: PL.EXP.OTHER, label: "Freight", statement: PL, nature: expense, sort: 778}
+  - {code: PL.EXP.OTHER.TRAVELLING, parent: PL.EXP.OTHER, label: "Travelling and conveyance", statement: PL, nature: expense, sort: 779}
+  - {code: PL.EXP.OTHER.COMMUNICATION, parent: PL.EXP.OTHER, label: "Communication", statement: PL, nature: expense, sort: 780}
+  - {code: PL.EXP.OTHER.PRINTING_STATIONERY, parent: PL.EXP.OTHER, label: "Printing and stationery", statement: PL, nature: expense, sort: 781}
+  - {code: PL.EXP.OTHER.LEGAL_PROFESSIONAL, parent: PL.EXP.OTHER, label: "Legal and professional", statement: PL, nature: expense, sort: 782}
+  - {code: PL.EXP.OTHER.AUDITOR_PAYMENTS, parent: PL.EXP.OTHER, label: "Payments to auditor", statement: PL, nature: expense, sort: 783}
+  - {code: PL.EXP.OTHER.ADVERTISEMENT, parent: PL.EXP.OTHER, label: "Advertisement", statement: PL, nature: expense, sort: 784}
+  - {code: PL.EXP.OTHER.COMMISSION, parent: PL.EXP.OTHER, label: "Commission", statement: PL, nature: expense, sort: 785}
+  - {code: PL.EXP.OTHER.BAD_DEBTS, parent: PL.EXP.OTHER, label: "Bad debts", statement: PL, nature: expense, sort: 786}
+  - {code: PL.EXP.OTHER.DONATIONS, parent: PL.EXP.OTHER, label: "Donations", statement: PL, nature: expense, sort: 787}
+  - {code: PL.EXP.OTHER.MISCELLANEOUS, parent: PL.EXP.OTHER, label: "Miscellaneous expenses", statement: PL, nature: expense, sort: 788}
+  - {code: PL.EXCEPTIONAL, label: "Exceptional items", statement: PL, nature: expense, sort: 800}
+  - {code: PL.EXTRAORDINARY, label: "Extraordinary items", statement: PL, nature: expense, sort: 810}
+  - {code: PL.PRIOR_PERIOD, label: "Prior period items", statement: PL, nature: expense, sort: 820}
+  - {code: PL.TAX, label: "Tax expense (current / deferred)", statement: PL, nature: expense, sort: 830}
+  # ---- special
+  - {code: EQ.DRAWINGS, label: "Drawings", statement: BS, nature: equity, sort: 150, note: "Presented by M8 as a deduction from the owners' capital / current account"}
+  - {code: SYS.SUSPENSE, label: "Suspense / unclassifiable", statement: BS, nature: asset, sort: 900, note: "Reported separately by M8"}

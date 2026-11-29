@@ -1,0 +1,8 @@
+code: icai_nce
+version: "1.0.0"
+title: "ICAI non-corporate financial statement heads"
+citations: ["ICAI:GN_FS_NON_CORPORATE"]
+review:
+  status: draft
+  reviewer: null
+  reviewed_on: null

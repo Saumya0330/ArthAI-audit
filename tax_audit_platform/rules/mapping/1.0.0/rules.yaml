@@ -1,0 +1,502 @@
+# Mapping rules (M5 section 5.3). Matching is on WHOLE TOKENS of the normalized ledger name
+# (lower case, "&" -> "and", punctuation and the words a/c, ac, account, ltd, pvt removed); a multi-word phrase
+# must appear as consecutive tokens. Fields of `match` (all that are present must hold):
+#   group_nature: [..]   nature of the ledger's group (asset|liability|income|expense)
+#   group_subtree: [..]  name keys of reserved groups; the ledger's group or any ancestor is one of them
+#   name_any: [..]       any phrase present        and_name_any: [..] any phrase present as well
+#   not_name_any: [..]   none present              name_regex: "..."  regular expression on the normalized name
+# Name rules (those with name_any / name_regex) are tried by ascending priority; the FIRST match decides head,
+# sub-head and tags. Group rules are the fallback by the NEAREST matching ancestor group. Confidence is a
+# decimal string; needs_review is forced when confidence < 0.75 (framework constant).
+rules:
+  # ------------------------------------------------------------------ name rules: expenses
+  - rule_id: NR.PARTNER_REMUNERATION
+    priority: 10
+    match: {group_nature: [expense], name_any: ["partner remuneration", "partners remuneration", "remuneration to partners", "partner salary", "partners salary", "salary to partners"]}
+    set_head: PL.EXP.PARTNER_REMUNERATION
+    add_tags: [sec40b_remuneration, "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.PARTNER_INTEREST
+    priority: 11
+    match: {group_nature: [expense], name_any: ["partner interest", "partners interest", "interest to partners", "interest on partners capital", "interest on capital", "interest on partner capital"]}
+    set_head: PL.EXP.FINANCE
+    set_subhead: PL.EXP.FINANCE.PARTNER_INTEREST
+    add_tags: [sec40b_interest, "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.PENALTY
+    priority: 20
+    match: {group_nature: [expense], name_any: [penalty, penalties, fine, fines, "late fee", "late fees", "interest on tds", "interest on gst", "interest on income tax", "interest on tax", "interest on late payment"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.MISCELLANEOUS
+    add_tags: ["sec37:penalty_fine", "tds:not_applicable", "gst44:out_of_scope"]
+    confidence: "0.80"
+    needs_review: true   # [VERIFY] interest on delayed tax payments
+  - rule_id: NR.DONATION
+    priority: 21
+    match: {group_nature: [expense], name_any: [donation, donations, charity]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.DONATIONS
+    add_tags: [donation, "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.BONUS
+    priority: 30
+    match: {group_nature: [expense], name_any: [bonus, "ex gratia", exgratia]}
+    set_head: PL.EXP.EMPLOYEE
+    add_tags: ["sec43b:bonus_commission", "tds:192", "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.LEAVE_ENCASHMENT
+    priority: 31
+    match: {group_nature: [expense], name_any: ["leave encashment"]}
+    set_head: PL.EXP.EMPLOYEE
+    add_tags: ["sec43b:leave_encashment", "tds:192", "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.PF_ESI
+    priority: 32
+    match: {group_nature: [expense], name_any: [pf, epf, esi, esic, "provident fund", "employer contribution"]}
+    set_head: PL.EXP.EMPLOYEE
+    add_tags: ["sec43b:employer_pf_esi", "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.SALARY
+    priority: 33
+    match: {group_nature: [expense], name_any: [salary, salaries]}
+    set_head: PL.EXP.EMPLOYEE
+    add_tags: ["tds:192", "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.STAFF_COST
+    priority: 34
+    match: {group_nature: [expense], name_any: [wages, wage, stipend, "staff welfare", "staff cost", "staff costs", payroll]}
+    set_head: PL.EXP.EMPLOYEE
+    add_tags: ["gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.DEPRECIATION
+    priority: 40
+    match: {group_nature: [expense], name_any: [depreciation, amortisation, amortization]}
+    set_head: PL.EXP.DEPRECIATION
+    add_tags: [depreciation, "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.INTEREST_BANK_FI
+    priority: 50
+    match: {group_nature: [expense], name_any: [interest], and_name_any: [bank, nbfc, finance, housing, "cash credit", overdraft, od, cc]}
+    set_head: PL.EXP.FINANCE
+    add_tags: ["tds:not_applicable", "gst44:out_of_scope"]
+    confidence: "0.80"
+    needs_review: true
+  - rule_id: NR.INTEREST
+    priority: 51
+    match: {group_nature: [expense], name_any: [interest]}
+    set_head: PL.EXP.FINANCE
+    add_tags: ["tds:194A", "gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.BANK_CHARGES
+    priority: 52
+    match: {group_nature: [expense], name_any: ["bank charges", "bank charge", "bank commission", "processing fee", "processing fees"]}
+    set_head: PL.EXP.FINANCE
+    add_tags: ["gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.RENT
+    priority: 60
+    match: {group_nature: [expense], name_any: [rent, rental, rentals, "lease rent"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.RENT
+    add_tags: ["tds:review", "gst44:in_scope"]   # 194I(a) vs (b) needs a person
+    confidence: "0.80"
+  - rule_id: NR.AUDIT_FEE
+    priority: 61
+    match: {group_nature: [expense], name_any: ["audit fee", "audit fees", "auditor remuneration", "auditors remuneration", "payment to auditor", "payments to auditors", "tax audit fee"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.AUDITOR_PAYMENTS
+    add_tags: ["tds:194J_b", "gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.TECHNICAL_SERVICES
+    priority: 62
+    match: {group_nature: [expense], name_any: ["technical services", "technical fee", "technical fees", "technical service"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.LEGAL_PROFESSIONAL
+    add_tags: ["tds:194J_a", "gst44:in_scope"]
+    confidence: "0.80"
+    needs_review: true
+  - rule_id: NR.PROFESSIONAL
+    priority: 63
+    match: {group_nature: [expense], name_any: [professional, "professional fees", "professional charges", legal, consultancy, consultant, consultants, retainer, retainership, advocate]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.LEGAL_PROFESSIONAL
+    add_tags: ["tds:194J_b", "gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.COMMISSION
+    priority: 64
+    match: {group_nature: [expense], name_any: [commission, brokerage]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.COMMISSION
+    add_tags: ["tds:194H", "gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.FREIGHT
+    priority: 65
+    match: {group_nature: [expense], name_any: [freight, cartage, transport, transportation, carriage, "freight outward", "freight inward"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.FREIGHT
+    add_tags: ["tds:194C", "gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.CONTRACT_LABOUR
+    priority: 66
+    match: {group_nature: [expense], name_any: [contract, "contract charges", labour, "labour charges", "job work", "loading and unloading"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.MISCELLANEOUS
+    add_tags: ["tds:194C", "gst44:in_scope"]
+    confidence: "0.80"
+    needs_review: true   # the sub-head depends on what the contract is for
+  - rule_id: NR.POWER_FUEL
+    priority: 67
+    match: {group_nature: [expense], name_any: [electricity, power, fuel, diesel, petrol]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.POWER_FUEL
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.REPAIRS
+    priority: 68
+    match: {group_nature: [expense], name_any: [repair, repairs, maintenance]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.REPAIRS_OTHERS   # whether a repair is really capital spending is an M6 lead, never an auto tag
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.COMMUNICATION
+    priority: 69
+    match: {group_nature: [expense], name_any: [telephone, telephones, internet, mobile, broadband, telecom, postage, courier]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.COMMUNICATION
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.INSURANCE
+    priority: 70
+    match: {group_nature: [expense], name_any: [insurance]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.INSURANCE
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.RATES_TAXES
+    priority: 71
+    match: {group_nature: [expense], name_any: ["rates and taxes", "property tax", "municipal tax", "professional tax"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.RATES_TAXES
+    add_tags: ["gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.TRAVELLING
+    priority: 72
+    match: {group_nature: [expense], name_any: [travelling, travel, conveyance, "travelling expenses"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.TRAVELLING
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.PRINTING_STATIONERY
+    priority: 73
+    match: {group_nature: [expense], name_any: [printing, stationery]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.PRINTING_STATIONERY
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.ADVERTISEMENT
+    priority: 74
+    match: {group_nature: [expense], name_any: [advertisement, advertising, "sales promotion", "business promotion"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.ADVERTISEMENT
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.80"
+  - rule_id: NR.BAD_DEBTS
+    priority: 75
+    match: {group_nature: [expense], name_any: ["bad debts", "bad debt", "bad debts written off"]}
+    set_head: PL.EXP.OTHER
+    set_subhead: PL.EXP.OTHER.BAD_DEBTS
+    add_tags: ["gst44:out_of_scope"]
+    confidence: "0.80"
+  - rule_id: NR.INCOME_TAX_EXPENSE
+    priority: 76
+    match: {group_nature: [expense], name_any: ["income tax", "provision for tax", "provision for income tax", "current tax", "deferred tax"]}
+    set_head: PL.TAX
+    add_tags: ["gst44:out_of_scope"]
+    confidence: "0.80"
+    needs_review: true
+  # ------------------------------------------------------------------ name rules: balance sheet
+  - rule_id: NR.DRAWINGS
+    priority: 100
+    match: {name_any: [drawing, drawings, "proprietor drawings", "partner drawings", "partners drawings"]}
+    set_head: EQ.DRAWINGS
+    add_tags: [drawings]
+    confidence: "0.80"
+  - rule_id: NR.GST_RCM
+    priority: 110
+    match: {group_nature: [asset, liability], name_any: [rcm, "reverse charge"]}
+    set_head: BS.CL.OTHER
+    add_tags: [gst_rcm_payable]
+    confidence: "0.80"
+  - rule_id: NR.GST_INPUT_CGST
+    priority: 111
+    match: {group_nature: [asset, liability], name_any: [cgst], and_name_any: [input, itc, receivable, "credit"]}
+    set_head: BS.CA.OTHER
+    add_tags: [gst_input_cgst]
+    confidence: "0.80"
+  - rule_id: NR.GST_INPUT_SGST
+    priority: 112
+    match: {group_nature: [asset, liability], name_any: [sgst, utgst], and_name_any: [input, itc, receivable, "credit"]}
+    set_head: BS.CA.OTHER
+    add_tags: [gst_input_sgst]
+    confidence: "0.80"
+  - rule_id: NR.GST_INPUT_IGST
+    priority: 113
+    match: {group_nature: [asset, liability], name_any: [igst], and_name_any: [input, itc, receivable, "credit"]}
+    set_head: BS.CA.OTHER
+    add_tags: [gst_input_igst]
+    confidence: "0.80"
+  - rule_id: NR.GST_INPUT_CESS
+    priority: 114
+    match: {group_nature: [asset, liability], name_any: [cess], and_name_any: [input, itc, receivable, "credit"]}
+    set_head: BS.CA.OTHER
+    add_tags: [gst_input_cess]
+    confidence: "0.80"
+  - rule_id: NR.GST_OUTPUT_CGST
+    priority: 115
+    match: {group_nature: [asset, liability], name_any: [cgst], and_name_any: [output, payable, collected]}
+    set_head: BS.CL.OTHER
+    add_tags: [gst_output_cgst]
+    confidence: "0.80"
+  - rule_id: NR.GST_OUTPUT_SGST
+    priority: 116
+    match: {group_nature: [asset, liability], name_any: [sgst, utgst], and_name_any: [output, payable, collected]}
+    set_head: BS.CL.OTHER
+    add_tags: [gst_output_sgst]
+    confidence: "0.80"
+  - rule_id: NR.GST_OUTPUT_IGST
+    priority: 117
+    match: {group_nature: [asset, liability], name_any: [igst], and_name_any: [output, payable, collected]}
+    set_head: BS.CL.OTHER
+    add_tags: [gst_output_igst]
+    confidence: "0.80"
+  - rule_id: NR.GST_OUTPUT_CESS
+    priority: 118
+    match: {group_nature: [asset, liability], name_any: [cess], and_name_any: [output, payable, collected]}
+    set_head: BS.CL.OTHER
+    add_tags: [gst_output_cess]
+    confidence: "0.80"
+  - rule_id: NR.TDS_PAYABLE
+    priority: 120
+    match: {group_nature: [asset, liability], name_any: [tds], and_name_any: [payable]}
+    set_head: BS.CL.OTHER
+    add_tags: [tds_payable]
+    confidence: "0.80"
+  - rule_id: NR.TDS_RECEIVABLE
+    priority: 121
+    match: {group_nature: [asset, liability], name_any: [tds], and_name_any: [receivable, recoverable, "deducted by customers"]}
+    set_head: BS.CA.OTHER
+    add_tags: [tds_receivable]
+    confidence: "0.80"
+  - rule_id: NR.TCS_PAYABLE
+    priority: 122
+    match: {group_nature: [asset, liability], name_any: [tcs], and_name_any: [payable]}
+    set_head: BS.CL.OTHER
+    add_tags: [tcs_payable]
+    confidence: "0.80"
+  - rule_id: NR.TCS_RECEIVABLE
+    priority: 123
+    match: {group_nature: [asset, liability], name_any: [tcs], and_name_any: [receivable, recoverable]}
+    set_head: BS.CA.OTHER
+    add_tags: [tcs_receivable]
+    confidence: "0.80"
+  - rule_id: NR.ADVANCE_TAX
+    priority: 124
+    match: {group_nature: [asset, liability], name_any: ["advance tax"]}
+    set_head: BS.CA.LOANS_ADVANCES
+    add_tags: [advance_tax]
+    confidence: "0.80"
+    needs_review: true
+  - rule_id: NR.INCOME_TAX_PAID
+    priority: 125
+    match: {group_nature: [asset, liability], name_any: ["income tax", "income tax paid", "self assessment tax"]}
+    set_head: BS.CA.LOANS_ADVANCES
+    add_tags: [income_tax_paid]
+    confidence: "0.80"
+    needs_review: true
+  - rule_id: NR.FIXED_DEPOSIT
+    priority: 130
+    match: {group_nature: [asset], name_any: ["fixed deposit", "fixed deposits", fd, fdr]}
+    set_head: BS.CA.CASH_BANK
+    set_subhead: BS.CA.CASH_BANK.FD
+    add_tags: [fixed_deposit]
+    confidence: "0.80"
+    needs_review: true   # maturity (current / non-current) must be confirmed
+  - rule_id: NR.CWIP
+    priority: 140
+    match: {group_subtree: ["fixed assets"], name_any: [cwip, "capital work in progress", "under construction"]}
+    set_head: BS.NCA.CWIP
+    add_tags: [cwip]
+    confidence: "0.80"
+  - rule_id: NR.INTANGIBLES
+    priority: 141
+    match: {group_subtree: ["fixed assets"], name_any: [software, goodwill, patent, patents, trademark, trademarks, licence, license, "computer software"]}
+    set_head: BS.NCA.INTANGIBLES
+    add_tags: [fixed_asset]
+    confidence: "0.80"
+  # ------------------------------------------------------------------ group map (fallback; nearest ancestor wins)
+  - rule_id: GR.CAPITAL
+    priority: 1000
+    match: {group_subtree: ["capital account"]}
+    set_head: BS.OF.CAPITAL
+    confidence: "0.60"
+  - rule_id: GR.RESERVES
+    priority: 1000
+    match: {group_subtree: ["reserves & surplus"]}
+    set_head: BS.OF.RESERVES
+    confidence: "0.60"
+  - rule_id: GR.SECURED_LOANS
+    priority: 1000
+    match: {group_subtree: ["secured loans"]}
+    set_head: BS.NCL.BORROWINGS
+    add_tags: [loan_taken_secured]
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.UNSECURED_LOANS
+    priority: 1000
+    match: {group_subtree: ["unsecured loans"]}
+    set_head: BS.NCL.BORROWINGS
+    add_tags: [loan_taken_unsecured]
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.BANK_OD
+    priority: 1000
+    match: {group_subtree: ["bank od a/c"]}
+    set_head: BS.CL.BORROWINGS
+    add_tags: [bank_od]
+    confidence: "0.60"
+  - rule_id: GR.LOANS_LIABILITY
+    priority: 1000
+    match: {group_subtree: ["loans (liability)"]}
+    set_head: BS.NCL.BORROWINGS
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.SUNDRY_CREDITORS
+    priority: 1000
+    match: {group_subtree: ["sundry creditors"]}
+    set_head: BS.CL.TRADE_PAYABLES
+    party_rule: true
+    confidence: "0.60"
+  - rule_id: GR.DUTIES_TAXES
+    priority: 1000
+    match: {group_subtree: ["duties & taxes"]}
+    set_head: BS.CL.OTHER
+    confidence: "0.60"
+  - rule_id: GR.PROVISIONS
+    priority: 1000
+    match: {group_subtree: ["provisions"]}
+    set_head: BS.CL.PROVISIONS
+    add_tags: [provision]
+    confidence: "0.60"
+  - rule_id: GR.CURRENT_LIABILITIES
+    priority: 1000
+    match: {group_subtree: ["current liabilities"]}
+    set_head: BS.CL.OTHER
+    confidence: "0.60"
+  - rule_id: GR.FIXED_ASSETS
+    priority: 1000
+    match: {group_subtree: ["fixed assets"]}
+    set_head: BS.NCA.PPE
+    add_tags: [fixed_asset]
+    confidence: "0.60"
+  - rule_id: GR.INVESTMENTS
+    priority: 1000
+    match: {group_subtree: [investments]}
+    set_head: BS.NCA.INVESTMENTS
+    confidence: "0.60"
+    needs_review: true   # current vs non-current
+  - rule_id: GR.STOCK
+    priority: 1000
+    match: {group_subtree: ["stock-in-hand"]}
+    set_head: BS.CA.INVENTORIES
+    add_tags: [stock]
+    confidence: "0.60"
+  - rule_id: GR.SUNDRY_DEBTORS
+    priority: 1000
+    match: {group_subtree: ["sundry debtors"]}
+    set_head: BS.CA.TRADE_RECEIVABLES
+    party_rule: true
+    confidence: "0.60"
+  - rule_id: GR.CASH
+    priority: 1000
+    match: {group_subtree: ["cash-in-hand"]}
+    set_head: BS.CA.CASH_BANK
+    set_subhead: BS.CA.CASH_BANK.CASH
+    add_tags: [cash]
+    confidence: "0.95"
+  - rule_id: GR.BANK
+    priority: 1000
+    match: {group_subtree: ["bank accounts"]}
+    set_head: BS.CA.CASH_BANK
+    set_subhead: BS.CA.CASH_BANK.BANK
+    add_tags: [bank]
+    confidence: "0.95"
+  - rule_id: GR.DEPOSITS_ASSET
+    priority: 1000
+    match: {group_subtree: ["deposits (asset)"]}
+    set_head: BS.NCA.LOANS_ADVANCES
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.LOANS_ADVANCES_ASSET
+    priority: 1000
+    match: {group_subtree: ["loans & advances (asset)"]}
+    set_head: BS.CA.LOANS_ADVANCES
+    add_tags: [loan_given]
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.MISC_EXPENSES_ASSET
+    priority: 1000
+    match: {group_subtree: ["misc. expenses (asset)"]}
+    set_head: BS.CA.OTHER
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.CURRENT_ASSETS
+    priority: 1000
+    match: {group_subtree: ["current assets"]}
+    set_head: BS.CA.OTHER
+    confidence: "0.60"
+  - rule_id: GR.SUSPENSE
+    priority: 1000
+    match: {group_subtree: ["suspense a/c"]}
+    set_head: SYS.SUSPENSE
+    add_tags: [suspense]
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.BRANCH_DIVISIONS
+    priority: 1000
+    match: {group_subtree: ["branch / divisions"]}
+    unmapped: true       # always manual
+    confidence: "0.00"
+  - rule_id: GR.SALES
+    priority: 1000
+    match: {group_subtree: ["sales accounts"]}
+    set_head: PL.REV.OPERATIONS
+    confidence: "0.60"
+  - rule_id: GR.DIRECT_INCOME
+    priority: 1000
+    match: {group_subtree: ["direct incomes", "income (direct)"]}
+    set_head: PL.REV.OPERATIONS
+    confidence: "0.60"
+    needs_review: true
+  - rule_id: GR.INDIRECT_INCOME
+    priority: 1000
+    match: {group_subtree: ["indirect incomes", "income (indirect)"]}
+    set_head: PL.REV.OTHER_INCOME
+    confidence: "0.60"
+  - rule_id: GR.PURCHASES
+    priority: 1000
+    match: {group_subtree: ["purchase accounts"]}
+    set_head: PL.EXP.PURCHASES
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.60"
+  - rule_id: GR.DIRECT_EXPENSES
+    priority: 1000
+    match: {group_subtree: ["direct expenses", "expenses (direct)"]}
+    set_head: PL.EXP.OTHER
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.60"
+  - rule_id: GR.INDIRECT_EXPENSES
+    priority: 1000
+    match: {group_subtree: ["indirect expenses", "expenses (indirect)"]}
+    set_head: PL.EXP.OTHER
+    add_tags: ["gst44:in_scope"]
+    confidence: "0.60"

@@ -1,0 +1,149 @@
+# M11 parameters (Form 3CD computed clauses). Every value is [VERIFY] until a CA reviewer signs. Depreciation rates are the COMMON blocks of Appendix I (Income-tax Rules 1962);
+# a specialised Appendix I entry is entered as a custom block with its own rate (the CA decision of 2026-11-27).
+- key: dep.rates
+  type: table
+  scope: fy
+  description: "Depreciation rate (per cent of written down value) of the common blocks of Appendix I of the Income-tax Rules 1962."
+  verify_status: unverified
+  table_columns:
+    - {name: block, type: text}
+    - {name: label, type: text}
+    - {name: rate_pct, type: percent}
+  values:
+    - value:
+      - {block: "building_residential", label: "Buildings mainly for residential use (not hotels or boarding houses)", rate_pct: "5"}
+      - {block: "building_other", label: "Buildings other than residential", rate_pct: "10"}
+      - {block: "building_temporary", label: "Purely temporary erections (wooden structures)", rate_pct: "40"}
+      - {block: "furniture_fittings", label: "Furniture and fittings (including electrical fittings)", rate_pct: "10"}
+      - {block: "plant_machinery", label: "Plant and machinery (general)", rate_pct: "15"}
+      - {block: "motor_car", label: "Motor cars (not on hire)", rate_pct: "15"}
+      - {block: "vehicle_on_hire", label: "Motor buses, lorries and taxis used on hire", rate_pct: "30"}
+      - {block: "computers_software", label: "Computers including computer software", rate_pct: "40"}
+      - {block: "books", label: "Books (professional; lending libraries)", rate_pct: "40"}
+      - {block: "ships", label: "Ships (ocean-going and inland vessels)", rate_pct: "20"}
+      - {block: "intangibles", label: "Know-how, patents, copyrights, trademarks, licences, franchises", rate_pct: "25"}
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITR1962:APPENDIX_I"]
+      note: "Appendix I as uploaded 05/05/2026. The 30 per cent motor car and 45 per cent hire-vehicle rates apply only to assets bought 23-Aug-2019 to 31-Mar-2020 (enter as a custom block)."
+- key: dep.half_rate_days
+  type: days
+  scope: fy
+  description: "An asset acquired in the year and used for LESS than this many days gets half the rate in that year (Sec 32(1)(ii) second proviso)."
+  verify_status: unverified
+  values:
+    - value: 180
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S32"]
+      note: "less than 180 days"
+- key: dep.half_rate_factor_pct
+  type: percent
+  scope: fy
+  description: "Share of the rate allowed on an addition used for less than the half-rate days."
+  verify_status: unverified
+  values:
+    - value: "50"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S32"]
+      note: "half rate"
+- key: sec36_1_va.pf_due_day
+  type: integer
+  scope: fy
+  description: "Day of the following month by which an employee PF contribution must be deposited (the due date under the PF law, not the return due date)."
+  verify_status: unverified
+  values:
+    - value: 15
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S36_1_va"]
+      note: "15th of the following month; a deposit on that day is in time"
+- key: sec36_1_va.esi_due_day
+  type: integer
+  scope: fy
+  description: "Day of the following month by which an employee ESI contribution must be deposited."
+  verify_status: unverified
+  values:
+    - value: 15
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S36_1_va"]
+      note: "15th of the following month; a deposit on that day is in time"
+- key: msme.days_with_agreement
+  type: days
+  scope: fy
+  description: "Longest period within which a buyer must pay a micro or small enterprise when there is a written agreement (Sec 15 MSMED Act, Sec 43B(h))."
+  verify_status: unverified
+  values:
+    - value: 45
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["MSMED2006:S15", "ITA1961:S43B"]
+      note: "45 days; the agreed period may be shorter"
+- key: msme.days_without_agreement
+  type: days
+  scope: fy
+  description: "Period within which a buyer must pay a micro or small enterprise when there is no written agreement."
+  verify_status: unverified
+  values:
+    - value: 15
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["MSMED2006:S15", "ITA1961:S43B"]
+      note: "15 days"
+- key: sec40b.interest_rate_pct
+  type: percent
+  scope: fy
+  description: "Highest simple interest per annum on partner capital that is allowed (Sec 40(b)(iv))."
+  verify_status: unverified
+  values:
+    - value: "12"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40b"]
+      note: "12 per cent simple interest per annum"
+- key: sec40b.slab1_book_profit
+  type: money
+  scope: fy
+  description: "First slice of book profit on which the higher remuneration share applies (Sec 40(b)(v))."
+  verify_status: unverified
+  values:
+    - value: "600000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40b"]
+      note: "Rs 6,00,000"
+- key: sec40b.slab1_loss_floor
+  type: money
+  scope: fy
+  description: "Remuneration allowed on a book loss (or when it is higher than the slab 1 share)."
+  verify_status: unverified
+  values:
+    - value: "300000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40b"]
+      note: "Rs 3,00,000"
+- key: sec40b.slab1_pct
+  type: percent
+  scope: fy
+  description: "Share of book profit (first slice) allowed as remuneration."
+  verify_status: unverified
+  values:
+    - value: "90"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40b"]
+      note: "90 per cent"
+- key: sec40b.slab2_pct
+  type: percent
+  scope: fy
+  description: "Share of the balance of book profit allowed as remuneration."
+  verify_status: unverified
+  values:
+    - value: "60"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40b"]
+      note: "60 per cent"

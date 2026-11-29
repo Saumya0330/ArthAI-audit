@@ -1,0 +1,53 @@
+# Engagement inputs of M8 financial statements (M8 section 5).
+- key: fs.entity_level
+  label: "Entity level (ICAI Levels I-IV)"
+  type: enum
+  options: ["I", "II", "III", "IV"]
+  help: "The auditor selects the level under the ICAI criteria [VERIFY]; it decides which notes are suppressed. No criterion value is built into the product."
+  required_for_stages: ["m8.statements"]
+  citations: ["ICAI:LEVELS"]
+- key: fs.business_type
+  label: "Business type"
+  type: enum
+  options: [trading, manufacturing, service, mixed]
+  default: "$derived"
+  help: "Defaults from the mapping: manufacturing when the materials head is used, trading when purchases are, otherwise service."
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+- key: fs.rounding
+  label: "Presentation rounding"
+  type: enum
+  options: [rupees, hundreds, thousands, lakhs]
+  default: rupees
+  help: "Applied only when the statements are presented; totals are computed on unrounded values."
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+- key: fs.current_tax
+  label: "Current tax not booked"
+  type: money
+  default: "0.00"
+  help: "When the books carry no tax expense, this amount is presented as a provision for tax through a system adjustment."
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+- key: fs.profit_appropriation_mode
+  label: "Profit appropriation"
+  type: enum
+  options: [as_booked, by_ratio]
+  default: "$derived"
+  help: "as_booked: the profit transfer to the partners is in the books. by_ratio: profit is allocated by the profit-sharing ratio and labelled as not booked."
+  citations: ["PARTNERSHIP1932", "LLP2008"]
+- key: fs.notes_text
+  label: "Accounting policies and narrative notes"
+  type: table
+  table_columns:
+    - {name: note_code, type: text}
+    - {name: text, type: text}
+  default: []
+  help: "Free text by note code. Drafting suggestions are applied only after a person accepts them."
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+- key: fs.signatories
+  label: "Signatories"
+  type: table
+  table_columns:
+    - {name: name, type: text}
+    - {name: designation, type: text}
+  default: "$derived"
+  help: "Defaults to the engagement members. Used when the statements are rendered."
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]

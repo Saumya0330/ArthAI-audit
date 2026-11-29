@@ -1,0 +1,23 @@
+# Catalogue of notes to the financial statements (M8 sections 3, 6.3). Product data, versioned with the repository: review it like pack data.
+# `heads` are the presented heads whose ledgers the note lists; `builder` picks the code that builds the table (generic = a ledger list).
+# `exempt_levels` lists the ICAI levels for which the note may be left out. It is EMPTY for every note on purpose: the level-based
+# exemptions must be filled in from the Guidance Note text by the CA reviewer [VERIFY]; the suppression mechanism is tested with a sample file.
+notes:
+  - {code: CAPITAL, title: "Owners' / partners' capital accounts", builder: capital, heads: ["BS.OF.CAPITAL", "BS.OF.CURRENT", "BS.OF.RESERVES", "EQ.DRAWINGS"], exempt_levels: [], gn_ref: "ICAI GN on non-corporate FS [VERIFY para]"}
+  - {code: BORROWINGS, title: "Borrowings", builder: generic, heads: ["BS.NCL.BORROWINGS", "BS.CL.BORROWINGS"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: TRADE_PAYABLES, title: "Trade payables", builder: trade_payables, heads: ["BS.CL.TRADE_PAYABLES"], exempt_levels: [], gn_ref: "[VERIFY]; MSMED Act s. 22"}
+  - {code: OTHER_LIABILITIES, title: "Other liabilities", builder: generic, heads: ["BS.NCL.DTL", "BS.NCL.OTHER", "BS.CL.OTHER"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: PROVISIONS, title: "Provisions", builder: generic, heads: ["BS.NCL.PROVISIONS", "BS.CL.PROVISIONS"], exempt_levels: [], gn_ref: "AS 29 [VERIFY]"}
+  - {code: PPE, title: "Property, plant and equipment (as per books)", builder: ppe, heads: ["BS.NCA.PPE", "BS.NCA.INTANGIBLES", "BS.NCA.CWIP", "BS.NCA.INTANGIBLES_UD"], exempt_levels: [], gn_ref: "AS 10 [VERIFY]"}
+  - {code: INVESTMENTS, title: "Investments", builder: generic, heads: ["BS.NCA.INVESTMENTS", "BS.CA.INVESTMENTS"], exempt_levels: [], gn_ref: "AS 13 [VERIFY]"}
+  - {code: INVENTORIES, title: "Inventories", builder: inventories, heads: ["BS.CA.INVENTORIES"], exempt_levels: [], gn_ref: "AS 2 [VERIFY]"}
+  - {code: RECEIVABLES, title: "Trade receivables", builder: generic, heads: ["BS.CA.TRADE_RECEIVABLES"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: CASH_BANK, title: "Cash and bank balances", builder: generic, heads: ["BS.CA.CASH_BANK"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: LOANS_ADVANCES, title: "Loans and advances", builder: generic, heads: ["BS.NCA.LOANS_ADVANCES", "BS.CA.LOANS_ADVANCES"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: OTHER_ASSETS, title: "Other assets", builder: generic, heads: ["BS.NCA.DTA", "BS.NCA.OTHER", "BS.CA.OTHER"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: REVENUE, title: "Revenue from operations", builder: generic, heads: ["PL.REV.OPERATIONS"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: OTHER_INCOME, title: "Other income", builder: generic, heads: ["PL.REV.OTHER_INCOME"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: EMPLOYEE, title: "Employee benefits expense", builder: generic, heads: ["PL.EXP.EMPLOYEE", "PL.EXP.PARTNER_REMUNERATION"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: FINANCE, title: "Finance costs", builder: generic, heads: ["PL.EXP.FINANCE"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: OTHER_EXPENSES, title: "Other expenses", builder: generic, heads: ["PL.EXP.OTHER"], exempt_levels: [], gn_ref: "[VERIFY]"}
+  - {code: AUDITOR, title: "Payments to auditor", builder: auditor, heads: ["PL.EXP.OTHER"], exempt_levels: [], gn_ref: "[VERIFY]"}

@@ -1,0 +1,415 @@
+# Tax-tag vocabulary of the it1961 pack (M5 section 5.2). Tags say WHICH law applies, never a threshold.
+# Everything here is [VERIFY] until the CA reviewer signs off.
+- code: "cash"
+  label: "Cash in hand"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "bank"
+  label: "Bank account (positive balance)"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "bank_od"
+  label: "Bank overdraft / cash credit"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "fixed_deposit"
+  label: "Fixed deposit"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "partner_capital"
+  label: "Partner / proprietor capital"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "partner_current"
+  label: "Partner current account"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "drawings"
+  label: "Drawings"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "loan_taken_secured"
+  label: "Secured loan taken"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "loan_taken_unsecured"
+  label: "Unsecured loan taken"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "loan_given"
+  label: "Loan or advance given"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "deposit_taken"
+  label: "Deposit taken"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "fixed_asset"
+  label: "Fixed asset"
+  category: nature
+  applies_to: asset
+  citations: ["ITA1961:S32"]
+  used_by: [M8]
+- code: "cwip"
+  label: "Capital work in progress"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "depreciation"
+  label: "Depreciation"
+  category: nature
+  applies_to: expense
+  citations: ["ITA1961:S32"]
+  used_by: [M8]
+- code: "gst_output_cgst"
+  label: "GST output - CGST"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_output_sgst"
+  label: "GST output - SGST/UTGST"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_output_igst"
+  label: "GST output - IGST"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_output_cess"
+  label: "GST output - cess"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_input_cgst"
+  label: "GST input - CGST"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_input_sgst"
+  label: "GST input - SGST/UTGST"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_input_igst"
+  label: "GST input - IGST"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_input_cess"
+  label: "GST input - cess"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_rcm_payable"
+  label: "GST payable under reverse charge"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "gst_cash_ledger"
+  label: "GST electronic cash ledger"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M9]
+- code: "tds_payable"
+  label: "TDS payable"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M10]
+- code: "tds_receivable"
+  label: "TDS receivable (deducted by others)"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M10]
+- code: "tcs_payable"
+  label: "TCS payable"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M10]
+- code: "tcs_receivable"
+  label: "TCS receivable"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8, M10]
+- code: "income_tax_paid"
+  label: "Income tax paid"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "advance_tax"
+  label: "Advance tax"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "provision"
+  label: "Provision"
+  category: nature
+  applies_to: liability
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "prepaid"
+  label: "Prepaid expense"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "stock"
+  label: "Stock-in-trade"
+  category: nature
+  applies_to: asset
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "suspense"
+  label: "Suspense"
+  category: nature
+  applies_to: any
+  citations: ["ICAI:GN_FS_NON_CORPORATE"]
+  used_by: [M8]
+- code: "tds:192"
+  label: "TDS section 192 - Salary"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S192"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194A"
+  label: "TDS section 194A - Interest other than on securities"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194A"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194C"
+  label: "TDS section 194C - Contractors / transport"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194C"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194H"
+  label: "TDS section 194H - Commission / brokerage"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194H"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194I_a"
+  label: "TDS section 194I_a - Rent - plant and machinery"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194I"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194I_b"
+  label: "TDS section 194I_b - Rent - land, building, furniture"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194I"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194J_a"
+  label: "TDS section 194J_a - Technical services"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194J"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194J_b"
+  label: "TDS section 194J_b - Professional fees"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194J"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194Q"
+  label: "TDS section 194Q - Purchase of goods"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194Q"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194R"
+  label: "TDS section 194R - Benefit or perquisite"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194R"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:194T"
+  label: "TDS section 194T - Payments by a firm to its partners"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S194T"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:195"
+  label: "TDS section 195 - Payment to non-resident"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S195"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:not_applicable"
+  label: "TDS not applicable"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S40a"]
+  used_by: [M10]
+  exclusive_group: tds_section
+- code: "tds:review"
+  label: "TDS section needs review"
+  category: tds
+  applies_to: expense
+  citations: ["ITA1961:S40a"]
+  used_by: [M10]
+  exclusive_group: tds_section
+  description: "The section depends on facts the mapping cannot decide (for example rent: 194I(a) or (b))."
+- code: "sec40a3_relevant"
+  label: "Cash payment limit relevant"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S40A3"]
+  used_by: [M6, M11]
+- code: "sec40b_interest"
+  label: "Partner interest (40(b))"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S40b"]
+  used_by: [M11]
+- code: "sec40b_remuneration"
+  label: "Partner remuneration (40(b))"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S40b"]
+  used_by: [M11]
+- code: "sec43b:tax_duty"
+  label: "43B - tax, duty, cess, fee"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S43B"]
+  used_by: [M11]
+- code: "sec43b:employer_pf_esi"
+  label: "43B - employer PF/ESI and similar"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S43B"]
+  used_by: [M11]
+- code: "sec43b:bonus_commission"
+  label: "43B - bonus or commission to employees"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S43B"]
+  used_by: [M11]
+- code: "sec43b:leave_encashment"
+  label: "43B - leave encashment"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S43B"]
+  used_by: [M11]
+- code: "sec43b:interest_bank_fi"
+  label: "43B - interest to banks / financial institutions"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S43B"]
+  used_by: [M11]
+- code: "sec36_1_va:employee_contribution"
+  label: "36(1)(va) - employees' contribution"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S36_1_va"]
+  used_by: [M11]
+- code: "sec37:penalty_fine"
+  label: "37 - penalty or fine"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S37"]
+  used_by: [M6, M11]
+- code: "sec37:political_advertisement"
+  label: "37(2B) - political advertisement"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S37"]
+  used_by: [M11]
+- code: "donation"
+  label: "Donation"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S80G"]
+  used_by: [M6, M11]
+- code: "personal_expense_suspect"
+  label: "Possible personal expense"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S37"]
+  used_by: [M6]
+- code: "capital_nature_suspect"
+  label: "Possible capital expenditure"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S37"]
+  used_by: [M6]
+- code: "prior_period"
+  label: "Prior period item"
+  category: disallowance
+  applies_to: expense
+  citations: ["ITA1961:S37"]
+  used_by: [M8]
+- code: "exempt_income"
+  label: "Exempt income"
+  category: disallowance
+  applies_to: income
+  citations: ["ITA1961:S37"]
+  used_by: [M11]
+- code: "gst44:in_scope"
+  label: "GST clause 44 - in scope"
+  category: gst
+  applies_to: expense
+  citations: ["ITA1961:FORM3CD_CL44"]
+  used_by: [M9, M11]
+  exclusive_group: gst44
+- code: "gst44:out_of_scope"
+  label: "GST clause 44 - out of scope"
+  category: gst
+  applies_to: expense
+  citations: ["ITA1961:FORM3CD_CL44"]
+  used_by: [M9, M11]
+  exclusive_group: gst44

@@ -1,0 +1,26 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - link "ArthAI home" [ref=f5e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f5e7]: ArthAI
+      - navigation "Main" [ref=f5e9]:
+        - link "Home" [ref=f5e10] [cursor=pointer]:
+          - /url: /
+        - link "Engagements" [ref=f5e11] [cursor=pointer]:
+          - /url: /engagements
+        - link "Clients" [ref=f5e12] [cursor=pointer]:
+          - /url: /clients
+        - link "Library" [ref=f5e13] [cursor=pointer]:
+          - /url: /library
+    - generic [ref=f5e14]:
+      - button "Search or jump to… Ctrl K" [ref=f5e15] [cursor=pointer]:
+        - generic [ref=f5e19]: Search or jump to…
+        - generic [ref=f5e20]: Ctrl K
+      - button "New engagement" [ref=f5e21] [cursor=pointer]
+      - 'button "Theme: dark" [ref=f5e25] [cursor=pointer]'
+      - button "Account menu" [ref=f5e28] [cursor=pointer]:
+        - generic [ref=f5e29]: A
+        - generic [ref=f5e30]: auditor@dev.local
+  - region "Notifications alt+T"
+  - button "Open Tanstack query devtools" [ref=f5e86] [cursor=pointer]

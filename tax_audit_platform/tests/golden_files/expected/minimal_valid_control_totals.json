@@ -1,0 +1,23 @@
+{
+  "_comment": "Hand-computed from minimal_valid (see tests/factories.py::minimal_valid). Debits: Sales 1180+2360+5900, Receipt 1180+2000, Payment 500+300, Journal 200. Closing (Dr): ABC 16260, HDFC 52380, Rent 1000; (Cr): Sales 9440, Capital 60200.",
+  "voucher_by_type": {"Journal": 1, "Payment": 2, "Receipt": 2, "Sales": 3},
+  "voucher_normal": 8,
+  "voucher_cancelled": 0,
+  "voucher_optional": 0,
+  "voucher_post_dated": 0,
+  "voucher_out_of_period": 0,
+  "total_debit": "13620.00",
+  "total_credit": "13620.00",
+  "debit_by_type": {"Journal": "200.00", "Payment": "800.00", "Receipt": "3180.00", "Sales": "9440.00"},
+  "credit_by_type": {"Journal": "200.00", "Payment": "800.00", "Receipt": "3180.00", "Sales": "9440.00"},
+  "opening_debit_total": "60000.00",
+  "opening_credit_total": "60000.00",
+  "closing_debit_total": "69640.00",
+  "closing_credit_total": "69640.00",
+  "tb_debit": "69640.00",
+  "tb_credit": "69640.00",
+  "tb_net": "0.00",
+  "min_voucher_date": "2024-04-10",
+  "max_voucher_date": "2025-03-10",
+  "distinct_ledgers_used": 5
+}

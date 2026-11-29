@@ -1,0 +1,56 @@
+- ref_id: "SA230"
+  source_type: sa
+  authority_level: 2
+  title: "SA 230 - Audit Documentation"
+  citation_text: "ICAI Standard on Auditing 230, Audit Documentation [VERIFY para refs]"
+  summary: "[VERIFY] Documentation must show the nature, timing and extent of procedures, results, conclusions, who performed and who reviewed the work, and when."
+  effective_from: 2024-04-01
+- ref_id: "SA240"
+  source_type: sa
+  authority_level: 2
+  title: "SA 240 - The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements"
+  citation_text: "ICAI Standard on Auditing 240 [VERIFY para refs]"
+  summary: "[VERIFY] Journal-entry testing and other procedures responding to the risk of fraud (used from M7)."
+  effective_from: 2024-04-01
+- ref_id: "SA320"
+  source_type: sa
+  authority_level: 2
+  title: "SA 320 - Materiality in Planning and Performing an Audit"
+  citation_text: "ICAI Standard on Auditing 320 [VERIFY para refs]"
+  summary: "[VERIFY] Materiality is the auditor's professional judgement."
+  effective_from: 2024-04-01
+- ref_id: "SA500"
+  source_type: sa
+  authority_level: 2
+  title: "SA 500 - Audit Evidence"
+  citation_text: "ICAI Standard on Auditing 500 [VERIFY para refs]"
+  summary: "[VERIFY] Evidence must be sufficient and appropriate; the population tested must be defined."
+  effective_from: 2024-04-01
+- ref_id: "SA530"
+  source_type: sa
+  authority_level: 2
+  title: "SA 530 - Audit Sampling"
+  citation_text: "ICAI Standard on Auditing 530 [VERIFY para refs]"
+  summary: "[VERIFY] Sampling and testing of populations; a 100% test is still a procedure over a defined population."
+  effective_from: 2024-04-01
+- ref_id: "SA510"
+  source_type: sa
+  authority_level: 2
+  title: "SA 510 - Initial Audit Engagements - Opening Balances"
+  citation_text: "ICAI Standard on Auditing 510 [VERIFY para refs]"
+  summary: "[VERIFY] The auditor obtains evidence that opening balances are free of misstatements and correctly brought forward."
+  effective_from: 2024-04-01
+- ref_id: "SA520"
+  source_type: sa
+  authority_level: 2
+  title: "SA 520 - Analytical Procedures"
+  citation_text: "ICAI Standard on Auditing 520 [VERIFY para refs]"
+  summary: "[VERIFY] Analytical procedures, including re-performance and relationships between data."
+  effective_from: 2024-04-01
+- ref_id: "SA330"
+  source_type: sa
+  authority_level: 2
+  title: "SA 330 - The Auditor's Responses to Assessed Risks"
+  citation_text: "ICAI Standard on Auditing 330 [VERIFY para refs]"
+  summary: "[VERIFY] Designing and performing further audit procedures that respond to assessed risks, including tests of journal entries and of the information used."
+  effective_from: 2024-04-01

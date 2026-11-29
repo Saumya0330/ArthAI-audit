@@ -1,0 +1,466 @@
+[     268ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[   93588ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  105658ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  161282ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  182464ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  206909ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  212616ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/audit-runs:1
+[  287140ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  337446ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  339970ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  342447ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  344927ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  347408ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  349908ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  352398ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  354887ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  357380ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  359859ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  362331ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  363130ms] Error: Objects are not valid as a React child (found: object with keys {assets, equity_and_liabilities}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+[  363132ms] Error: Objects are not valid as a React child (found: object with keys {profit_for_the_year}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+[  363134ms] Error: Objects are not valid as a React child (found: object with keys {ledger_net_used, trial_balance_net}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+[  363140ms] Error: Objects are not valid as a React child (found: object with keys {assets, equity_and_liabilities}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+[  363142ms] Error: Objects are not valid as a React child (found: object with keys {profit_for_the_year}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+[  363144ms] Error: Objects are not valid as a React child (found: object with keys {ledger_net_used, trial_balance_net}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+[  363152ms] [ERROR] The above error occurred in the <p> component:
+
+    at p
+    at div
+    at div
+    at li
+    at ul
+    at TieOutsView (http://localhost:5173/src/features/statements/StatementsRoutes.tsx:561:24)
+    at div
+    at RunPinned (http://localhost:5173/src/features/procedures/RunPinned.tsx:28:3)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at div
+    at EPage (http://localhost:5173/src/features/engagement/EPage.tsx:19:3)
+    at StatementsRoutes (http://localhost:5173/src/features/statements/StatementsRoutes.tsx:1511:18)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795881663404:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[  363152ms] [ERROR] React Router caught the following error during render Error: Objects are not valid as a React child (found: object with keys {assets, equity_and_liabilities}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19753:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19137:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19116:15)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:18736:28) {componentStack: 
+    at p
+    at div
+    at div
+    at li
+    at u…ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[  363153ms] [ERROR] The above error occurred in the <p> component:
+
+    at p
+    at div
+    at div
+    at li
+    at ul
+    at TieOutsView (http://localhost:5173/src/features/statements/StatementsRoutes.tsx:561:24)
+    at div
+    at RunPinned (http://localhost:5173/src/features/procedures/RunPinned.tsx:28:3)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at div
+    at EPage (http://localhost:5173/src/features/engagement/EPage.tsx:19:3)
+    at StatementsRoutes (http://localhost:5173/src/features/statements/StatementsRoutes.tsx:1511:18)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795881663404:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[  363153ms] [ERROR] React Router caught the following error during render Error: Objects are not valid as a React child (found: object with keys {profit_for_the_year}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19753:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19137:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19116:15)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:18736:28) {componentStack: 
+    at p
+    at div
+    at div
+    at li
+    at u…ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[  363154ms] [ERROR] The above error occurred in the <p> component:
+
+    at p
+    at div
+    at div
+    at li
+    at ul
+    at TieOutsView (http://localhost:5173/src/features/statements/StatementsRoutes.tsx:561:24)
+    at div
+    at RunPinned (http://localhost:5173/src/features/procedures/RunPinned.tsx:28:3)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at div
+    at EPage (http://localhost:5173/src/features/engagement/EPage.tsx:19:3)
+    at StatementsRoutes (http://localhost:5173/src/features/statements/StatementsRoutes.tsx:1511:18)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795881663404:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[  363154ms] [ERROR] React Router caught the following error during render Error: Objects are not valid as a React child (found: object with keys {ledger_net_used, trial_balance_net}). If you meant to render a collection of children, use an array instead.
+    at throwOnInvalidObjectType (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:9934:17)
+    at reconcileChildFibers2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:10564:15)
+    at reconcileChildren (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14290:37)
+    at updateHostComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14807:11)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15935:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19753:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19137:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19116:15)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:18736:28) {componentStack: 
+    at p
+    at div
+    at div
+    at li
+    at u…ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[  394777ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  397319ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  399821ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  402330ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  404823ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  407355ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  409896ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  412410ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  413463ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/payee-sections?offset=0&limit=100:1
+[  414903ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  416002ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/payee-sections?offset=0&limit=100:1
+[  417404ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  419960ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  420740ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/clause34:1
+[  422507ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  425029ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  427507ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  430043ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  432579ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  435165ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  437662ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  440172ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  442756ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  445262ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  447773ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  486456ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  506648ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  510075ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  513498ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  516930ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  520301ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  523751ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  527041ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[  528287ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/payee-sections?offset=0&limit=100:1
+[  530471ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 1230990ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 1234506ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 1253597ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 4813463ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 4813475ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4814482ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4815505ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4816514ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4817529ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4818543ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4819565ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4820577ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4821596ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4822607ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4823621ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4824633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4825644ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4826668ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4827686ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4828698ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4829708ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4830714ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4831724ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4832744ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4833755ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4834763ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4835772ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4836793ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4837799ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4838806ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4839827ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4840835ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4841854ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4842872ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4843892ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4844912ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4845933ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4846948ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4847966ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4848978ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4849991ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4851000ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4852013ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4853022ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4854038ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4855047ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4856063ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4857082ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4858101ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4859111ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4860119ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4861144ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4862159ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4863181ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4864189ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4865205ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4866216ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4867224ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4868234ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4869242ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4870258ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4871281ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4872288ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4873306ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4874314ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4875330ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4876352ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4877372ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4878388ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4879407ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4880420ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4881435ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4882455ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4883489ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4884504ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4885517ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4886535ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4887552ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4888567ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4889581ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4890590ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4891608ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4892633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4893651ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4894673ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4895691ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4896701ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4897721ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4898733ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4899743ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4900760ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4901781ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4902800ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4903825ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4904840ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4905857ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4906870ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4907882ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4908901ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4909913ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4910934ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4911946ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4912968ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4913981ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4914994ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4916003ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4917016ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4918035ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4919043ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4920054ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4921075ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4922088ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4923099ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4924120ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4925142ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4926163ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4927170ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4928184ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4929196ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4930215ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4931222ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4932232ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4933250ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4934265ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4935278ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4936284ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4937308ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4938325ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4939334ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4940347ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4941365ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4942395ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4943416ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4944429ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4945441ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4946454ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4947465ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4948482ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4949494ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4950506ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4951525ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4952532ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4953543ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4954557ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4955569ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/:1
+[ 4959534ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 4983358ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 8839972ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 8839998ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[ 8882572ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 8886207ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 8886213ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[11211248ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[11281908ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[11281913ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[21718810ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[21722513ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[21722522ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[38374000ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[38377917ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[38377923ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[38379425ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[38473010ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[38473014ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[38474458ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[38577935ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[38577940ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[38579345ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[38654815ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[38654822ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[46176248ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[46185035ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/form3cd/clauses/9(a):1
+[46185118ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[46185118ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[46185120ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review:1
+[46185893ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[62485237ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[62515096ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551

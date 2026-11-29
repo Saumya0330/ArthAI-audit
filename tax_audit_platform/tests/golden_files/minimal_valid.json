@@ -1,0 +1,310 @@
+{
+ "ENVELOPE": {
+  "BODY": {
+   "DATA": {
+    "TALLYMESSAGE": [
+     {
+      "COMPANY": {
+       "NAME": "Test Co",
+       "GUID": "co-1",
+       "STARTINGFROM": "20240401",
+       "ENDINGAT": "20250331"
+      }
+     },
+     {
+      "GROUP": {
+       "NAME": "Sundry Debtors",
+       "PARENT": "Current Assets",
+       "GUID": "grp-1"
+      }
+     },
+     {
+      "GROUP": {
+       "NAME": "Bank Accounts",
+       "PARENT": "Current Assets",
+       "GUID": "grp-2"
+      }
+     },
+     {
+      "GROUP": {
+       "NAME": "Sales Accounts",
+       "PARENT": "",
+       "GUID": "grp-3"
+      }
+     },
+     {
+      "LEDGER": {
+       "NAME": "ABC Traders",
+       "PARENT": "Sundry Debtors",
+       "GUID": "led-1",
+       "OPENINGBALANCE": "-10000.00",
+       "ISDEEMEDPOSITIVE": "Yes",
+       "INCOMETAXNUMBER": "AAAPA1234A",
+       "PARTYGSTIN": "27AAAPA1234A1Z5"
+      }
+     },
+     {
+      "LEDGER": {
+       "NAME": "HDFC Bank",
+       "PARENT": "Bank Accounts",
+       "GUID": "led-2",
+       "OPENINGBALANCE": "-50000.00",
+       "ISDEEMEDPOSITIVE": "Yes"
+      }
+     },
+     {
+      "LEDGER": {
+       "NAME": "Sales",
+       "PARENT": "Sales Accounts",
+       "GUID": "led-3",
+       "OPENINGBALANCE": "0",
+       "ISDEEMEDPOSITIVE": "No"
+      }
+     },
+     {
+      "LEDGER": {
+       "NAME": "Owner Capital",
+       "PARENT": "Capital Account",
+       "GUID": "led-4",
+       "OPENINGBALANCE": "60000.00",
+       "ISDEEMEDPOSITIVE": "No"
+      }
+     },
+     {
+      "LEDGER": {
+       "NAME": "Office Rent",
+       "PARENT": "Indirect Expenses",
+       "GUID": "led-5",
+       "OPENINGBALANCE": "0",
+       "ISDEEMEDPOSITIVE": "Yes"
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-1",
+       "MASTERID": "1",
+       "ALTERID": "11",
+       "VOUCHERTYPENAME": "Sales",
+       "VOUCHERNUMBER": "1",
+       "DATE": "20240410",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "ABC Traders",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-1180.00",
+         "ISPARTYLEDGER": "Yes",
+         "BILLALLOCATIONS.LIST": {
+          "NAME": "INV-1",
+          "BILLTYPE": "New Ref",
+          "AMOUNT": "-1180.00",
+          "BILLCREDITPERIOD": "30 Days"
+         }
+        },
+        {
+         "LEDGERNAME": "Sales",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "1180.00"
+        }
+       ],
+       "PARTYLEDGERNAME": "ABC Traders"
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-2",
+       "MASTERID": "2",
+       "ALTERID": "12",
+       "VOUCHERTYPENAME": "Sales",
+       "VOUCHERNUMBER": "2",
+       "DATE": "20240615",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "ABC Traders",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-2360.00",
+         "ISPARTYLEDGER": "Yes"
+        },
+        {
+         "LEDGERNAME": "Sales",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "2360.00"
+        }
+       ],
+       "PARTYLEDGERNAME": "ABC Traders"
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-3",
+       "MASTERID": "3",
+       "ALTERID": "13",
+       "VOUCHERTYPENAME": "Receipt",
+       "VOUCHERNUMBER": "1",
+       "DATE": "20240701",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "HDFC Bank",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-1180.00"
+        },
+        {
+         "LEDGERNAME": "ABC Traders",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "1180.00",
+         "ISPARTYLEDGER": "Yes"
+        }
+       ],
+       "PARTYLEDGERNAME": "ABC Traders"
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-4",
+       "MASTERID": "4",
+       "ALTERID": "14",
+       "VOUCHERTYPENAME": "Payment",
+       "VOUCHERNUMBER": "1",
+       "DATE": "20240801",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "Office Rent",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-500.00"
+        },
+        {
+         "LEDGERNAME": "HDFC Bank",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "500.00"
+        }
+       ]
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-5",
+       "MASTERID": "5",
+       "ALTERID": "15",
+       "VOUCHERTYPENAME": "Sales",
+       "VOUCHERNUMBER": "3",
+       "DATE": "20241005",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "ABC Traders",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-5900.00",
+         "ISPARTYLEDGER": "Yes"
+        },
+        {
+         "LEDGERNAME": "Sales",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "5900.00"
+        }
+       ],
+       "PARTYLEDGERNAME": "ABC Traders"
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-6",
+       "MASTERID": "6",
+       "ALTERID": "16",
+       "VOUCHERTYPENAME": "Journal",
+       "VOUCHERNUMBER": "1",
+       "DATE": "20241101",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "Office Rent",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-200.00"
+        },
+        {
+         "LEDGERNAME": "Owner Capital",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "200.00"
+        }
+       ]
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-7",
+       "MASTERID": "7",
+       "ALTERID": "17",
+       "VOUCHERTYPENAME": "Receipt",
+       "VOUCHERNUMBER": "2",
+       "DATE": "20250115",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "HDFC Bank",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-2000.00"
+        },
+        {
+         "LEDGERNAME": "ABC Traders",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "2000.00",
+         "ISPARTYLEDGER": "Yes"
+        }
+       ],
+       "PARTYLEDGERNAME": "ABC Traders"
+      }
+     },
+     {
+      "VOUCHER": {
+       "GUID": "v-8",
+       "MASTERID": "8",
+       "ALTERID": "18",
+       "VOUCHERTYPENAME": "Payment",
+       "VOUCHERNUMBER": "2",
+       "DATE": "20250310",
+       "NARRATION": "",
+       "ISCANCELLED": "No",
+       "ISOPTIONAL": "No",
+       "ISPOSTDATED": "No",
+       "ALLLEDGERENTRIES.LIST": [
+        {
+         "LEDGERNAME": "Office Rent",
+         "ISDEEMEDPOSITIVE": "Yes",
+         "AMOUNT": "-300.00"
+        },
+        {
+         "LEDGERNAME": "HDFC Bank",
+         "ISDEEMEDPOSITIVE": "No",
+         "AMOUNT": "300.00"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

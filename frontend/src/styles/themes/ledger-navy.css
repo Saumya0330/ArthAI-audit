@@ -1,0 +1,75 @@
+/*
+ * Theme preset "ledger-navy" (brand Tile 1: ink navy + ledger red; Satoshi + Source Serif 4).
+ * All brand values for this preset live here. Colours are space-separated RGB triples so
+ * Tailwind can apply alpha (rgb(var(--x) / 0.5)). Components only use the semantic names.
+ */
+:root[data-preset="ledger-navy"] {
+  --paper: 247 248 246;
+  --surface: 255 255 255;
+  --surface-sunk: 240 242 244;
+  --rule: 226 229 233;
+  --ink: 13 27 42;
+  --ink-muted: 86 98 122;
+  --ledger-red: 183 28 28;
+  --ink-blue: 30 58 138;
+  --on-accent: 255 255 255;
+  --ok: 30 122 82;
+  --warn: 183 121 31;
+  --danger: 180 35 24;
+  --info: 74 88 120;
+  --shadow: 13 27 42;
+  --ledger-line: 238 241 246;
+
+  --font-ui: "Satoshi", system-ui, sans-serif;
+  --font-doc: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
+
+  --radius-input: 4px;
+  --radius-panel: 6px;
+  --radius-dialog: 10px;
+  --row-height: 36px;
+  color-scheme: light;
+}
+
+:root[data-preset="ledger-navy"][data-theme="dark"] {
+  --paper: 11 19 32;
+  --surface: 18 28 43;
+  --surface-sunk: 24 36 58;
+  --rule: 38 50 72;
+  --ink: 231 235 241;
+  --ink-muted: 155 166 186;
+  --ledger-red: 229 83 75;
+  --ink-blue: 138 168 240;
+  --on-accent: 11 19 32;
+  --ok: 76 195 138;
+  --warn: 227 168 74;
+  --danger: 240 113 103;
+  --info: 155 166 186;
+  --shadow: 0 0 0;
+  --ledger-line: 27 39 58;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-preset="ledger-navy"]:not([data-theme="light"]) {
+    --paper: 11 19 32;
+    --surface: 18 28 43;
+    --surface-sunk: 24 36 58;
+    --rule: 38 50 72;
+    --ink: 231 235 241;
+    --ink-muted: 155 166 186;
+    --ledger-red: 229 83 75;
+    --ink-blue: 138 168 240;
+    --on-accent: 11 19 32;
+    --ok: 76 195 138;
+    --warn: 227 168 74;
+    --danger: 240 113 103;
+    --info: 155 166 186;
+    --shadow: 0 0 0;
+    --ledger-line: 27 39 58;
+    color-scheme: dark;
+  }
+}
+
+:root[data-preset="ledger-navy"][data-density="comfortable"] {
+  --row-height: 44px;
+}

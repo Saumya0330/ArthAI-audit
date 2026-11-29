@@ -1,0 +1,78 @@
+# Cash and mode-of-payment limits (M6 section 4.1). All values [VERIFY]: unverified until a CA reviewer signs.
+# The comparison (> or >=) is part of the law and lives in the rule, not here.
+- key: sec40a3.cash_limit_per_day
+  type: money
+  scope: transaction_date
+  description: "Cash payment to a person in a day above which expenditure is not allowed (Sec 40A(3))."
+  verify_status: unverified
+  values:
+    - value: "10000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40A3"]
+      note: "Rs 10,000; the rule tests 'exceeds'"
+- key: sec40a3.cash_limit_transporter
+  type: money
+  scope: transaction_date
+  description: "Limit for payments to transporters for plying, hiring or leasing goods carriages (Sec 40A(3) proviso)."
+  verify_status: unverified
+  values:
+    - value: "35000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S40A3"]
+      note: "Rs 35,000; the rule tests 'exceeds'"
+- key: sec43_1.cash_limit_per_day
+  type: money
+  scope: transaction_date
+  description: "Cash payment to a person in a day above which an asset's cost is reduced (Sec 43(1))."
+  verify_status: unverified
+  values:
+    - value: "10000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S43_1"]
+      note: "Rs 10,000; the rule tests 'exceeds'"
+- key: sec269ss.limit
+  type: money
+  scope: transaction_date
+  description: "Loan, deposit or specified sum at or above which acceptance in cash is prohibited (Sec 269SS)."
+  verify_status: unverified
+  values:
+    - value: "20000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S269SS"]
+      note: "Rs 20,000; the rule tests 'or more'"
+- key: sec269t.limit
+  type: money
+  scope: transaction_date
+  description: "Repayment at or above which payment in cash is prohibited (Sec 269T)."
+  verify_status: unverified
+  values:
+    - value: "20000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S269T"]
+      note: "Rs 20,000; the rule tests 'or more'"
+- key: sec269st.limit
+  type: money
+  scope: transaction_date
+  description: "Cash receipt at or above which Sec 269ST applies."
+  verify_status: unverified
+  values:
+    - value: "200000.00"
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITA1961:S269ST"]
+      note: "Rs 2,00,000; the rule tests 'or more'"
+- key: rule6dd.hint_tags
+  type: list
+  scope: fy
+  description: "Mapping tags of ledgers that suggest a payment to the Government (a hint for Rule 6DD, never an exclusion)."
+  verify_status: unverified
+  values:
+    - value: ["income_tax_paid", "advance_tax", "gst_cash_ledger"]
+      effective_from: 2025-04-01
+      effective_to: null
+      citations: ["ITR1962:R6DD"]

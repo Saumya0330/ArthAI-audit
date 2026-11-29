@@ -1,0 +1,173 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - banner:
+        - generic:
+          - link:
+            - /url: /
+            - generic: ArthAI
+          - navigation:
+            - link:
+              - /url: /
+              - text: Home
+            - link:
+              - /url: /engagements
+              - text: Engagements
+            - link:
+              - /url: /clients
+              - text: Clients
+            - link:
+              - /url: /library
+              - text: Library
+        - generic:
+          - button:
+            - generic: Search or jump to…
+            - generic: Ctrl K
+          - button:
+            - generic: New engagement
+          - button
+          - button:
+            - generic: A
+            - generic: auditor@dev.local
+      - generic:
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Engagements
+                - generic: Every tax audit in the firm, newest activity first.
+              - generic:
+                - button: New engagement
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Search client name or PAN
+                  - generic:
+                    - generic: Status
+                    - combobox
+                  - generic:
+                    - generic: Year
+                    - combobox
+                - generic:
+                  - button
+                  - button
+              - generic:
+                - table:
+                  - caption: Engagements
+                  - rowgroup:
+                    - row:
+                      - columnheader: Client
+                      - columnheader: Constitution
+                      - columnheader: Year
+                      - columnheader: Assessment year
+                      - columnheader: Status
+                      - columnheader: Tally data
+                      - columnheader: Updated
+                  - rowgroup:
+                    - row:
+                      - cell:
+                        - generic:
+                          - generic: Dev Traders (Partnership)
+                          - generic: AABFD1234Q
+                      - cell: Partnership firm
+                      - cell: FY 2025-26
+                      - cell: AY 2026-27
+                      - cell:
+                        - generic: Active
+                      - cell: Not loaded
+                      - cell: 28 Nov 2026
+              - generic:
+                - generic: 1–1 of 1
+                - generic:
+                  - button [disabled]: Previous
+                  - button [disabled]: Next
+    - region "Notifications alt+T"
+    - generic:
+      - button
+  - dialog "New engagement" [active] [ref=f6e2]:
+    - banner [ref=f6e3]:
+      - generic [ref=f6e4]:
+        - generic [ref=f6e5]: ArthAI
+        - heading "New engagement" [level=2] [ref=f6e7]
+        - generic [ref=f6e151]: — Mehta Hardware Traders
+      - button "Close wizard" [ref=f6e8] [cursor=pointer]
+    - generic [ref=f6e12]:
+      - complementary [ref=f6e13]:
+        - list "Steps" [ref=f6e14]:
+          - listitem [ref=f6e15]:
+            - button "Complete Client PAN or existing client" [ref=f6e87] [cursor=pointer]:
+              - img "Complete" [ref=f6e88]
+              - generic [ref=f6e18]:
+                - generic [ref=f6e19]: Client
+                - generic [ref=f6e20]: PAN or existing client
+          - listitem [ref=f6e21]:
+            - button "Complete Details Name and address" [ref=f6e152] [cursor=pointer]:
+              - img "Complete" [ref=f6e153]
+              - generic [ref=f6e24]:
+                - generic [ref=f6e25]: Details
+                - generic [ref=f6e26]: Name and address
+          - listitem [ref=f6e27]:
+            - button "Complete GST Registrations" [ref=f6e197] [cursor=pointer]:
+              - img "Complete" [ref=f6e198]
+              - generic [ref=f6e30]:
+                - generic [ref=f6e31]: GST
+                - generic [ref=f6e32]: Registrations
+          - listitem [ref=f6e33]:
+            - button "4 Year Financial year" [ref=f6e34] [cursor=pointer]:
+              - generic [ref=f6e35]: "4"
+              - generic [ref=f6e36]:
+                - generic [ref=f6e37]: Year
+                - generic [ref=f6e38]: Financial year
+          - listitem [ref=f6e39]:
+            - button "5 Team and profile People and declarations" [disabled] [ref=f6e40]:
+              - generic [ref=f6e41]: "5"
+              - generic [ref=f6e42]:
+                - generic [ref=f6e43]: Team and profile
+                - generic [ref=f6e44]: People and declarations
+          - listitem [ref=f6e45]:
+            - button "6 Tally data Upload the export" [disabled] [ref=f6e46]:
+              - generic [ref=f6e47]: "6"
+              - generic [ref=f6e48]:
+                - generic [ref=f6e49]: Tally data
+                - generic [ref=f6e50]: Upload the export
+      - main [ref=f6e51]:
+        - generic [ref=f6e52]:
+          - generic [ref=f6e53]:
+            - button "Back" [ref=f6e90] [cursor=pointer]
+            - generic [ref=f6e54]:
+              - paragraph [ref=f6e55]: Step 4 of 6
+              - heading "Year" [level=1] [ref=f6e200]
+          - generic [ref=f6e201]:
+            - generic [ref=f6e202]:
+              - generic [ref=f6e203]: Financial year
+              - radiogroup [ref=f6e205]:
+                - generic [ref=f6e206] [cursor=pointer]:
+                  - generic [ref=f6e207]:
+                    - radio "FY 2026-27 AY 2027-28" [ref=f6e208]
+                    - generic [ref=f6e209]: FY 2026-27
+                  - generic [ref=f6e211]: AY 2027-28
+                - generic [ref=f6e212] [cursor=pointer]:
+                  - generic [ref=f6e213]:
+                    - radio "FY 2025-26 AY 2026-27" [checked] [ref=f6e214]
+                    - generic [ref=f6e216]: FY 2025-26
+                  - generic [ref=f6e218]: AY 2026-27
+                - generic [ref=f6e219] [cursor=pointer]:
+                  - generic [ref=f6e220]:
+                    - radio "FY 2024-25 AY 2025-26" [ref=f6e221]
+                    - generic [ref=f6e222]: FY 2024-25
+                  - generic [ref=f6e224]: AY 2025-26
+                - generic [ref=f6e225] [cursor=pointer]:
+                  - generic [ref=f6e226]:
+                    - radio "FY 2023-24 AY 2024-25" [ref=f6e227]
+                    - generic [ref=f6e228]: FY 2023-24
+                  - generic [ref=f6e230]: AY 2024-25
+            - generic [ref=f6e231]:
+              - term [ref=f6e232]: Period
+              - definition [ref=f6e233]: 1 Apr 2025 – 31 Mar 2026
+              - term [ref=f6e234]: Assessment year
+              - definition [ref=f6e235]: AY 2026-27
+              - term [ref=f6e236]: Rule pack
+              - definition [ref=f6e237]: IT Act 1961
+            - button "Create engagement" [ref=f6e239] [cursor=pointer]

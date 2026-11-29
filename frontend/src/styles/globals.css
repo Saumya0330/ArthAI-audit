@@ -1,0 +1,92 @@
+@import "./themes/ledger-navy.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper font-ui text-body text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: rgb(var(--rule));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink-blue));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(var(--ink-blue) / 0.18);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--rule));
+    border-radius: 6px;
+    border: 2px solid rgb(var(--paper));
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* The brand's one signature: the deep-red margin rule (phase rail, logo, open drawer only). */
+  .margin-rule {
+    box-shadow: inset 3px 0 0 rgb(var(--ledger-red));
+  }
+  /* Ledger paper: faint ruled lines, used on the audit journey band and document pages. */
+  .ledger-paper {
+    background-color: rgb(var(--surface));
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgb(var(--ledger-line)) 31px,
+      rgb(var(--ledger-line)) 32px
+    );
+  }
+  .ids {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The audit tick drawing itself in (journey band, first load only). */
+@keyframes tick-in {
+  from {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

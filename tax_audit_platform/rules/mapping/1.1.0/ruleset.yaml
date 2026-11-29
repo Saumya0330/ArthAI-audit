@@ -1,0 +1,4 @@
+version: "1.1.0"
+taxonomy: {code: icai_nce, version: "1.0.0"}
+tag_pack: {pack_id: it1961}   # the newest loaded version of the pack supplies the tag vocabulary
+description: "Product heuristics for drafting ledger mappings (M5 section 5.3). Tags say WHICH law applies; no thresholds here."
