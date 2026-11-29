@@ -30,7 +30,9 @@ function aiError(e: unknown): string {
   if (e.code === "LLMDisabled" || e.status === 403) return "AI is switched off for this firm.";
   if (e.code === "LLMBudgetExceeded" || e.status === 429) return "The monthly AI budget is used up.";
   if (e.code === "LLMRefusal") return "The model declined this request.";
-  if (e.status === 502 || e.status === 503) return "The AI service did not respond. Try again.";
+  if (e.status === 504) return "The AI model took too long to answer. Try again, or ask a narrower question.";
+  if (e.status === 502) return "The AI answer could not be read. Try again.";
+  if (e.status === 503) return `The AI service is unavailable: ${e.detail.slice(0, 200)}`;
   return e.detail;
 }
 
@@ -275,6 +277,13 @@ function ResultTable({ r }: { r: AskResult }) {
         </ul>
       </Banner>
     );
+  if (r.rows.length === 0)
+    return (
+      <Banner tone="info" title="No rows matched">
+        The plan ran on the active snapshot but nothing in the books fits it. Check the filters under What was run, for
+        example a ledger name that is spelt differently in Tally, and ask again.
+      </Banner>
+    );
   return (
     <div className="flex flex-col gap-2">
       <div className="overflow-x-auto rounded-panel border border-rule bg-surface">
@@ -292,7 +301,7 @@ function ResultTable({ r }: { r: AskResult }) {
           <tbody>
             {r.rows.map((row, i) => (
               <tr key={i} className="h-row border-t border-rule">
-                {row.map((v, j) => (
+                {(Array.isArray(row) ? row : r.columns.map((c) => row[c] ?? null)).map((v, j) => (
                   <td
                     key={j}
                     className={cn(

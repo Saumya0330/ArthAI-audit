@@ -29,3 +29,321 @@
 [56504674ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
 [56504712ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
 [56534539ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[58100580ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[58100600ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[58207312ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[58211146ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/dashboard:1
+[58211148ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[58211154ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[65564403ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[68474202ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/payee-sections?offset=0&limit=100:1
+[68487630ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/payee-sections?offset=0&limit=100:1
+[68493504ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/api/v1/audit-runs/0c133c13-eae2-4100-a308-309bb7926f83/m10/clause34:1
+[68658547ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review/stages/m10.credits/review:1
+[68686625ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/transitions:1
+[69379238ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review/stages/m10.credits/review:1
+[71420123ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[71420138ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[71593415ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[71639923ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[71727312ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[71730887ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[71730891ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/dashboard:1
+[73628212ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[74851319ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[75372618ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/382baf76-59ad-45ad-95c5-8269fc83e5d9/audit-runs:1
+[75375171ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/382baf76-59ad-45ad-95c5-8269fc83e5d9/audit-runs:1
+[75398755ms] [ERROR] Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:5173/api/v1/engagements/382baf76-59ad-45ad-95c5-8269fc83e5d9/audit-runs:1
+[75585637ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:5173/api/v1/engagements/382baf76-59ad-45ad-95c5-8269fc83e5d9/ask:1
+[75892691ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:5173/api/v1/engagements/382baf76-59ad-45ad-95c5-8269fc83e5d9/ask:1
+[75895062ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[75935185ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:5173/api/v1/engagements/382baf76-59ad-45ad-95c5-8269fc83e5d9/ask:1
+[76351346ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[76438417ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/ask:1
+[76548705ms] TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+[76548715ms] TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+[76548721ms] [ERROR] The above error occurred in the <ResultTable> component:
+
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:456:24)
+    at div
+    at div
+    at div
+    at Ask (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:566:18)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at div
+    at EPage (http://localhost:5173/src/features/engagement/EPage.tsx:19:3)
+    at AssistantRoutes (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:995:29)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[76548722ms] [ERROR] React Router caught the following error during render TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19753:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19137:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19116:15) {componentStack: 
+    at ResultTable (http://localhost:5173/src/fea…ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[76558692ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[76645553ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/ask:1
+[76754276ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/ask:1
+[76924938ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[76959991ms] TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+[76960002ms] TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+[76960009ms] [ERROR] The above error occurred in the <ResultTable> component:
+
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:456:24)
+    at div
+    at div
+    at div
+    at Ask (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:566:18)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at div
+    at EPage (http://localhost:5173/src/features/engagement/EPage.tsx:19:3)
+    at AssistantRoutes (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:995:29)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[76960009ms] [ERROR] React Router caught the following error during render TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19753:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19137:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19116:15) {componentStack: 
+    at ResultTable (http://localhost:5173/src/fea…ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[76973342ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[77009007ms] TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+[77009015ms] TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at HTMLUnknownElement.callCallback2 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3674:22)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3699:24)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:3733:39)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19765:15)
+[77009020ms] [ERROR] The above error occurred in the <ResultTable> component:
+
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:456:24)
+    at div
+    at div
+    at div
+    at Ask (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:566:18)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at div
+    at EPage (http://localhost:5173/src/features/engagement/EPage.tsx:19:3)
+    at AssistantRoutes (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:995:29)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[77009021ms] [ERROR] React Router caught the following error during render TypeError: row.map is not a function
+    at http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:508:107
+    at Array.map (<anonymous>)
+    at ResultTable (http://localhost:5173/src/features/assistant/AssistantRoutes.tsx:507:58)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:11548:26)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14926:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:15914:22)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19753:22)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19198:20)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19137:13)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:19116:15) {componentStack: 
+    at ResultTable (http://localhost:5173/src/fea…ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[77011192ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[77313477ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[78023569ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[78072504ms] [ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/ask:1
+[78124964ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[78206049ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Gateway Timeout) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/ask:1
+[78276299ms] [ERROR] Failed to load resource: the server responded with a status of 504 (Gateway Timeout) @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/ask:1
+[78862274ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[78862287ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[79442491ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[79444023ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/firm/ai-settings:1
+[79911808ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[79913192ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review:1
+[79913316ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/exports:1
+[79913504ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[79913636ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/stage-status:1
+[79913674ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/assistant/AssistantRoutes.tsx?t=1795965027007:1
+[79913890ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/assistant/AssistantRoutes.tsx?t=1795965027007
+[79913688ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/stages:1
+[79913933ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/assistant/AssistantRoutes.tsx?t=1795965027007
+[79913708ms] [ERROR] The above error occurred in one of your React components:
+
+    at Lazy
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795965027007:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[79913709ms] [ERROR] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5173/src/features/assistant/AssistantRoutes.tsx?t=1795965027007 {componentStack: 
+    at Lazy
+    at Suspense
+    at RenderedRoute …ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[79913716ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/firm/users:1
+[79913754ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/clients/9f65dbed-c6f1-4ac2-9d0e-9ba1b857f5c5:1
+[79915601ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[79916027ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f:1
+[82912896ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/readiness:1
+[82913342ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review:1
+[82913413ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[82913417ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/snapshots:1
+[82913418ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/stage-status:1
+[82913447ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/mapping:1
+[82913448ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/exports:1
+[82913650ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[82913712ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/firm/ai-settings:1
+[82915243ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/mapping:1
+[82915390ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/exports:1
+[82915392ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/api/v1/firm/ai-settings:1
+[83493331ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551

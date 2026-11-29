@@ -1269,7 +1269,8 @@ export interface AskResult {
   validation: { valid: boolean; errors: { code: string; path: string; message: string }[] };
   explanation: string | null;
   columns: string[];
-  rows: Json[][];
+  /** The backend sends each row as an object keyed by column; arrays are accepted too. */
+  rows: (Json[] | { [column: string]: Json })[];
   truncated: boolean;
   stats: { row_count: number; ms: number; result_digest: string } | null;
 }

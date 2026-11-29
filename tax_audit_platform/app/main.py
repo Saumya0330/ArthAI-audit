@@ -10,7 +10,7 @@ from app import __version__
 from app.api.router import api_router
 from app.db.engine import engine
 from app.config import settings
-from app.llm.llm_service import LLMBudgetExceeded, LLMDisabled, LLMError, LLMOutputError, LLMRefusal
+from app.llm.llm_service import LLMBudgetExceeded, LLMDisabled, LLMError, LLMOutputError, LLMRefusal, LLMTimeout
 from app.services.errors import ServiceError
 
 
@@ -60,7 +60,7 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(LLMError)
     async def _llm_error_handler(_request: Request, exc: LLMError) -> JSONResponse:
-        status = {LLMDisabled: 403, LLMBudgetExceeded: 429, LLMRefusal: 422, LLMOutputError: 502}.get(type(exc), 503)
+        status = {LLMDisabled: 403, LLMBudgetExceeded: 429, LLMRefusal: 422, LLMOutputError: 502, LLMTimeout: 504}.get(type(exc), 503)
         return JSONResponse(status_code=status, content={"detail": str(exc), "code": type(exc).__name__})
 
     @app.get("/health", tags=["health"])

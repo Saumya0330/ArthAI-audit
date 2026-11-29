@@ -42,7 +42,7 @@ def test_redaction_masks_identifiers_but_keeps_the_text_readable():
 
 def test_cost_uses_the_price_table_and_batches_are_half_price():
     full = svc.cost_of(svc.DEFAULT_MODEL, 1_000_000, 100_000, 0)
-    assert full == Decimal("7.500000") and svc.cost_of(svc.DEFAULT_MODEL, 1_000_000, 100_000, 0, batch=True) == Decimal("3.750000")
+    assert full == Decimal("2.250000") and svc.cost_of(svc.DEFAULT_MODEL, 1_000_000, 100_000, 0, batch=True) == Decimal("1.125000")
 
 
 def test_prompt_files_have_headers_and_match_their_paths():
@@ -115,6 +115,23 @@ async def test_monthly_budget_stops_further_calls(db_session):
 
 
 @pytest.mark.db
+async def test_a_provider_that_never_answers_raises_LLMTimeout_and_is_logged(db_session, monkeypatch):
+    import asyncio
+    firm = await factories.make_firm(db_session)
+    db_session.add(FirmAiSettings(firm_id=firm.id, enabled=True))
+    await db_session.commit()
+
+    async def hang(_req):
+        await asyncio.sleep(10)
+
+    monkeypatch.setattr(svc, "_generate", hang)
+    monkeypatch.setitem(svc.TASK_MODELS, "triage", svc.TaskModel("triage", "low", 100, -4, "TriageOut"))  # wait_for gets 1 s
+    with pytest.raises(svc.LLMTimeout):
+        await svc.complete("triage", db=db_session, system="s", messages=[{"role": "user", "content": "q"}], schema=Out, firm_id=firm.id)
+    assert (await db_session.execute(select(LlmCall.outcome))).scalars().all() == ["error"]
+
+
+@pytest.mark.db
 async def test_batch_results_are_keyed_by_custom_id_and_one_failure_does_not_fail_the_rest(db_session):
     firm = await factories.make_firm(db_session)
     db_session.add(FirmAiSettings(firm_id=firm.id, enabled=True))
@@ -127,6 +144,18 @@ async def test_batch_results_are_keyed_by_custom_id_and_one_failure_does_not_fai
     items = [svc.BatchItem(c, "s", [{"role": "user", "content": c}]) for c in ("a", "bad", "b")]
     out = await svc.complete_batch("mapping_suggest", items, db=db_session, schema=Out, firm_id=firm.id)
     assert out["a"].data.answer == "a" and out["b"].data.answer == "b" and isinstance(out["bad"], svc.LLMRefusal)
+
+
+def test_gemini_is_the_default_provider_and_needs_GEMINI_API_KEY(monkeypatch, tmp_path):
+    import asyncio
+
+    monkeypatch.delenv("AUDIT_LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(svc, "ENV_FILE", tmp_path / "missing.env")  # no app/.env, so no key anywhere
+    assert svc.provider_name() == "gemini"
+    req = svc.Request("triage", svc.DEFAULT_MODEL, "s", [], None, svc.TASK_MODELS["triage"])
+    with pytest.raises(svc.LLMError, match="GEMINI_API_KEY"):
+        asyncio.run(svc._generate(req))  # noqa: SLF001
 
 
 def test_the_live_provider_needs_a_key_and_never_runs_in_tests(monkeypatch):

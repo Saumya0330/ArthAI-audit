@@ -464,3 +464,58 @@ React will try to recreate this component tree from scratch using the error boun
 [46185893ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
 [62485237ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
 [62515096ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[64081141ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[64081157ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[64187863ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[64191707ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/form3cd/clauses/9(a):1
+[64191710ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review:1
+[64191712ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[64191714ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[64191718ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[71544940ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[77400699ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[77573998ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[77620485ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[77707866ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[77711448ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[79603061ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/:1
+[79608819ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[79612519ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[79612521ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/api/v1/firm/ai-settings:1
+[79612522ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/src/features/form3cd/Form3cdRoutes.tsx:1
+[79612615ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/form3cd/Form3cdRoutes.tsx
+[79612638ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/form3cd/Form3cdRoutes.tsx
+[79612644ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/form3cd/Form3cdRoutes.tsx
+[79612640ms] [ERROR] The above error occurred in one of your React components:
+
+    at Lazy
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4539:5)
+    at main
+    at div
+    at div
+    at EngagementShell (http://localhost:5173/src/features/engagement/EngagementShell.tsx:371:33)
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[79612641ms] [ERROR] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5173/src/features/form3cd/Form3cdRoutes.tsx {componentStack: 
+    at Lazy
+    at Suspense
+    at RenderedRoute …ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[83294182ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551

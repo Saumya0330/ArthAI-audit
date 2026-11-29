@@ -1,0 +1,55 @@
+[     208ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 1947332ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 1951079ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 2421550ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 2421817ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/data/api.ts:1
+[ 2421925ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795965027007
+[ 2421926ms] Failed to fetch dynamically imported module: http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795965027007
+[ 2421854ms] [ERROR] The above error occurred in one of your React components:
+
+    at Lazy
+    at Suspense
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4475:26)
+    at div
+    at div
+    at AppShell (http://localhost:5173/src/app/AppShell.tsx:340:19)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4069:5)
+    at RenderErrorBoundary (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4029:5)
+    at DataRoutes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5220:5)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4482:15)
+    at RouterProvider (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:5034:5)
+    at AppRouter
+    at Provider (http://localhost:5173/node_modules/.vite/deps/chunk-7X6RRC7I.js?v=c10ea0e0:38:15)
+    at TooltipProvider (http://localhost:5173/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=c10ea0e0:92:5)
+    at QueryClientProvider (http://localhost:5173/node_modules/.vite/deps/chunk-ERXRLIW7.js?v=c10ea0e0:2797:3)
+    at Providers (http://localhost:5173/src/app/providers.tsx:46:29)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:14032
+[ 2421855ms] [ERROR] React Router caught the following error during render TypeError: Failed to fetch dynamically imported module: http://localhost:5173/src/features/engagement/EngagementShell.tsx?t=1795965027007 {componentStack: 
+    at Lazy
+    at Suspense
+    at RenderedRoute …ttp://localhost:5173/src/app/providers.tsx:46:29)} @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=c10ea0e0:4056
+[ 2421947ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/mapping/api.ts:1
+[ 2421949ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/review/api.ts:1
+[ 2421987ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/exports/api.ts:1
+[ 2421991ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/settings/api.ts:1
+[ 2422028ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/runs/RunDialog.tsx:1
+[ 2422030ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/components/overlays/VoucherDrawer.tsx:1
+[ 2422032ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/findings/FindingDrawer.tsx:1
+[ 2422033ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/engagement/api.ts:1
+[ 2422033ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/engagement/context.tsx:1
+[ 2422065ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/src/features/engagement/rail.ts:1
+[ 2423909ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551
+[ 2424351ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5173/@vite/client:556
+[ 5421655ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f:1
+[ 5421726ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/readiness:1
+[ 5421728ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/review:1
+[ 5421730ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/snapshots:1
+[ 5421760ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/stage-status:1
+[ 5421761ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/mapping:1
+[ 5421763ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[ 5422024ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/exports:1
+[ 5422073ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://localhost:5173/api/v1/firm/ai-settings:1
+[ 5423587ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:5173/api/v1/engagements/6d438688-7bfb-45ad-b3a5-576ab2c0a36f/inputs:1
+[ 6001641ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-RPCDYKBN.js?v=c10ea0e0:21551

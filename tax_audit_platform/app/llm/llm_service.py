@@ -1,11 +1,11 @@
 """The ONE file that knows about LLM providers and models (master C8, M13 section 3). Nothing else in ``app/`` may import a provider SDK or name a model id (``tests/test_llm_boundary.py``).
 
 * ``TASK_MODELS`` maps a task alias to its settings; the model id of every alias is ``DEFAULT_MODEL`` unless ``AUDIT_LLM_MODEL__<ALIAS>`` or ``AUDIT_LLM_DEFAULT_MODEL`` says otherwise.
-* ``AUDIT_LLM_PROVIDER`` is ``anthropic`` (default) or ``fake`` (tests: canned responses registered with ``register_fake``).
+* ``AUDIT_LLM_PROVIDER`` is ``gemini`` (default, via ``langchain_google_genai``; key ``GEMINI_API_KEY`` from the environment or ``app/.env``), ``anthropic`` or ``fake`` (tests: canned responses registered with ``register_fake``).
 * ``complete`` is the only way to make a request: AI switched on for the firm, result cache, monthly budget, refusal handling, schema validation with one retry, and one ``llm_call`` row of usage (no prompt or completion text is stored).
 
-The Anthropic adapter was written against the SDK documentation and has NOT been run against the live API (no key is used in development and no client data may be sent); `[VERIFY]` it with the live smoke test
-(``AUDIT_LLM_LIVE_SMOKE=1``) before relying on it. The price table is an estimate used for budgets, `[VERIFY]` against the provider's price list."""
+The Gemini and Anthropic adapters have NOT been run against the live API (no key is used in development and no client data may be sent); `[VERIFY]` them with the live smoke test
+(``AUDIT_LLM_LIVE_SMOKE=1``) before relying on them. The price table is an estimate used for budgets, `[VERIFY]` against the provider's price list."""
 from __future__ import annotations
 
 import asyncio
@@ -18,8 +18,10 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
+from pathlib import Path
 from typing import Any, Callable
 
+from dotenv import load_dotenv
 from pydantic import BaseModel, ValidationError
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -27,11 +29,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.m13 import FirmAiSettings, LlmCall, LlmResultCache
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "gemini-3.6-flash"  # override per alias with AUDIT_LLM_MODEL__<ALIAS> or for all with AUDIT_LLM_DEFAULT_MODEL
+ENV_FILE = Path(__file__).resolve().parent.parent.parent / ".env"  # app/.env, holds GEMINI_API_KEY
 ALIASES = ("mapping_suggest", "narration_leads", "query_plan", "clause_draft", "verifier", "triage", "py_ledger_link", "law_answer")
 # (input, output, cache read) US dollars per million tokens: an ESTIMATE for budgets `[VERIFY]`
-PRICES: dict[str, tuple[Decimal, Decimal, Decimal]] = {DEFAULT_MODEL: (Decimal("5"), Decimal("25"), Decimal("0.5"))}
-FALLBACK_PRICE = (Decimal("5"), Decimal("25"), Decimal("0.5"))
+PRICES: dict[str, tuple[Decimal, Decimal, Decimal]] = {DEFAULT_MODEL: (Decimal("1.25"), Decimal("10"), Decimal("0.31"))}  # gemini-2.5-pro, prompts up to 200k tokens
+FALLBACK_PRICE = (Decimal("1.25"), Decimal("10"), Decimal("0.31"))
 BATCH_DISCOUNT = Decimal("0.5")
 
 
@@ -76,6 +79,10 @@ class LLMOutputError(LLMError):
     """The output did not match the schema, also after one retry."""
 
 
+class LLMTimeout(LLMError):
+    """The provider did not answer within the task's time limit."""
+
+
 @dataclass
 class LLMResult:
     text: str | None
@@ -95,7 +102,7 @@ class LLMResult:
 
 # ----------------------------------------------------------------------------------------------- configuration
 def provider_name() -> str:
-    return os.environ.get("AUDIT_LLM_PROVIDER", "anthropic").strip().lower()
+    return os.environ.get("AUDIT_LLM_PROVIDER", "gemini").strip().lower()
 
 
 def model_for(alias: str) -> str:
@@ -210,10 +217,69 @@ async def _anthropic_generate(req: Request) -> Raw:
                fallback_used=bool(getattr(resp, "fallback_used", False)))
 
 
+_THINKING_BUDGET = {"low": 1024, "medium": 4096, "high": 8192}  # Gemini "thinking" tokens per effort level (they count against max_output_tokens)
+_GEMINI_BLOCKED = {"SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "IMAGE_SAFETY"}  # finish reasons treated as a refusal
+
+
+def _gemini_text(content: Any) -> str:
+    """The text of a LangChain message: a string, or a list of blocks (strings and ``{"type": "text"}`` dicts; thought blocks are skipped)."""
+    if isinstance(content, str):
+        return content
+    parts: list[str] = []
+    for b in content or []:
+        if isinstance(b, str):
+            parts.append(b)
+        elif isinstance(b, dict) and b.get("type") == "text":
+            parts.append(b.get("text", ""))
+    return "".join(parts)
+
+
+async def _gemini_generate(req: Request) -> Raw:
+    try:
+        from langchain_core.messages import AIMessage, HumanMessage, SystemMessage  # noqa: PLC0415
+        from langchain_google_genai import ChatGoogleGenerativeAI  # noqa: PLC0415
+    except ImportError as exc:  # pragma: no cover - depends on the environment
+        raise LLMError("the langchain-google-genai package is not installed") from exc
+    load_dotenv(ENV_FILE, override=False)  # GEMINI_API_KEY lives in app/.env; a variable already in the environment wins
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise LLMError(f"GEMINI_API_KEY is not set (put it in {ENV_FILE} or the environment)")
+    system = req.system
+    if req.schema is not None:  # the prompt carries the schema; Gemini is asked for JSON and the answer is validated by Pydantic in complete()
+        system += "\n\nReply with ONLY one JSON object (no markdown fences, no commentary) that validates against this JSON Schema:\n" + json.dumps(req.schema, ensure_ascii=False)
+    messages: list[Any] = [SystemMessage(content=system)]
+    for m in req.messages:
+        content = m.get("content")
+        content = content if isinstance(content, str) else json.dumps(content, ensure_ascii=False, default=str)
+        messages.append(AIMessage(content=content) if m.get("role") == "assistant" else HumanMessage(content=content))
+    llm = ChatGoogleGenerativeAI(model=req.model_id, google_api_key=api_key, temperature=0, max_output_tokens=req.task.max_tokens + _THINKING_BUDGET.get(req.task.effort, 4096),
+                                 thinking_budget=_THINKING_BUDGET.get(req.task.effort, 4096), timeout=req.task.timeout_s, max_retries=2,
+                                 response_mime_type="application/json" if req.schema is not None else "text/plain")
+    try:
+        resp = await llm.ainvoke(messages)
+    except Exception as exc:  # noqa: BLE001 - every provider/network failure becomes the module's error type
+        if "block" in str(exc).lower() and "prompt" in str(exc).lower():  # the prompt itself was blocked by Gemini's safety filters
+            return Raw("", 0, 0, 0, "refusal", None)
+        raise LLMError(f"the Gemini request failed: {type(exc).__name__}: {exc}") from exc
+    meta = resp.response_metadata or {}
+    finish = str(meta.get("finish_reason") or "")
+    text = _gemini_text(resp.content)
+    if finish.upper() in _GEMINI_BLOCKED or (not text and (meta.get("prompt_feedback") or {}).get("block_reason")):
+        stop = "refusal"
+    elif finish.upper() == "MAX_TOKENS":
+        stop = "max_tokens"
+    else:
+        stop = "end_turn"
+    um = resp.usage_metadata or {}
+    return Raw(text, int(um.get("input_tokens", 0) or 0), int(um.get("output_tokens", 0) or 0), int((um.get("input_token_details") or {}).get("cache_read", 0) or 0), stop, getattr(resp, "id", None))
+
+
 async def _generate(req: Request) -> Raw:
     name = provider_name()
     if name == "fake":
         return await _fake_generate(req)
+    if name == "gemini":
+        return await _gemini_generate(req)
     if name == "anthropic":
         return await _anthropic_generate(req)
     raise LLMError(f"unknown provider {name!r}")
@@ -287,6 +353,10 @@ async def complete(task: str, *, db: AsyncSession, system: str, messages: list[d
     for attempt in (1, 2):
         try:
             raw = await asyncio.wait_for(_generate(req), timeout=tm.timeout_s + 5)
+        except (asyncio.TimeoutError, TimeoutError):  # wait_for raises a bare TimeoutError, which is not an LLMError: without this the request ends in an unhandled 500
+            await _log(db, firm_id=firm_id, engagement_id=engagement_id, alias=task, model_id=model_id, prompt_version=prompt_version, digest=digest, raw=None,
+                       latency_ms=int((time.perf_counter() - started) * 1000), outcome="error", purpose=purpose)
+            raise LLMTimeout(f"the model did not answer {task} within {tm.timeout_s + 5} s") from None
         except LLMError:
             await _log(db, firm_id=firm_id, engagement_id=engagement_id, alias=task, model_id=model_id, prompt_version=prompt_version, digest=digest, raw=None,
                        latency_ms=int((time.perf_counter() - started) * 1000), outcome="error", purpose=purpose)
