@@ -1,5 +1,5 @@
 """Renderers (M12 section 6.2): xlsx through openpyxl (write-only mode, so a large evidence sheet is streamed), HTML for review and PDF through WeasyPrint when it is installed.
-WeasyPrint needs system libraries; on a development machine without them use ``options.html_only`` (HTML is produced instead of PDF)."""
+WeasyPrint needs system libraries; without them the pure-Python xhtml2pdf is used, and ``options.html_only`` still produces HTML instead of PDF."""
 from __future__ import annotations
 
 import io
@@ -95,11 +95,23 @@ def to_html(doc: Doc) -> str:
 
 
 def to_pdf(doc: Doc) -> bytes:
+    """WeasyPrint when it is installed (the Docker image); otherwise xhtml2pdf, which is pure Python and works on a Windows development machine."""
     try:
         from weasyprint import HTML  # noqa: PLC0415
-    except Exception as exc:  # noqa: BLE001 - not installed, or its system libraries are missing
-        raise PdfUnavailable("The PDF engine (WeasyPrint) is not available here; run in the Docker image or request options.html_only") from exc
+    except Exception:  # noqa: BLE001 - not installed, or its system libraries are missing
+        return _xhtml2pdf(to_html(doc))
     return HTML(string=to_html(doc)).write_pdf()
+
+
+def _xhtml2pdf(html: str) -> bytes:
+    try:
+        from xhtml2pdf import pisa  # noqa: PLC0415
+    except Exception as exc:  # noqa: BLE001
+        raise PdfUnavailable("No PDF engine is available here (install xhtml2pdf, or WeasyPrint in the Docker image), or request options.html_only") from exc
+    out = io.BytesIO()
+    if pisa.CreatePDF(html, dest=out, encoding="utf-8").err:
+        raise PdfUnavailable("The PDF could not be produced from the document; request options.html_only")
+    return out.getvalue()
 
 
 def sheet_of(name: str, headers: list[str], rows: list[list]) -> Sheet:

@@ -38,8 +38,9 @@ dependencies = [
     # Rule packs (M3)
     "pyyaml>=6.0",
 
-    # Exports (M12): Excel workbooks and the e-filing JSON schema check; PDF needs WeasyPrint (installed in the Docker image only)
+    # Exports (M12): Excel workbooks and the e-filing JSON schema check; PDF uses WeasyPrint in the Docker image, xhtml2pdf elsewhere
     "openpyxl>=3.1",
+    "xhtml2pdf>=0.2.16",
     "jsonschema>=4.23",
 ]
 

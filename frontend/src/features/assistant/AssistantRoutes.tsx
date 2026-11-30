@@ -14,7 +14,7 @@ import { Drawer } from "@/components/ui/overlay";
 import { LinkTabs } from "@/components/ui/tabs";
 import { Panel, Skeleton } from "@/components/ui/misc";
 import { DataTable } from "@/components/data/DataTable";
-import { DateText, EnumChip } from "@/components/data/display";
+import { DateText, EnumChip, Money } from "@/components/data/display";
 import { KeyValue } from "@/components/data/KeyValue";
 import { FilterSelect } from "@/components/data/filters";
 import { AiLabel, Banner, EmptyState, VerifierBadge } from "@/components/feedback/feedback";
@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { EPage } from "@/features/engagement/EPage";
 import { useEngagementCtx } from "@/features/engagement/context";
 import { useMappingSummary } from "@/features/mapping/api";
+import { useFindings } from "@/features/findings/api";
 
 function aiError(e: unknown): string {
   if (!(e instanceof ApiError)) return "Something went wrong.";
@@ -37,6 +38,62 @@ function aiError(e: unknown): string {
 }
 
 // ------------------------------------------------------------------ suggestions
+/** A triage suggestion holds finding ids; show them as a numbered list of the findings themselves. */
+function TriageOrder({ payload }: { payload: JsonObject }) {
+  const { id } = useEngagementCtx();
+  const q = useFindings(id, { limit: 500 });
+  const order = Array.isArray(payload.order) ? (payload.order as string[]) : [];
+  const reasons = (payload.reasons ?? {}) as Record<string, string>;
+  const groups = (Array.isArray(payload.groups) ? payload.groups : []) as { finding_ids: string[]; reason: string }[];
+  if (!q.data) return <Skeleton className="h-24" />;
+  const byId = new Map(q.data.items.map((f) => [f.id, f]));
+  const titleOf = (fid: string) => byId.get(fid)?.title ?? "Finding no longer listed";
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-meta text-muted">
+        Suggested order for reviewing the {formatCount(order.length)} open findings, most important first.
+      </p>
+      <ol className="flex flex-col divide-y divide-rule rounded-panel border border-rule">
+        {order.map((fid, i) => {
+          const f = byId.get(fid);
+          return (
+            <li key={fid} className="flex gap-3 px-3 py-2">
+              <span className="w-6 shrink-0 text-right text-meta text-muted tabular">{i + 1}</span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex flex-wrap items-center gap-2">
+                  <Link to={`/e/${id}/findings?finding=${fid}`} className="text-body text-ink hover:underline">
+                    {titleOf(fid)}
+                  </Link>
+                  {f && <EnumChip table="severity" value={f.severity} />}
+                  {f?.amount && <Money value={f.amount} className="text-meta text-muted" />}
+                </span>
+                {reasons[fid] && <span className="text-meta text-muted">{reasons[fid]}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {groups.length > 0 && (
+        <section>
+          <h4 className="mb-1 text-body font-medium text-ink">Possible duplicates</h4>
+          <ul className="flex flex-col gap-2">
+            {groups.map((g, i) => (
+              <li key={i} className="rounded-panel border border-rule px-3 py-2">
+                <p className="text-meta text-muted">{g.reason}</p>
+                <ul className="list-disc pl-5 text-body text-ink">
+                  {g.finding_ids.map((fid) => (
+                    <li key={fid}>{titleOf(fid)}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
 function useSuggestions(id: string, p: { kind?: string; status?: string; offset?: number }) {
   return useQuery({
     queryKey: qk.suggestions(id, p),
@@ -131,6 +188,8 @@ function SuggestionDetail({ s, onDone }: { s: Suggestion; onDone: () => void }) 
         <h3 className="mb-1 text-body font-medium text-ink">Proposed change</h3>
         {text !== null && pending && !locked ? (
           <Textarea rows={6} value={edit} onChange={(e) => setEdit(e.target.value)} aria-label="Draft text" />
+        ) : s.kind === "triage_rank" ? (
+          <TriageOrder payload={s.payload as JsonObject} />
         ) : (
           <KeyValue data={s.payload} />
         )}
@@ -193,9 +252,10 @@ function Suggestions() {
         id: "s",
         cell: ({ row }) => {
           const p = row.original.payload;
-          const label = String(
-            p.title ?? p.ledger_key ?? p.text ?? row.original.target_ref ?? row.original.rationale ?? "",
-          );
+          const label =
+            row.original.kind === "triage_rank" && Array.isArray(p.order)
+              ? `Review order for ${formatCount(p.order.length)} open findings`
+              : String(p.title ?? p.ledger_key ?? p.text ?? row.original.target_ref ?? row.original.rationale ?? "");
           return <span className="block max-w-[32rem] truncate">{label}</span>;
         },
       },

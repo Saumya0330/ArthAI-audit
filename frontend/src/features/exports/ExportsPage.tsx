@@ -1,10 +1,10 @@
 /** Exports (FRONTEND_PLAN §8.17): types with options, jobs, artefacts and the e-filing validation report. */
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { Download } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { ApiError } from "@/api/errors";
-import { downloadFile } from "@/api/download";
+import { downloadFile, openFile } from "@/api/download";
 import type { ExportJob, ValidationReport } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/form-controls";
@@ -23,7 +23,7 @@ function ExportCard({ type }: { type: string }) {
   const { id, openRun } = useEngagementCtx();
   const start = useStartExport(id);
   const [allowStale, setAllowStale] = React.useState(false);
-  const [htmlOnly, setHtmlOnly] = React.useState(type.endsWith("_pdf"));
+  const [htmlOnly, setHtmlOnly] = React.useState(false);
   const [incomplete, setIncomplete] = React.useState(false);
   const [err, setErr] = React.useState<ApiError | null>(null);
   const meta = EXPORT_TYPES[type];
@@ -60,7 +60,7 @@ function ExportCard({ type }: { type: string }) {
             <label className="flex items-center gap-2 text-ink">
               <Switch checked={htmlOnly} onCheckedChange={setHtmlOnly} /> HTML only
             </label>
-            <p className="pl-11 text-meta text-muted">PDF needs the server image with WeasyPrint.</p>
+            <p className="pl-11 text-meta text-muted">Off gives a PDF file. On gives an HTML page instead.</p>
           </>
         )}
         {type === "form3cd_json" && (
@@ -192,12 +192,31 @@ function JobRow({ job, onReport }: { job: ExportJob; onReport: (j: ExportJob) =>
                   {a.superseded ? ", superseded" : ""}
                 </span>
               </span>
-              <Button
-                size="sm"
-                onClick={() => void downloadFile(`/api/v1/export-artifacts/${a.id}/download`, a.filename)}
-              >
-                <Download /> Download
-              </Button>
+              <span className="flex gap-2">
+                {/.(html|pdf)$/i.test(a.filename) && (
+                  <Button
+                    size="sm"
+                    variant="subtle"
+                    onClick={() =>
+                      openFile(`/api/v1/export-artifacts/${a.id}/download`, a.filename).catch(() =>
+                        toast.error("The file could not be opened"),
+                      )
+                    }
+                  >
+                    <ExternalLink /> Open
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  onClick={() =>
+                    downloadFile(`/api/v1/export-artifacts/${a.id}/download`, a.filename).catch(() =>
+                      toast.error("The file could not be downloaded"),
+                    )
+                  }
+                >
+                  <Download /> Download
+                </Button>
+              </span>
             </li>
           ))}
         </ul>

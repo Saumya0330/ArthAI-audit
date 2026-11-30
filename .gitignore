@@ -1,2 +1,5 @@
 .aidesigner/*
 !.aidesigner/.gitkeep
+.claude
+.playwright-mcp 
+.agents

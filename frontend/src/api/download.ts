@@ -26,6 +26,24 @@ export async function downloadFile(path: string, fallbackName = "download"): Pro
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/**
+ * Opens a file (HTML or PDF) in a new browser tab. The tab is opened during the click, before the
+ * fetch, so the pop-up blocker allows it; if it is blocked anyway the file is downloaded instead.
+ */
+export async function openFile(path: string, fallbackName = "download"): Promise<void> {
+  const win = window.open("", "_blank");
+  if (!win) return downloadFile(path, fallbackName);
+  try {
+    const res = await rawFetch(path);
+    const url = URL.createObjectURL(await res.blob());
+    win.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (e) {
+    win.close();
+    throw e;
+  }
+}
+
 /** Build a query string, skipping empty values. */
 export function qs(params: Record<string, string | number | boolean | null | undefined>): string {
   const sp = new URLSearchParams();

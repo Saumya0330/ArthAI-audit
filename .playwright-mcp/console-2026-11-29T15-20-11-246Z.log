@@ -43,3 +43,15 @@
 [ 1678308ms] [ERROR] Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ https://www.youtube.com/generate_204:1
 [ 4679049ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://googleads.g.doubleclick.net/pagead/id:1
 [ 4680914ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://accounts.google.com/RotateCookies:1
+[13722173ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://accounts.google.com/RotateCookies:1
+[56568680ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[58667567ms] [ERROR] Failed to load resource: net::ERR_ADDRESS_UNREACHABLE @ https://accounts.google.com/RotateCookies:1
+[64716955ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://googleads.g.doubleclick.net/pagead/id:1
+[65564425ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://googleads.g.doubleclick.net/pagead/id:1
+[65590376ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://www.youtube.com/generate_204:1
+[66226279ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://www.youtube.com/generate_204:1
+[66233784ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://www.youtube.com/generate_204:1
+[66247981ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://www.youtube.com/generate_204:1
+[66257201ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://www.youtube.com/generate_204:1
+[74114592ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://www.youtube.com/generate_204:1
+[74289775ms] [ERROR] Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://www.youtube.com/generate_204:1
