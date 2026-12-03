@@ -1,0 +1,11 @@
+{
+ "alias": "verifier",
+ "cases": 13,
+ "catch_rate": 1.0,
+ "cost_usd": 0,
+ "date": "2026-12-03",
+ "false_rejection_rate": 0.0,
+ "falsely_rejected": [],
+ "missed": [],
+ "planted_errors": 10
+}

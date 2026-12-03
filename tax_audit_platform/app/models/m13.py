@@ -17,7 +17,7 @@ class FirmAiSettings(Base):
     __tablename__ = "firm_ai_settings"
 
     firm_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("firm.id"), primary_key=True)
-    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=text("false"))
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=text("true"))
     use_firm_history: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=text("false"))
     allow_party_names: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=text("true"))
     debug_capture: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=text("false"))

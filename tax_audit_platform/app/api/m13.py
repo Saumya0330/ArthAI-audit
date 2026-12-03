@@ -48,7 +48,7 @@ async def put_ai_settings(body: dict[str, Any], db: Db, firm_id: Firm) -> dict[s
         raise InvalidRequestError(f"unknown settings: {', '.join(sorted(unknown))}")
     s = await db.get(FirmAiSettings, firm_id)
     if s is None:
-        s = FirmAiSettings(firm_id=firm_id, enabled=False, use_firm_history=False, allow_party_names=True, debug_capture=False, alias_flags={})
+        s = FirmAiSettings(firm_id=firm_id, enabled=True, use_firm_history=False, allow_party_names=True, debug_capture=False, alias_flags={})
         db.add(s)
     for k in BOOLS:
         if k in body:

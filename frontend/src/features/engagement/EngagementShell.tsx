@@ -22,6 +22,7 @@ import { useMappingSummary } from "@/features/mapping/api";
 import { useReview } from "@/features/review/api";
 import { useExports } from "@/features/exports/api";
 import { useAiSettings } from "@/features/settings/api";
+import { AskWidget } from "@/features/assistant/AskWidget";
 import { useStageStatus } from "@/features/runs/api";
 import { RunDialog } from "@/features/runs/RunDialog";
 import { VoucherDrawer } from "@/components/overlays/VoucherDrawer";
@@ -377,6 +378,7 @@ export default function EngagementShell() {
       />
       <VoucherDrawer engagementId={engagementId} />
       <FindingDrawer engagementId={engagementId} locked={locked} />
+      <AskWidget />
     </EngagementContext.Provider>
   );
 }

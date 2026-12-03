@@ -53,14 +53,17 @@ def test_prompt_files_have_headers_and_match_their_paths():
 
 
 @pytest.mark.db
-async def test_disabled_by_default_then_calls_are_logged_without_content_and_cached(db_session):
+async def test_enabled_by_default_can_be_switched_off_then_calls_are_logged_without_content_and_cached(db_session):
     firm = await factories.make_firm(db_session)
     kw = dict(db=db_session, system="You answer.", messages=[{"role": "user", "content": "secret client narration"}], schema=Out, firm_id=firm.id, purpose="test")
     svc.register_fake("triage", lambda req: {"answer": "ok", "n": 2})
+    assert await svc.is_enabled(db_session, firm.id)  # on by default
+    settings = FirmAiSettings(firm_id=firm.id, enabled=False)
+    db_session.add(settings)
+    await db_session.commit()
     with pytest.raises(svc.LLMDisabled):
         await svc.complete("triage", **kw)
-    assert not await svc.is_enabled(db_session, firm.id)
-    db_session.add(FirmAiSettings(firm_id=firm.id, enabled=True, alias_flags={"verifier": False}))
+    settings.enabled, settings.alias_flags = True, {"verifier": False}
     await db_session.commit()
     assert await svc.is_enabled(db_session, firm.id, "triage") and not await svc.is_enabled(db_session, firm.id, "verifier")
     first = await svc.complete("triage", **kw)

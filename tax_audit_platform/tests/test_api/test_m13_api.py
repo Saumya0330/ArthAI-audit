@@ -17,7 +17,7 @@ def fake(monkeypatch):
     llm.reset_fakes()
 
 
-async def test_settings_default_off_runs_refused_then_enabled_ask_save_rerun_and_usage(api_client, db_session, session_factory, file_store, queued, monkeypatch):
+async def test_settings_default_on_switched_off_runs_refused_then_enabled_ask_save_rerun_and_usage(api_client, db_session, session_factory, file_store, queued, monkeypatch):
     sent = []
     monkeypatch.setattr(service, "enqueue_run", lambda run_id: sent.append(run_id))
     eng = await make_engagement(db_session, file_store)
@@ -25,7 +25,8 @@ async def test_settings_default_off_runs_refused_then_enabled_ask_save_rerun_and
     base = f"{API}/engagements/{eid}"
 
     s = (await api_client.get(f"{API}/firm/ai-settings")).json()
-    assert s["enabled"] is False and s["allow_party_names"] is True and s["use_firm_history"] is False and "verifier" in s["aliases"]
+    assert s["enabled"] is True and s["allow_party_names"] is True and s["use_firm_history"] is False and "verifier" in s["aliases"]  # AI is on by default
+    assert (await api_client.put(f"{API}/firm/ai-settings", json={"enabled": False})).status_code == 200  # switched off: runs are refused
     refused = await api_client.post(f"{base}/agents/triage/run", json={})
     assert refused.status_code == 403 and refused.json()["code"] == "LLMDisabled"
     assert (await api_client.post(f"{base}/ask", json={"question": "x"})).status_code == 403

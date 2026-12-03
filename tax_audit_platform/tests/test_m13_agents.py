@@ -48,9 +48,12 @@ async def go(db, session_factory, eng, alias, scope=None):
     return view, sugg
 
 
-async def test_ai_is_off_by_default_and_the_tools_are_scoped_and_read_only(db_session, session_factory, file_store, queued):
+async def test_ai_switched_off_is_refused_and_the_tools_are_scoped_and_read_only(db_session, session_factory, file_store, queued):
     eng = await make_engagement(db_session, file_store)
     fid, eid = eng.firm_id, eng.id
+    assert await llm.is_enabled(db_session, fid)  # on by default
+    db_session.add(FirmAiSettings(firm_id=fid, enabled=False))
+    await db_session.commit()
     with pytest.raises(llm.LLMDisabled):
         await service.start_run(db_session, fid, eid, "triage", None, None)
     with pytest.raises(Exception, match="alias must be"):

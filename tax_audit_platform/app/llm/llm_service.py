@@ -114,7 +114,7 @@ def model_for(alias: str) -> str:
 
 async def get_settings(db: AsyncSession, firm_id: uuid.UUID) -> FirmAiSettings:
     s = await db.get(FirmAiSettings, firm_id)
-    return s if s is not None else FirmAiSettings(firm_id=firm_id, enabled=False, use_firm_history=False, allow_party_names=True, debug_capture=False, alias_flags={})
+    return s if s is not None else FirmAiSettings(firm_id=firm_id, enabled=True, use_firm_history=False, allow_party_names=True, debug_capture=False, alias_flags={})
 
 
 async def is_enabled(db: AsyncSession, firm_id: uuid.UUID, alias: str | None = None) -> bool:
